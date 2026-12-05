@@ -16,7 +16,7 @@ Deno.serve(async(req)=>{
   if(typeof roomId!=="string")return json({error:"شناسه اتاق نامعتبر است."},400);
   const liveUrl=Deno.env.get("LIVEKIT_URL"),apiKey=Deno.env.get("LIVEKIT_API_KEY"),apiSecret=Deno.env.get("LIVEKIT_API_SECRET");
   if(!liveUrl||!apiKey||!apiSecret)return json({error:"کلیدهای امن LiveKit هنوز تنظیم نشده‌اند."},503);
-  const service=new RoomServiceClient(liveUrl,apiKey,apiSecret),lkRoom="azi-"+roomId;
+  const service=new RoomServiceClient(liveUrl.replace(/^wss:/,"https:"),apiKey,apiSecret),lkRoom="azi-"+roomId;
   if(body.action==="sync"){
    const {data:m,error}=await supabase.from("azi_voice_room_members").select("muted_until,left_at,last_seen_at").eq("room_id",roomId).eq("user_id",user.id).maybeSingle();
    if(error||!m||m.left_at||new Date(m.last_seen_at).getTime()<Date.now()-60000)return json({error:"عضویت فعال پیدا نشد."},403);
