@@ -42,7 +42,7 @@ create policy "azi voice members visible to signed in users" on public.azi_voice
 drop policy if exists "azi voice votes visible to room members" on public.azi_voice_room_votes;
 create policy "azi voice votes visible to room members" on public.azi_voice_room_votes for select to authenticated using(exists(select 1 from public.azi_voice_room_members m where m.room_id=azi_voice_room_votes.room_id and m.user_id=(select auth.uid()) and m.left_at is null and m.last_seen_at>now()-interval '60 seconds'));
 create schema if not exists private;
-revoke all on schema private from public;
+revoke all on schema private from anon, public;
 grant usage on schema private to authenticated;
 create or replace function private.azi_voice_join(p_room_id uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog,public,private as $$
 declare v_uid uuid:=auth.uid(); v_room public.azi_voice_rooms%rowtype; v_member public.azi_voice_room_members%rowtype;
@@ -77,10 +77,10 @@ begin
  end if;
  return jsonb_build_object('passed',v_passed,'votes',v_votes,'required',floor(v_total/2.0)+1,'action',p_action,'strike_count',v_strikes,'muted_until',v_muted_until);
 end $$;
-revoke all on function private.azi_voice_join(uuid) from public;
-revoke all on function private.azi_voice_heartbeat(uuid) from public;
-revoke all on function private.azi_voice_leave(uuid) from public;
-revoke all on function private.azi_voice_cast_vote(uuid,uuid,text) from public;
+revoke all on function private.azi_voice_join(uuid) from anon, public;
+revoke all on function private.azi_voice_heartbeat(uuid) from anon, public;
+revoke all on function private.azi_voice_leave(uuid) from anon, public;
+revoke all on function private.azi_voice_cast_vote(uuid,uuid,text) from anon, public;
 grant execute on function private.azi_voice_join(uuid) to authenticated;
 grant execute on function private.azi_voice_heartbeat(uuid) to authenticated;
 grant execute on function private.azi_voice_leave(uuid) to authenticated;
@@ -89,10 +89,10 @@ create or replace function public.azi_voice_join(p_room_id uuid) returns jsonb l
 create or replace function public.azi_voice_heartbeat(p_room_id uuid) returns void language sql security invoker set search_path=pg_catalog,public,private as $$select private.azi_voice_heartbeat(p_room_id)$$;
 create or replace function public.azi_voice_leave(p_room_id uuid) returns void language sql security invoker set search_path=pg_catalog,public,private as $$select private.azi_voice_leave(p_room_id)$$;
 create or replace function public.azi_voice_cast_vote(p_room_id uuid,p_target_user_id uuid,p_action text) returns jsonb language sql security invoker set search_path=pg_catalog,public,private as $$select private.azi_voice_cast_vote(p_room_id,p_target_user_id,p_action)$$;
-revoke all on function public.azi_voice_join(uuid) from public;
-revoke all on function public.azi_voice_heartbeat(uuid) from public;
-revoke all on function public.azi_voice_leave(uuid) from public;
-revoke all on function public.azi_voice_cast_vote(uuid,uuid,text) from public;
+revoke all on function public.azi_voice_join(uuid) from anon, public;
+revoke all on function public.azi_voice_heartbeat(uuid) from anon, public;
+revoke all on function public.azi_voice_leave(uuid) from anon, public;
+revoke all on function public.azi_voice_cast_vote(uuid,uuid,text) from anon, public;
 grant execute on function public.azi_voice_join(uuid) to authenticated;
 grant execute on function public.azi_voice_heartbeat(uuid) to authenticated;
 grant execute on function public.azi_voice_leave(uuid) to authenticated;
