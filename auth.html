@@ -143,7 +143,17 @@ e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم 
 $('submitBtn').disabled=true;
 try{
 let result;
-if(authMethod==='phone'){
+if(authMethod==='email'&&emailOtpPending){
+const email=$('email').value.trim(),token=$('emailOtp').value.trim();
+if(!/^\\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم باشد.');
+result=await client.auth.verifyOtp({email,token,type:'email'});
+if(result.error)throw result.error;
+await client.auth.signOut();
+emailOtpPending=false;$('emailOtpField').classList.add('hidden');$('emailOtp').required=false;$('emailOtp').value='';
+setMode('login');
+message('ایمیل تأیید شد و حساب شما ساخته شد. اکنون از بخش «ورود» با ایمیل و رمز عبور وارد شوید.','success');
+return;
+}else if(authMethod==='phone'){
 const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
 if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
 if(!otpSent){
