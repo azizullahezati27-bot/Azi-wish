@@ -28,7 +28,7 @@ body{color:var(--ink)}
 .messenger-panel .hidden{display:none!important}
 #dmInbox{max-height:430px;overflow:auto}
 #dmMessages{max-height:55vh;min-height:180px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px}
-#dmTitle{display:block;color:#b9d4ec}.dm-attachment-bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.dm-attachment-bar button{flex:1;min-width:105px;font-size:12px;padding:8px 10px}.dm-attachment-bar input{display:none!important}
+#dmTitle{display:block;color:#b9d4ec}#shareRecipients{min-height:125px}#shareRecipientWrap label,.messenger-panel label{display:block;margin:6px 0;color:#d7e3ee}#textShareFeed article{padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);overflow-wrap:anywhere}#textShareFeed article p{white-space:pre-wrap;line-height:1.8}.dm-attachment-bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.dm-attachment-bar button{flex:1;min-width:105px;font-size:12px;padding:8px 10px}.dm-attachment-bar input{display:none!important}
 video{background:#000}
 @media(max-width:650px){.shell{padding:10px 9px 38px}.messenger-panel{padding:14px}.messenger-panel .grid{grid-template-columns:1fr}#dmMessages{max-height:48vh}.top{padding:10px 2px}}
 </style>
@@ -50,6 +50,22 @@ video{background:#000}
 <p id="connectionStatus" class="note" aria-live="polite">در حال اتصال به حساب…</p>
 <p id="dmStatus" class="note" aria-live="polite">برای استفاده از پیام‌رسان وارد حساب شوید.</p>
 </section>
+<section class="panel messenger-panel" id="textSharePanel">
+ <h2>اشتراک نوشته، جمله و کلمه</h2>
+ <p class="notice">از حساب خودتان برای یک مخاطب، چند مخاطب انتخابی یا همهٔ کاربران AZi Wish بفرستید. این اشتراک فقط داخل برنامه نمایش داده می‌شود.</p>
+ <label for="shareTitle">عنوان (اختیاری)</label>
+ <input id="shareTitle" maxlength="120" placeholder="عنوان نوشته">
+ <label for="shareBody">متن، جمله یا کلمه</label>
+ <textarea id="shareBody" maxlength="3000" placeholder="متن مورد نظر خود را بنویسید…" rows="4"></textarea>
+ <label for="shareScope">مخاطبان</label>
+ <select id="shareScope"><option value="selected">یک نفر یا چند مخاطب انتخابی</option><option value="all">همهٔ کاربران AZi Wish</option></select>
+ <div id="shareRecipientWrap"><label for="shareRecipients">انتخاب مخاطبان (برای چند نفر، چند مورد را انتخاب کنید)</label><select id="shareRecipients" multiple size="5" aria-describedby="shareRecipientHelp"></select><small id="shareRecipientHelp" class="muted">برای انتخاب چند نفر، در موبایل روی موارد دلخواه بزنید و انتخاب را نگه دارید.</small></div>
+ <button id="sendTextShare" type="button">اشتراک‌گذاری از حساب من</button>
+ <p id="shareStatus" class="notice" aria-live="polite">برای اشتراک‌گذاری وارد حساب شوید.</p>
+ <h2 style="margin-top:22px">نوشته‌های به‌اشتراک‌گذاشته‌شده</h2>
+ <div id="textShareFeed" aria-live="polite"><p class="muted">نوشته‌های دریافتی و عمومی اینجا نمایش داده می‌شوند.</p></div>
+</section>
+
 <section class="panel messenger-panel" id="chat"><h2>پیام‌رسان خصوصی AZi</h2>
 <p class="notice">نسخهٔ نخست: پیام خصوصی متنی با دسترسی محدود به دو عضو گفتگو. برای آغاز گفتگو، نام کاربری دقیق مخاطب را وارد کنید.</p>
 <div class="form-row"><input id="dmUsername" maxlength="30" placeholder="نام کاربری مخاطب (username)"><button id="dmStart" type="button">شروع گفتگوی خصوصی</button></div>
