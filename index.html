@@ -113,7 +113,7 @@ footer a{color:#e2bd78}
 .section h2{font-size:clamp(20px,2.5vw,23px)}
 nav a{border-color:rgba(205,224,242,.34)}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.account-toolbar{max-width:1100px;margin:12px auto 8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;background:rgba(8,24,41,.82);border:1px solid rgba(205,224,242,.32);border-radius:16px;box-shadow:0 10px 26px #0002}.account-toolbar a{display:inline-block;padding:7px 13px;border:1px solid rgba(205,224,242,.28);border-radius:11px;color:#edf2f8;text-decoration:none;font-size:13px}.account-toolbar button{padding:7px 13px;font-size:13px}@media(max-width:480px){.account-toolbar{margin:10px;padding:9px;gap:6px}.account-toolbar a,.account-toolbar button{padding:7px 9px;font-size:12px}}\n</style><style id="azi-splash-style">
+.account-toolbar{max-width:1100px;margin:12px auto 8px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;background:rgba(8,24,41,.82);border:1px solid rgba(205,224,242,.32);border-radius:16px;box-shadow:0 10px 26px #0002}.account-toolbar a{display:inline-block;padding:7px 13px;border:1px solid rgba(205,224,242,.28);border-radius:11px;color:#edf2f8;text-decoration:none;font-size:13px}.account-toolbar button{padding:7px 13px;font-size:13px}@media(max-width:480px){.account-toolbar{margin:10px;padding:9px;gap:6px}.account-toolbar a,.account-toolbar button{padding:7px 9px;font-size:12px}}\n</style><style id="azi-notifications-style">.notification-count{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;margin-inline-start:6px;border-radius:20px;background:#d9b875;color:#071321;font-size:12px;vertical-align:middle}.notification-tools{display:flex;justify-content:flex-end;margin:8px 0}.notification-tools button{font-size:12px;padding:7px 12px}.notification-list{display:grid;gap:9px}.notification-item{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.notification-item.unread{border-color:#d9b87588;background:#d9b87512}.notification-item strong{display:block;color:var(--ink);font-size:14px}.notification-item p{margin:4px 0;color:var(--muted);font-size:13px}.notification-item small{color:var(--muted);font-size:11px}.notification-item a{display:inline-block;margin-top:7px;color:#d9b875;font-size:12px;text-decoration:none}</style><style id="azi-splash-style">
 #azi-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#071321;color:#eaf2fa;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}#azi-splash .letter{font:800 clamp(88px,22vw,132px)/1 Arial,sans-serif;color:#eaf2fa;letter-spacing:0;text-shadow:0 8px 30px rgba(183,211,237,.16)}#azi-splash .loader{width:34px;height:34px;border:3px solid rgba(220,235,248,.18);border-top-color:#b9d4ec;border-radius:50%;animation:azi-spin .8s linear infinite}#azi-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@keyframes azi-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none;border-color:#b9d4ec}}
 </style><style id="azi-auth-gate">html{visibility:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -146,7 +146,7 @@ nav a{border-color:rgba(205,224,242,.34)}
 </div></section>
 <section class="section" id="profile"><h2>صفحه شخصی من</h2><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <button id="logoutOnline" type="button">خروج از حساب</button></div>
 <div id="profileEditor"><p class="muted">پروفایل شما پس از اتصال پایگاه داده ذخیره می‌شود.</p><input id="name" maxlength="40" placeholder="نام نمایشی"><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه"></textarea><button id="saveProfileBtn" type="button">ذخیره پروفایل</button></div></section>
-<section class="section" id="notifications"><h2>اعلان‌ها</h2><p class="notice">اعلان‌های حساب کاربری در این بخش نمایش داده می‌شوند.</p></section>
+<section class="section" id="notifications"><h2>اعلان‌ها <span id="notificationCount" class="notification-count" aria-live="polite">0</span></h2><p id="notificationStatus" class="notice" aria-live="polite">اعلان‌های حساب شما در اینجا نمایش داده می‌شوند.</p><div class="notification-tools"><button id="markAllNotificationsRead" class="outline" type="button">خواندن همه اعلان‌ها</button></div><div id="notificationList" class="notification-list"></div></section>
 <section class="section" id="share"><h2>اشتراک‌گذاری AZi</h2><p>لینک رسمی برنامه را برای دوستان خود بفرستید.</p><div class="share-row"><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="Facebook">Facebook</button><button type="button" data-share="Instagram">Instagram</button><button type="button" data-share="X">X / Twitter</button></div><p id="shareStatus" class="notice">در صورت پشتیبانی دستگاه، منوی اشتراک‌گذاری باز می‌شود؛ در غیر آن لینک کپی می‌شود.</p></section>
 </main><footer>AZi Wish © 2026<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -155,7 +155,7 @@ nav a{border-color:rgba(205,224,242,.34)}
 'use strict';
 const $=id=>document.getElementById(id);
 const cfg=window.AZI_SUPABASE_CONFIG;
-let db=null,session=null,profile=null,postsChannel=null;
+let db=null,session=null,profile=null,postsChannel=null,notificationsChannel=null;
 window.AZI_GET_MESSENGER_CONTEXT=()=>({db,session});
 const status=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
 function setAuthUI(){
@@ -190,6 +190,38 @@ async function loadProfile(){
   status('profileStatus','پروفایل هنوز آماده نیست؛ نام نمایشی خود را ثبت کنید.');
  }
  setAuthUI();
+}
+async function loadNotifications(){
+ const list=$('notificationList');if(!list)return;list.replaceChildren();
+ if(!session){$('notificationCount').textContent='0';status('notificationStatus','برای دیدن اعلان‌ها وارد حساب شوید.');return}
+ const {data,error}=await db.from('azi_notifications').select('id,notification_type,entity_id,title,body,created_at,read_at,profiles!azi_notifications_actor_id_fkey(display_name,username)').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(40);
+ if(error){status('notificationStatus','دریافت اعلان‌ها ممکن نشد: '+error.message);return}
+ const rows=data||[],unread=rows.filter(n=>!n.read_at).length;
+ $('notificationCount').textContent=String(unread>99?'99+':unread);
+ status('notificationStatus',rows.length?'آخرین اعلان‌های حساب شما':'هنوز اعلانی ندارید.');
+ rows.forEach(n=>{
+  const item=document.createElement('article');item.className='notification-item'+(n.read_at?'':' unread');
+  const heading=document.createElement('strong');heading.textContent=n.title||'اعلان جدید';
+  const actor=n.profiles?.display_name||n.profiles?.username;
+  const body=document.createElement('p');body.textContent=(actor?actor+' — ':'')+(n.body||'');
+  const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
+  const link=document.createElement('a');link.href='./friends.html'+(n.notification_type==='friend_request'?'#incomingList':'#friendList');link.textContent=n.notification_type==='friend_request'?'دیدن درخواست دوستی':'دیدن فهرست دوستان';
+  if(!n.read_at){item.addEventListener('click',async()=>{const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('user_id',session.user.id);if(!updateError){item.classList.remove('unread');await loadNotifications()}})}
+  item.append(heading,body,date,link);list.append(item);
+ });
+}
+async function markAllNotificationsRead(){
+ if(!session)return;
+ const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('user_id',session.user.id).is('read_at',null);
+ if(error){status('notificationStatus','به‌روزرسانی اعلان‌ها ناموفق بود: '+error.message);return}
+ await loadNotifications();
+}
+function subscribeNotifications(){
+ if(notificationsChannel){db.removeChannel(notificationsChannel);notificationsChannel=null}
+ if(!session)return;
+ notificationsChannel=db.channel('azi-notifications-'+session.user.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'user_id=eq.'+session.user.id},()=>loadNotifications())
+  .subscribe();
 }
 async function showEditor(){
  if(!session){location.href='./auth.html';return}
@@ -290,12 +322,13 @@ async function init(){
  if(error){status('connectionStatus','خطای اتصال حساب: '+error.message);return}
  session=data.session;
  status('connectionStatus',session?'اتصال آنلاین برقرار است.':'برای استفاده از امکانات اجتماعی وارد شوید.');
- setAuthUI();await loadProfile();await showPosts();window.dispatchEvent(new Event('azi-auth-ready'));
+ setAuthUI();await loadProfile();await showPosts();await loadNotifications();subscribeNotifications();window.dispatchEvent(new Event('azi-auth-ready'));
  db.auth.onAuthStateChange((_event,nextSession)=>{
   session=nextSession;
-  setTimeout(async()=>{setAuthUI();await loadProfile();await showPosts();window.dispatchEvent(new Event('azi-auth-ready'))},0);
+  setTimeout(async()=>{setAuthUI();await loadProfile();await showPosts();await loadNotifications();subscribeNotifications();window.dispatchEvent(new Event('azi-auth-ready'))},0);
  });
 }
+$('markAllNotificationsRead')?.addEventListener('click',markAllNotificationsRead);
 $('logoutOnline')?.addEventListener('click',logout);
 $('topLogout')?.addEventListener('click',logout);
 $('publishBtn')?.addEventListener('click',publishPost);
