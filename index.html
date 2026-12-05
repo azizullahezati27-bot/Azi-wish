@@ -206,7 +206,7 @@ async function loadNotifications(){
   const body=document.createElement('p');body.textContent=(actor?actor+' — ':'')+(n.body||'');
   const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
   const link=document.createElement('a');link.href='./friends.html'+(n.notification_type==='friend_request'?'#incomingList':'#friendList');link.textContent=n.notification_type==='friend_request'?'دیدن درخواست دوستی':'دیدن فهرست دوستان';
-  if(!n.read_at){item.addEventListener('click',async()=>{const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('user_id',session.user.id);if(!updateError){item.classList.remove('unread');await loadNotifications()}})}
+  if(!n.read_at){item.addEventListener('click',async(event)=>{const target=event.target;const destination=target.closest&&target.closest('a')?target.closest('a').href:null;const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('user_id',session.user.id);if(!updateError){item.classList.remove('unread');await loadNotifications();if(destination)location.href=destination}})}
   item.append(heading,body,date,link);list.append(item);
  });
 }
