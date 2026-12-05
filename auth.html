@@ -170,7 +170,7 @@ const email=$('email').value.trim();if(authMethod!=='email'||!email){message('ا
 const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'});
 message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
 });
-$('logoutBtn').addEventListener('click',async()=>{if(!client)return;const {error}=await client.auth.signOut();message(error?error.message:'از حساب خارج شدید.','success');$('logoutBtn').classList.add('hidden')});
+$('logoutBtn').addEventListener('click',async()=>{if(!client)return;if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;const {error}=await client.auth.signOut({scope:'local'});if(error){message(error.message,'error');return}$('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. اکنون می‌توانید با ایمیل یا شماره دیگری وارد شوید.','success');});
 
 
 })();
