@@ -1,6 +1,6 @@
 body{color:var(--azi-user-text)!important}
-body :is(h1,h2,h3,h4,p,li,label,strong,small,.muted,.note,.kicker,.poetry-verse,.post-comment,.contact-row small){color:var(--azi-user-text)}
-.azi-color-tools{position:fixed;z-index:1000;inset:auto 12px 12px auto;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}
+body :is(h1,h2,h3,h4,p,li,label,strong,small,.muted,.note,.kicker,.poetry-verse,.post-comment,.contact-row small,button,a,input,textarea,select,option){color:var(--azi-user-text)}
+.azi-color-dock{position:fixed;z-index:1000;inset:auto 12px 12px auto;display:flex;align-items:flex-end;gap:6px;flex-direction:column}.azi-color-tools{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}.azi-color-tools{position:static;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}
 .azi-color-tools span{font-size:11px;white-space:nowrap}
 .azi-color-tools button{width:20px;height:20px;min-width:20px;padding:0;border-radius:50%;border:2px solid #fff;outline:1px solid #8b7d86;cursor:pointer}
 .azi-color-tools button[aria-pressed=true]{outline:2px solid #3c2635;outline-offset:2px}
@@ -10,4 +10,4 @@ body :is(h1,h2,h3,h4,p,li,label,strong,small,.muted,.note,.kicker,.poetry-verse,
 .azi-topic-heading{cursor:pointer}
 .azi-topic-heading:focus-visible{outline:2px solid var(--azi-accent-text);outline-offset:4px;border-radius:4px}
 .azi-collapse-toggle{display:inline-block;margin-inline-start:8px;padding:1px 6px;border:1px solid currentColor;border-radius:7px;background:transparent;color:var(--azi-accent-text);font:10px Tahoma,Arial,sans-serif;vertical-align:middle;cursor:pointer}
-@media(max-width:560px){.azi-color-tools{inset:auto 8px 8px auto;padding:6px 7px;gap:5px}.azi-color-tools button{width:18px;height:18px;min-width:18px}.azi-color-tools span{font-size:10px}}
+@media(max-width:560px){.azi-color-dock{inset:auto 8px 8px auto}.azi-color-tools{padding:6px 7px;gap:5px}.azi-color-tools button{width:18px;height:18px;min-width:18px}.azi-color-tools span{font-size:10px}}
