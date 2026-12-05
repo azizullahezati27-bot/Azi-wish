@@ -122,6 +122,9 @@ function safeNext(){
 function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
 function setMode(next){
  mode=next;
+ $('submitBtn').classList.remove('hidden');
+ $('resendOtpBtn').classList.add('hidden');
+ $('resendOtpBtn').textContent='ارسال دوباره کد';
  $('submitBtn').textContent=mode==='signup'?(otpSent?'تأیید کد و تکمیل ثبت‌نام':'ارسال کد و ثبت‌نام'):mode==='reset'?'ثبت رمز جدید': 'ورود';
  $('loginTab').className=next==='login'?'':'secondary';
  $('signupTab').className=next==='signup'?'':'secondary';
@@ -165,7 +168,7 @@ $('authForm').addEventListener('submit',async e=>{
    if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
    if(authMethod==='email'){
     const email=$('email').value.trim();
-    result=await client.auth.signUp({email,password});
+    result=await client.auth.signUp({email,password,options:{emailRedirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'}});
    }else{
     const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
     if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
@@ -173,10 +176,20 @@ $('authForm').addEventListener('submit',async e=>{
    }
    if(result.error)throw result.error;
    if(result.data&&result.data.session){$('logoutBtn').classList.remove('hidden');enterApp();return}
-   otpSent=true;$('otpField').classList.remove('hidden');$('otp').required=true;
-   $('resendOtpBtn').classList.remove('hidden');
-   $('submitBtn').textContent='تأیید کد و تکمیل ثبت‌نام';
-   message(authMethod==='email'?'کد شش‌رقمی به ایمیل فرستاده شد. کد را وارد کنید. اگر ایمیل به‌جای کد پیوند می‌فرستد، قالب Confirm sign up در Supabase باید با {{ .Token }} تنظیم شود.':'کد شش‌رقمی پیامکی فرستاده شد. کد را وارد کنید.','success');
+   if(authMethod==='email'){
+    otpSent=false;
+    $('otpField').classList.add('hidden');$('otp').required=false;
+    $('resendOtpBtn').textContent='ارسال دوبارهٔ پیوند تأیید';
+    $('resendOtpBtn').classList.remove('hidden');
+    $('submitBtn').classList.add('hidden');
+    message('درخواست ثبت‌نام ثبت شد. تنظیم فعلی ایمیل Supabase پیوند تأیید می‌فرستد، نه کد شش‌رقمی. همان پیوند را فقط یک‌بار باز کنید. پس از تأیید، به همین صفحه برمی‌گردید.','success');
+   }else{
+    otpSent=true;$('otpField').classList.remove('hidden');$('otp').required=true;
+    $('resendOtpBtn').textContent='ارسال دوباره کد پیامکی';
+    $('resendOtpBtn').classList.remove('hidden');
+    $('submitBtn').textContent='تأیید کد و تکمیل ثبت‌نام';
+    message('کد شش‌رقمی پیامکی فرستاده شد. کد را وارد کنید.','success');
+   }
    return;
   }
   if(mode==='signup'&&otpSent){
@@ -213,7 +226,7 @@ $('resendOtpBtn').addEventListener('click',async()=>{
    ?await client.auth.resend({type:'signup',email:$('email').value.trim()})
    :await client.auth.resend({type:'sms',phone:$('phone').value.trim().replace(/[\\s()-]/g,'')});
   if(result.error)throw result.error;
-  message('درخواست ارسال دوبارهٔ کد ثبت شد. صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید.','success');
+  message(authMethod==='email'?'درخواست ارسال دوبارهٔ پیوند تأیید ثبت شد. صندوق ورودی و هرزنامه را بررسی کنید؛ پیوند قبلی ممکن است دیگر معتبر نباشد.':'درخواست ارسال دوبارهٔ کد پیامکی ثبت شد.','success');
  }catch(err){message(err.message||'ارسال دوبارهٔ کد انجام نشد.','error')}
  finally{btn.disabled=false}
 });
