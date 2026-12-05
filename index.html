@@ -179,7 +179,7 @@ async function loadProfile(){
  if(profile){
   $('profileName').textContent=profile.display_name||profile.username;
   $('profileBio').textContent=profile.bio||'عضو AZI-wish';
-  $('profileAvatar').textContent=profile.avatar_url||'😊';
+  const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,[session.user.id]):{};if(window.aziSetAvatarElement)window.aziSetAvatarElement($('profileAvatar'),avatarUrls[session.user.id],profile.avatar_url||'😊');else $('profileAvatar').textContent=profile.avatar_url||'😊';
   $('name').value=profile.display_name||'';
   $('bio').value=profile.bio||'';
   $('avatar').value=profile.avatar_url||'😊';
@@ -360,5 +360,5 @@ document.getElementById('shareLocationBtn')?.addEventListener('click',()=>{
  },()=>{out.textContent='اجازه مکان داده نشد یا دریافت مکان ممکن نشد.';},{enableHighAccuracy:true,timeout:10000});
 });
 </script>
-<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script><script src="./interactions.js?v=20261206-4"></script>
+<script src="./avatar-client.js?v=20261206-1"></script><script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script><script src="./interactions.js?v=20261206-4"></script>
 </body></html>
