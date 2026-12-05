@@ -28,7 +28,7 @@ body{color:var(--ink)}
 .messenger-panel .hidden{display:none!important}
 #dmInbox{max-height:430px;overflow:auto}
 #dmMessages{max-height:55vh;min-height:180px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px}
-#dmTitle{display:block;color:#b9d4ec}
+#dmTitle{display:block;color:#b9d4ec}.dm-attachment-bar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.dm-attachment-bar button{flex:1;min-width:105px;font-size:12px;padding:8px 10px}.dm-attachment-bar input{display:none!important}
 video{background:#000}
 @media(max-width:650px){.shell{padding:10px 9px 38px}.messenger-panel{padding:14px}.messenger-panel .grid{grid-template-columns:1fr}#dmMessages{max-height:48vh}.top{padding:10px 2px}}
 </style>
@@ -56,8 +56,8 @@ video{background:#000}
 
 <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start">
  <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div></div>
- <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div>
- <textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button><button id="dmRecord" type="button" class="outline" disabled>ضبط پیام صوتی</button><button id="dmAudioPick" type="button" class="outline" disabled onclick="document.getElementById('dmAudioFile').click()">انتخاب فایل صوتی</button><button id="dmMediaPick" type="button" class="outline" disabled onclick="document.getElementById('dmMediaFile').click()">ارسال عکس / ویدئو</button></div><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden>
+ <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong>
+ <div class="dm-attachment-bar" aria-label="پیوست پیام"><button id="dmRecord" type="button" class="outline" disabled>ضبط صوت</button><button id="dmAudioPick" type="button" class="outline" disabled onclick="document.getElementById('dmAudioFile').click()">انتخاب صوت</button><button id="dmMediaPick" type="button" class="outline" disabled onclick="document.getElementById('dmMediaFile').click()">عکس / ویدئو</button><button id="dmDocumentPick" type="button" class="outline" disabled onclick="document.getElementById('dmDocumentFile').click()">سند / PDF</button><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden><input id="dmDocumentFile" class="hidden" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" hidden></div><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div><textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button></div>
  <div id="callPanel" class="notice" style="margin-top:12px">
   <strong>تماس صوتی و تصویری</strong>
   <p id="callStatus" aria-live="polite">برای تماس، یک گفتگو را باز کنید.</p>
@@ -99,7 +99,7 @@ async function initMessengerPage(){
  db.auth.onAuthStateChange((_event,next)=>{session=next;setTimeout(()=>{document.getElementById('connectionStatus').textContent=session?'حساب آنلاین متصل است.':'از حساب خارج شده‌اید.';window.dispatchEvent(new Event('azi-auth-ready'))},0)});
 }
 </script>
-<script src="./messenger.js?v=20261205-6"></script>
+<script src="./messenger.js?v=20261206-1"></script>
 <script src="./calls.js"></script>
 <script src="./language.js?v=20261205-6"></script>
 <script>initMessengerPage();</script>
