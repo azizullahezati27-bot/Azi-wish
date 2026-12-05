@@ -67,7 +67,7 @@ begin
  if not exists(select 1 from public.azi_voice_room_members where room_id=p_room_id and user_id=p_target_user_id and left_at is null and last_seen_at>now()-interval '60 seconds') then raise exception 'Target is not an active room member'; end if;
  if exists(select 1 from public.azi_voice_room_votes where room_id=p_room_id and target_user_id=p_target_user_id and voter_user_id=v_uid and action=p_action and created_at>now()-interval '30 seconds') then raise exception 'You have already voted in this round'; end if;
  insert into public.azi_voice_room_votes(room_id,target_user_id,voter_user_id,action) values(p_room_id,p_target_user_id,v_uid,p_action);
- select count(*) into v_total from public.azi_voice_room_members where room_id=p_room_id and left_at is null and last_seen_at>now()-interval '60 seconds';
+ select count(*) into v_total from public.azi_voice_room_members where room_id=p_room_id and user_id<>p_target_user_id and left_at is null and last_seen_at>now()-interval '60 seconds';
  select count(distinct voter_user_id) into v_votes from public.azi_voice_room_votes where room_id=p_room_id and target_user_id=p_target_user_id and action=p_action and created_at>now()-interval '30 seconds';
  if v_votes>floor(v_total/2.0) then
   v_passed:=true;
