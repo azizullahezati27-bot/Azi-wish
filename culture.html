@@ -102,7 +102,54 @@ $('wonderBreathStop').addEventListener('click',stopBreath);render();
 <p id="poetryCount" class="poetry-count" aria-live="polite"></p>
 <div id="poetryCollection" aria-live="polite"></div>
 </section>
-<section class="panel" id="family"><h2>مهر خانواده</h2><p class="muted">مادر، پدر، خواهر، برادر، همسر و فرزند.</p></section>
+<style id="azi-family-style">
+#family .family-intro{line-height:2;max-width:760px}
+.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}
+.family-person{padding:14px;border:1px solid var(--line,#ddd);border-radius:14px;background:rgba(255,255,255,.82)}
+.family-person h3{font-size:16px;margin:0 0 6px}.family-person p{font-size:12px;line-height:1.8;color:#71666d;min-height:42px;margin:0 0 10px}
+.family-person button,.family-actions button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 11px;background:#211a20;color:#fff;cursor:pointer}
+.family-workspace{padding:16px;border:1px solid var(--line,#ddd);border-radius:15px;margin-top:12px;background:rgba(255,255,255,.78)}
+.family-workspace input,.family-workspace select,.family-workspace textarea{display:block;width:100%;margin:7px 0 12px;padding:11px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;color:#211a20;font:inherit}
+.family-workspace textarea{min-height:105px;resize:vertical}.family-actions{display:flex;gap:8px;flex-wrap:wrap}
+.family-entry{padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;margin-top:9px}.family-entry p{white-space:pre-wrap;line-height:1.9}
+#familyStatus{font-size:12px;min-height:1.6em;color:#756b72}.family-privacy{font-size:12px;line-height:1.8;color:#756b72}
+</style>
+<section class="panel" id="family">
+<h2>مهر خانواده</h2>
+<p class="muted family-intro">گاهی یک جمله محبت‌آمیز، یک تشکر یا یادآوری یک خاطره می‌تواند دل کسی را گرم کند. اینجا برای نوشتن و نگه‌داشتن حرف‌های خوب درباره عزیزان خانواده است.</p>
+<div class="family-grid" aria-label="اعضای خانواده">
+<article class="family-person"><h3>مادر</h3><p>سپاس از مهر، صبوری و مهربانی مادر</p><button type="button" data-family="مادر" data-family-prompt="مادر عزیزم، از تو برای ... سپاسگزارم. دوست دارم بدانی که ...">نوشتن برای مادر</button></article>
+<article class="family-person"><h3>پدر</h3><p>قدردانی از زحمت‌ها، پشتیبانی و راهنمایی پدر</p><button type="button" data-family="پدر" data-family-prompt="پدر عزیزم، از زحمت‌ها و راهنمایی‌هایت ممنونم؛ چیزی که همیشه از تو می‌آموزم ...">نوشتن برای پدر</button></article>
+<article class="family-person"><h3>خواهر</h3><p>ثبت خاطره‌ها و لحظه‌های صمیمی خواهرانه</p><button type="button" data-family="خواهر" data-family-prompt="خواهر خوبم، یکی از خاطره‌های شیرین من با تو ... است. برایت آرزو می‌کنم ...">نوشتن برای خواهر</button></article>
+<article class="family-person"><h3>برادر</h3><p>یادآوری رفاقت، همراهی و خاطره‌های مشترک</p><button type="button" data-family="برادر" data-family-prompt="برادر عزیزم، همراهی تو برای من ارزشمند است؛ هیچ‌وقت فراموش نمی‌کنم ...">نوشتن برای برادر</button></article>
+<article class="family-person"><h3>همسر</h3><p>بیان عشق، احترام و قدردانی در زندگی مشترک</p><button type="button" data-family="همسر" data-family-prompt="همراه زندگی‌ام، از همراهی و مهربانی‌ات سپاسگزارم. آرزو دارم باهم ...">نوشتن برای همسر</button></article>
+<article class="family-person"><h3>فرزند</h3><p>پیام امید، تشویق و مهر برای فرزند</p><button type="button" data-family="فرزند" data-family-prompt="فرزند نازنینم، به وجودت افتخار می‌کنم. می‌خواهم همیشه بدانی که ...">نوشتن برای فرزند</button></article>
+</div>
+<div class="family-workspace">
+<h3>نامه و دل‌نوشته خانوادگی</h3>
+<label for="familyPerson">این نوشته برای چه کسی است؟</label>
+<select id="familyPerson"><option>مادر</option><option>پدر</option><option>خواهر</option><option>برادر</option><option>همسر</option><option>فرزند</option><option>همه خانواده</option></select>
+<label for="familyTitle">عنوان (اختیاری)</label>
+<input id="familyTitle" maxlength="90" placeholder="مثلاً: یک تشکر از صمیم قلب">
+<label for="familyText">پیام، خاطره یا دل‌نوشته</label>
+<textarea id="familyText" maxlength="5000" placeholder="حرف دلتان را اینجا بنویسید…"></textarea>
+<div class="family-actions"><button type="button" id="familySave">ذخیره نوشته</button><button type="button" id="familyClear">پاک‌کردن متن</button></div>
+<p id="familyStatus" role="status"></p>
+<p class="family-privacy">نوشته‌ها فعلاً فقط در همین مرورگر و دستگاه ذخیره می‌شوند؛ برای هیچ‌یک از اعضای خانواده ارسال نمی‌شوند و دیگران به آن‌ها دسترسی ندارند.</p>
+</div>
+<div class="family-workspace"><h3>نوشته‌های من</h3><div id="familyEntries"><p class="family-privacy">هنوز نوشته‌ای ثبت نشده است.</p></div></div>
+</section>
+<script id="azi-family-script">
+(()=> {
+const $=id=>document.getElementById(id),key='aziwish-family-notes-v1';
+function read(){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function render(){const host=$('familyEntries');host.replaceChildren();const items=read();if(!items.length){const p=document.createElement('p');p.className='family-privacy';p.textContent='هنوز نوشته‌ای ثبت نشده است.';host.append(p);return}items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='family-entry';const heading=document.createElement('strong');heading.textContent=item.person+(item.title?' — '+item.title:'');const meta=document.createElement('small');meta.textContent=' · '+new Date(item.time).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.textContent='حذف نوشته';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('familyStatus').textContent='امکان به‌روزرسانی ذخیره‌سازی وجود ندارد.'}});card.append(heading,meta,body,del);host.append(card)})}
+document.querySelectorAll('[data-family-prompt]').forEach(btn=>btn.addEventListener('click',()=>{$('familyPerson').value=btn.dataset.family;$('familyText').value=btn.dataset.familyPrompt;$('familyText').focus()}));
+$('familySave').addEventListener('click',()=>{const text=$('familyText').value.trim();if(!text){$('familyStatus').textContent='ابتدا پیام یا خاطره خود را بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),person:$('familyPerson').value,title:$('familyTitle').value.trim(),text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('familyText').value='';$('familyTitle').value='';$('familyStatus').textContent='نوشته در همین دستگاه ذخیره شد.';render()}catch{$('familyStatus').textContent='ذخیره‌سازی مرورگر در دسترس نیست.'}});
+$('familyClear').addEventListener('click',()=>{$('familyText').value='';$('familyTitle').value='';$('familyStatus').textContent='متن پاک شد؛ نوشته‌های ذخیره‌شده باقی ماندند.'});
+render();
+})();
+</script>
 <section class="panel" id="joy"><h2>آن‌هایی که می‌خندند تا بخندانند</h2><p class="muted">طنز، لطیفه و خاطره‌های شیرین.</p></section>
 <section class="panel" id="cinema"><h2>سینما و Netflix</h2><p class="muted">معرفی فیلم و سریال و پیوند به منابع رسمی تماشا.</p></section>
 <section class="panel" id="bollywood"><h2>Bollywood</h2><p class="muted">سینمای هند، بازیگران، موسیقی و آثار سینمایی.</p></section>
