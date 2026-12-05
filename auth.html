@@ -99,6 +99,7 @@ footer{color:#9eacbc}
 </div>
 <div id="otpField" class="hidden"><label for="otp">کد تأیید شش‌رقمی</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد ۶ رقمی" maxlength="6"></div>
 <button id="submitBtn" type="submit">ورود</button>
+<button id="resendOtpBtn" type="button" class="secondary hidden">ارسال دوباره کد</button>
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
 <div id="status" class="notice hidden" role="status" aria-live="polite"></div>
@@ -171,7 +172,9 @@ $('authForm').addEventListener('submit',async e=>{
     result=await client.auth.signUp({phone,password,options:{channel:'sms'}});
    }
    if(result.error)throw result.error;
+   if(result.data&&result.data.session){$('logoutBtn').classList.remove('hidden');enterApp();return}
    otpSent=true;$('otpField').classList.remove('hidden');$('otp').required=true;
+   $('resendOtpBtn').classList.remove('hidden');
    $('submitBtn').textContent='تأیید کد و تکمیل ثبت‌نام';
    message(authMethod==='email'?'کد شش‌رقمی به ایمیل فرستاده شد. کد را وارد کنید. اگر ایمیل به‌جای کد پیوند می‌فرستد، قالب Confirm sign up در Supabase باید با {{ .Token }} تنظیم شود.':'کد شش‌رقمی پیامکی فرستاده شد. کد را وارد کنید.','success');
    return;
@@ -201,6 +204,18 @@ $('authForm').addEventListener('submit',async e=>{
   else message('کد تأیید شد. اگر هنوز وارد نشدید، با رمز عبور خود وارد شوید.','success');
  }catch(err){message(err.message||'عملیات انجام نشد.','error')}
  finally{$('submitBtn').disabled=false}
+});
+$('resendOtpBtn').addEventListener('click',async()=>{
+ if(!client||!otpSent)return;
+ const btn=$('resendOtpBtn');btn.disabled=true;
+ try{
+  const result=authMethod==='email'
+   ?await client.auth.resend({type:'signup',email:$('email').value.trim()})
+   :await client.auth.resend({type:'sms',phone:$('phone').value.trim().replace(/[\\s()-]/g,'')});
+  if(result.error)throw result.error;
+  message('درخواست ارسال دوبارهٔ کد ثبت شد. صندوق ورودی و پوشهٔ هرزنامه را بررسی کنید.','success');
+ }catch(err){message(err.message||'ارسال دوبارهٔ کد انجام نشد.','error')}
+ finally{btn.disabled=false}
 });
 $('resetBtn').addEventListener('click',async()=>{
  if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
