@@ -145,7 +145,7 @@ try{
 let result;
 if(authMethod==='email'&&emailOtpPending){
 const email=$('email').value.trim(),token=$('emailOtp').value.trim();
-if(!/^\\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم باشد.');
+if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم باشد.');
 result=await client.auth.verifyOtp({email,token,type:'email'});
 if(result.error)throw result.error;
 await client.auth.signOut();
