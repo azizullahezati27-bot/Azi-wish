@@ -95,8 +95,9 @@ footer{color:#9eacbc}
 </div>
 <div id="phoneFields" class="hidden">
 <label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" maxlength="16">
-<div id="otpField" class="hidden"><label for="otp">کد تأیید پیامکی</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد ۶ رقمی" maxlength="6"></div>
+<label for="phonePassword">رمز عبور</label><input id="phonePassword" type="password" autocomplete="current-password" minlength="8">
 </div>
+<div id="otpField" class="hidden"><label for="otp">کد تأیید شش‌رقمی</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد ۶ رقمی" maxlength="6"></div>
 <button id="submitBtn" type="submit">ورود</button>
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
@@ -109,7 +110,7 @@ footer{color:#9eacbc}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-let mode='login',client=null;
+let mode='login',client=null,authMethod='email',otpSent=false;
 function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'');$('status').classList.remove('hidden')}
 function safeNext(){
  const value=new URLSearchParams(location.search).get('next');
@@ -118,62 +119,102 @@ function safeNext(){
  return './index.html';
 }
 function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
-let authMethod='email',otpSent=false;
-function setMode(next){mode=next;$('submitBtn').textContent=authMethod==='phone'?(otpSent?'تأیید کد و ورود':'ارسال کد تأیید'):next==='login'?'ورود':next==='signup'?'ساخت حساب': 'ثبت رمز جدید';$('loginTab').className=next==='login'?'':'secondary';$('signupTab').className=next==='signup'?'':'secondary';$('password').autocomplete=next==='login'?'current-password':'new-password';$('resetBtn').classList.toggle('hidden',authMethod==='phone'||next!=='login');}
-function setAuthMethod(next){authMethod=next;otpSent=false;$('otpField').classList.add('hidden');$('otp').required=false;$('emailFields').classList.toggle('hidden',next!=='email');$('phoneFields').classList.toggle('hidden',next!=='phone');$('emailMethod').className='method-choice'+(next==='email'?'':' secondary');$('phoneMethod').className='method-choice'+(next==='phone'?'':' secondary');$('emailMethod').setAttribute('aria-pressed',String(next==='email'));$('phoneMethod').setAttribute('aria-pressed',String(next==='phone'));$('email').required=next==='email';$('password').required=next==='email';setMode(mode);}
+function setMode(next){
+ mode=next;
+ $('submitBtn').textContent=mode==='signup'?(otpSent?'تأیید کد و تکمیل ثبت‌نام':'ارسال کد و ثبت‌نام'):mode==='reset'?'ثبت رمز جدید': 'ورود';
+ $('loginTab').className=next==='login'?'':'secondary';
+ $('signupTab').className=next==='signup'?'':'secondary';
+ $('password').autocomplete=next==='login'?'current-password':'new-password';
+ $('phonePassword').autocomplete=next==='login'?'current-password':'new-password';
+ $('resetBtn').classList.toggle('hidden',authMethod!=='email'||next!=='login');
+}
+function setAuthMethod(next){
+ authMethod=next;otpSent=false;
+ $('otpField').classList.add('hidden');$('otp').required=false;$('otp').value='';
+ $('emailFields').classList.toggle('hidden',next!=='email');
+ $('phoneFields').classList.toggle('hidden',next!=='phone');
+ $('emailMethod').className='method-choice'+(next==='email'?'':' secondary');
+ $('phoneMethod').className='method-choice'+(next==='phone'?'':' secondary');
+ $('emailMethod').setAttribute('aria-pressed',String(next==='email'));
+ $('phoneMethod').setAttribute('aria-pressed',String(next==='phone'));
+ $('email').required=next==='email';$('password').required=next==='email';
+ $('phone').required=next==='phone';$('phonePassword').required=next==='phone';
+ setMode(mode);
+}
 $('emailMethod').addEventListener('click',()=>setAuthMethod('email'));
 $('phoneMethod').addEventListener('click',()=>setAuthMethod('phone'));
-$('loginTab').addEventListener('click',()=>setMode('login'));
-$('signupTab').addEventListener('click',()=>setMode('signup'));
+$('loginTab').addEventListener('click',()=>{otpSent=false;$('otpField').classList.add('hidden');setMode('login')});
+$('signupTab').addEventListener('click',()=>{otpSent=false;$('otpField').classList.add('hidden');setMode('signup')});
 setAuthMethod('email');
 const cfg=window.AZI_SUPABASE_CONFIG;
 if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
-$('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
+ $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
 }else{
-client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
-client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}else $('status').classList.add('hidden')});
-client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
+ client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}else $('status').classList.add('hidden')});
+ client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
 }
 $('authForm').addEventListener('submit',async e=>{
-e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
-$('submitBtn').disabled=true;
-try{
-let result;
-if(authMethod==='phone'){
-const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
-if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
-if(!otpSent){
-result=await client.auth.signInWithOtp({phone});
-if(result.error)throw result.error;
-otpSent=true;$('otpField').classList.remove('hidden');$('otp').required=true;$('submitBtn').textContent='تأیید کد و ورود';
-message('کد تأیید به شماره شما فرستاده شد. کد پیامکی را وارد کنید.','success');
-return;
-}
-const token=$('otp').value.trim();
-if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید ۶ رقم باشد.');
-result=await client.auth.verifyOtp({phone,token,type:'sms'});
-}else{
-const email=$('email').value.trim(),password=$('password').value;
-if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
-result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname+(location.search||'')}}):mode==='reset'?await client.auth.updateUser({password}):await client.auth.signInWithPassword({email,password});
-}
-if(result.error)throw result.error;
-if(authMethod==='email'&&mode==='signup'&&!result.data.session){
-message('پیوند تأیید به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی پیوند تأیید بزنید؛ سپس به صفحه AZi Wish برگردید و از بخش ورود وارد شوید.','success');
-return;
-}else if(mode==='reset')message('رمز عبور با موفقیت تغییر کرد.','success');else message('ورود موفق بود.','success');
-if(result.data.session){$('logoutBtn').classList.remove('hidden');if(mode!=='reset')enterApp()}
-}catch(err){message(err.message||'عملیات انجام نشد.','error')}finally{$('submitBtn').disabled=false}
+ e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+ $('submitBtn').disabled=true;
+ try{
+  let result;
+  if(mode==='signup'&&!otpSent){
+   const password=authMethod==='email'?$('password').value:$('phonePassword').value;
+   if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
+   if(authMethod==='email'){
+    const email=$('email').value.trim();
+    result=await client.auth.signUp({email,password});
+   }else{
+    const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
+    if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
+    result=await client.auth.signUp({phone,password,options:{channel:'sms'}});
+   }
+   if(result.error)throw result.error;
+   otpSent=true;$('otpField').classList.remove('hidden');$('otp').required=true;
+   $('submitBtn').textContent='تأیید کد و تکمیل ثبت‌نام';
+   message(authMethod==='email'?'کد شش‌رقمی به ایمیل فرستاده شد. کد را وارد کنید. اگر ایمیل به‌جای کد پیوند می‌فرستد، قالب Confirm sign up در Supabase باید با {{ .Token }} تنظیم شود.':'کد شش‌رقمی پیامکی فرستاده شد. کد را وارد کنید.','success');
+   return;
+  }
+  if(mode==='signup'&&otpSent){
+   const token=$('otp').value.trim();
+   if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم باشد.');
+   result=authMethod==='email'
+    ?await client.auth.verifyOtp({email:$('email').value.trim(),token,type:'signup'})
+    :await client.auth.verifyOtp({phone:$('phone').value.trim().replace(/[\s()-]/g,''),token,type:'sms'});
+  }else if(authMethod==='phone'){
+   const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
+   if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
+   const password=$('phonePassword').value;
+   if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
+   result=await client.auth.signInWithPassword({phone,password});
+  }else{
+   const email=$('email').value.trim(),password=$('password').value;
+   if(mode==='reset'){
+    if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
+    result=await client.auth.updateUser({password});
+   }else result=await client.auth.signInWithPassword({email,password});
+  }
+  if(result.error)throw result.error;
+  if(mode==='reset'){message('رمز عبور با موفقیت تغییر کرد.','success');return}
+  if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
+  else message('کد تأیید شد. اگر هنوز وارد نشدید، با رمز عبور خود وارد شوید.','success');
+ }catch(err){message(err.message||'عملیات انجام نشد.','error')}
+ finally{$('submitBtn').disabled=false}
 });
 $('resetBtn').addEventListener('click',async()=>{
-if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
-const email=$('email').value.trim();if(authMethod!=='email'||!email){message('ابتدا روش ورود با ایمیل را انتخاب و ایمیل خود را وارد کنید.','error');return}
-const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'});
-message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
+ if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
+ const email=$('email').value.trim();if(authMethod!=='email'||!email){message('ابتدا روش ورود با ایمیل را انتخاب و ایمیل خود را وارد کنید.','error');return}
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'});
+ message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
 });
-$('logoutBtn').addEventListener('click',async()=>{if(!client)return;if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;const {error}=await client.auth.signOut({scope:'local'});if(error){message(error.message,'error');return}$('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. اکنون می‌توانید با ایمیل یا شماره دیگری وارد شوید.','success');});
-
-
+$('logoutBtn').addEventListener('click',async()=>{
+ if(!client)return;
+ if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;
+ const {error}=await client.auth.signOut({scope:'local'});
+ if(error){message(error.message,'error');return}
+ $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. اکنون می‌توانید با ایمیل یا شماره دیگری وارد شوید.','success');
+});
 })();
 </script><script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)}window.addEventListener("load",hide,{once:true});setTimeout(hide,3500)})();</script>  <script src="./interactions.js?v=20261206-4"></script>
 </body></html>
