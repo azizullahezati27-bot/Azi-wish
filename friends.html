@@ -14,7 +14,7 @@
 .friend-search input{flex:1;min-width:190px}
 .friend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--friend-line)}
 .friend-row:last-child{border-bottom:0}
-.friend-person{min-width:0;display:flex;flex-direction:column;gap:4px}
+.friend-person{min-width:0;display:flex;flex-direction:column;gap:4px}.friend-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#eef2f6;border:1px solid var(--friend-line);font-size:20px}.friend-avatar img{width:100%;height:100%;object-fit:cover}
 .friend-person strong{color:var(--friend-ink)}
 .friend-person small{color:#718094;direction:ltr;text-align:right}
 .friend-actions{display:flex;gap:6px;flex-wrap:wrap}
@@ -71,8 +71,8 @@ const labels={education:'تحصیلات',occupation:'کار و حرفه',locatio
 const say=(id,msg)=>$(id).textContent=msg;
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function profileMap(rows){const map={};(rows||[]).forEach(p=>map[p.id]=p);return map}
-async function getProfiles(ids){if(!ids.length)return{};const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(ids)]);if(error)throw error;return profileMap(data)}
-function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),name=node('strong','',(person.avatar_url||'👤')+' '+(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','','@'+(person.username||''));info.append(name,username);row.append(info,actions);return row}
+async function getProfiles(ids){if(!ids.length)return{};const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(ids)]);if(error)throw error;const avatars=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,ids):{};(data||[]).forEach(p=>p.avatar_url=avatars[p.id]||null);return profileMap(data)}
+function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),avatar=node('span','friend-avatar'),name=node('strong','',(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','','@'+(person.username||''));if(person.avatar_url){const img=node('img');img.src=person.avatar_url;img.alt='عکس پروفایل';avatar.append(img)}else avatar.textContent='👤';info.append(avatar,name,username);row.append(info,actions);return row}
 function button(label,fn,secondary=false){const b=node('button',secondary?'friend-secondary':'',label);b.type='button';b.addEventListener('click',fn);return b}
 async function searchPeople(){
  const term=$('personSearch').value.trim();$('searchResults').replaceChildren();if(term.length<3){say('searchStatus','حداقل سه نویسه وارد کنید.');return}
@@ -81,6 +81,7 @@ async function searchPeople(){
  if(error){say('searchStatus','جستجو انجام نشد: '+error.message);return}
  if(!data?.length){say('searchStatus','کاربری پیدا نشد.');return}
  say('searchStatus',data.length+' نتیجه پیدا شد.');
+ const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,data.map(p=>p.id)):{};data.forEach(p=>p.avatar_url=avatarUrls[p.id]||null);
  for(const p of data){
   const actions=node('div','friend-actions');
   if(p.relation==='none')actions.append(button('درخواست دوستی',()=>sendRequest(p.id)));
@@ -144,5 +145,5 @@ $('searchBtn').addEventListener('click',searchPeople);
 $('personSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPeople()});
 $('savePrivacy').addEventListener('click',saveDetails);
 init();
-</script><script src="./language.js?v=20261205-6"></script>  <script src="./interactions.js?v=20261206-4"></script>
+</script><script src="./avatar-client.js?v=20261206-1"></script><script src="./language.js?v=20261205-6"></script>  <script src="./interactions.js?v=20261206-4"></script>
 </body></html>
