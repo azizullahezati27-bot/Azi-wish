@@ -9,7 +9,7 @@ create table if not exists public.profiles (
   username text not null unique,
   first_name text not null default '',
   last_name text not null default '',
-  display_name text not null default 'عضو AZI-wish',
+  display_name text not null default '',
   bio text not null default '',
   avatar_url text,
   created_at timestamptz not null default now(),
@@ -113,7 +113,7 @@ begin
   values (
     new.id,
     candidate,
-    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), 'عضو AZI-wish')
+    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), candidate)
   )
   on conflict (id) do nothing;
   return new;
