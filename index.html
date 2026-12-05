@@ -208,8 +208,12 @@ async function saveProfile(){
  await loadProfile();
 }
 async function logout(){
- const {error}=await db.auth.signOut();
+ if(!session)return;
+ if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;
+ const {error}=await db.auth.signOut({scope:'local'});
  if(error){status('profileStatus','خروج ناموفق بود: '+error.message);return}
+ session=null;profile=null;
+ location.replace('./auth.html?switch=1');
 }
 async function publishPost(){
  if(!session){alert('برای انتشار نوشته ابتدا وارد شوید.');location.href='./auth.html';return}
