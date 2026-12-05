@@ -147,8 +147,8 @@ nav a{border-color:rgba(205,224,242,.34)}
 <div class="tile"><a href="./index.html#share">↗️ اشتراک‌گذاری AZi</a></div>
 
 </div></section>
-<section class="section" id="profile"><h2>صفحه شخصی من</h2><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <a class="action outline" href="./profile.html">تنظیم عکس پروفایل</a> <button id="logoutOnline" type="button">خروج از حساب</button></div>
-<div id="profileEditor"><p class="muted">پروفایل شما پس از اتصال پایگاه داده ذخیره می‌شود.</p><input id="name" maxlength="40" placeholder="نام نمایشی"><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه"></textarea><button id="saveProfileBtn" type="button">ذخیره پروفایل</button></div><div class="notification-mini" id="notifications"><div class="notification-mini-head"><strong>اعلان‌ها</strong><span id="notificationCount" class="notification-count" aria-live="polite">0</span><button id="markAllNotificationsRead" class="outline" type="button">خواندن همه</button></div><p id="notificationStatus" class="notice" aria-live="polite">اعلان‌های حساب شما در اینجا نمایش داده می‌شوند.</p><div id="notificationList" class="notification-list"></div></div></section>
+<section class="section" id="profile"><h2>صفحه شخصی من</h2><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileFatherName"></div><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <a class="action outline" href="./profile.html">تنظیم عکس پروفایل</a> <button id="logoutOnline" type="button">خروج از حساب</button></div>
+<div id="profileEditor"><p class="muted">برای تکمیل پروفایل، نام، نام پدر و تخلص خود را وارد کنید. نام پدر فقط برای خود شما قابل مشاهده است.</p><label for="firstName">نام</label><input id="firstName" maxlength="40" autocomplete="given-name" placeholder="نام"><label for="fatherName">نام پدر</label><input id="fatherName" maxlength="40" placeholder="نام پدر"><label for="lastName">تخلص</label><input id="lastName" maxlength="40" autocomplete="family-name" placeholder="تخلص"><label for="avatar">تصویر نمایشی</label><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه (اختیاری)"></textarea><button id="saveProfileBtn" type="button">ذخیره مشخصات پروفایل</button></div><div class="notification-mini" id="notifications"><div class="notification-mini-head"><strong>اعلان‌ها</strong><span id="notificationCount" class="notification-count" aria-live="polite">0</span><button id="markAllNotificationsRead" class="outline" type="button">خواندن همه</button></div><p id="notificationStatus" class="notice" aria-live="polite">اعلان‌های حساب شما در اینجا نمایش داده می‌شوند.</p><div id="notificationList" class="notification-list"></div></div></section>
 <section class="section" id="share"><h2>اشتراک‌گذاری AZi</h2><p>لینک رسمی برنامه را برای دوستان خود بفرستید.</p><div class="share-row"><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="Facebook">Facebook</button><button type="button" data-share="Instagram">Instagram</button><button type="button" data-share="X">X / Twitter</button></div><p id="shareStatus" class="notice">در صورت پشتیبانی دستگاه، منوی اشتراک‌گذاری باز می‌شود؛ در غیر آن لینک کپی می‌شود.</p></section>
 </main><footer>AZi Wish © 2026<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -173,23 +173,32 @@ function setAuthUI(){
 }
 function escapeText(value){return String(value??'')}
 async function loadProfile(){
- if(!session){profile=null;setAuthUI();return}
- const {data,error}=await db.from('profiles').select('id,username,display_name,bio,avatar_url').eq('id',session.user.id).maybeSingle();
+ if(!session){profile=null;window.profilePrivate=null;setAuthUI();return}
+ const {data,error}=await db.from('profiles').select('id,username,first_name,last_name,display_name,bio,avatar_url').eq('id',session.user.id).maybeSingle();
  if(error){status('profileStatus','خطا در دریافت پروفایل: '+error.message);return}
  profile=data;
+ const privateResult=await db.from('profile_private_details').select('father_name').eq('user_id',session.user.id).maybeSingle();
+ if(privateResult.error){status('profileStatus','دریافت نام پدر ممکن نشد: '+privateResult.error.message);return}
+ window.profilePrivate=privateResult.data||{father_name:''};
  if(profile){
-  $('profileName').textContent=profile.display_name||profile.username;
-  $('profileBio').textContent=profile.bio||'عضو AZI-wish';
+  const fullName=[profile.first_name,profile.last_name].filter(Boolean).join(' ');
+  $('profileName').textContent=fullName||profile.username||'پروفایل AZi Wish';
+  $('profileFatherName').textContent=window.profilePrivate.father_name?'نام پدر: '+window.profilePrivate.father_name:'';
+  $('profileBio').textContent=profile.bio||'';
   const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,[session.user.id]):{};if(window.aziSetAvatarElement)window.aziSetAvatarElement($('profileAvatar'),avatarUrls[session.user.id],profile.avatar_url||'😊');else $('profileAvatar').textContent=profile.avatar_url||'😊';
-  $('name').value=profile.display_name||'';
+  $('firstName').value=profile.first_name||'';
+  $('fatherName').value=window.profilePrivate.father_name||'';
+  $('lastName').value=profile.last_name||'';
   $('bio').value=profile.bio||'';
   $('avatar').value=profile.avatar_url||'😊';
-  $('profileView').classList.remove('hidden');
-  $('profileEditor').classList.add('hidden');
+  const complete=!!(profile.first_name&&window.profilePrivate.father_name&&profile.last_name);
+  $('profileView').classList.toggle('hidden',!complete);
+  $('profileEditor').classList.toggle('hidden',complete);
+  if(!complete)status('profileStatus','برای تکمیل حساب، نام، نام پدر و تخلص را ثبت کنید.');
  }else{
   $('profileView').classList.add('hidden');
   $('profileEditor').classList.remove('hidden');
-  status('profileStatus','پروفایل هنوز آماده نیست؛ نام نمایشی خود را ثبت کنید.');
+  status('profileStatus','مشخصات اصلی خود را ثبت کنید.');
  }
  setAuthUI();
 }
@@ -227,18 +236,24 @@ function subscribeNotifications(){
 }
 async function showEditor(){
  if(!session){location.href='./auth.html';return}
- $('name').value=profile?.display_name||'';
+ $('firstName').value=profile?.first_name||'';
+ $('fatherName').value=window.profilePrivate?.father_name||'';
+ $('lastName').value=profile?.last_name||'';
  $('bio').value=profile?.bio||'';
  $('avatar').value=profile?.avatar_url||'😊';
  $('profileEditor').classList.remove('hidden');
 }
 async function saveProfile(){
  if(!session){alert('ابتدا وارد حساب آنلاین شوید.');location.href='./auth.html';return}
- const display_name=$('name').value.trim(),bio=$('bio').value.trim(),avatar_url=$('avatar').value;
- if(!display_name){alert('لطفاً نام نمایشی را وارد کنید.');return}
- const {error}=await db.from('profiles').update({display_name,bio,avatar_url}).eq('id',session.user.id);
- if(error){status('profileStatus','ذخیره پروفایل ناموفق بود: '+error.message);return}
- status('profileStatus','پروفایل آنلاین ذخیره شد.');
+ const first_name=$('firstName').value.trim(),father_name=$('fatherName').value.trim(),last_name=$('lastName').value.trim();
+ const bio=$('bio').value.trim(),avatar_url=$('avatar').value;
+ if(!first_name||!father_name||!last_name){alert('لطفاً نام، نام پدر و تخلص را هر سه وارد کنید.');return}
+ const display_name=[first_name,last_name].join(' ');
+ const privateResult=await db.from('profile_private_details').upsert({user_id:session.user.id,father_name,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(privateResult.error){status('profileStatus','ذخیره نام پدر ناموفق بود: '+privateResult.error.message);return}
+ const {error}=await db.from('profiles').update({first_name,last_name,display_name,bio,avatar_url}).eq('id',session.user.id);
+ if(error){status('profileStatus','ذخیره نام و تخلص ناموفق بود: '+error.message);return}
+ status('profileStatus','نام، نام پدر و تخلص با موفقیت ذخیره شد.');
  await loadProfile();
 }
 async function logout(){
