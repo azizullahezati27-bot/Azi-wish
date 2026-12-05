@@ -35,7 +35,63 @@
 <a class="tile" href="#cinema"><strong>سینما و Netflix</strong></a>
 <a class="tile" href="#bollywood"><strong>Bollywood</strong></a>
 </section>
-<section class="panel" id="wonder"><h2>عالم خیال</h2><p class="muted">فضایی برای رویاها، نوشته‌های الهام‌بخش و آرامش.</p></section>
+<style id="azi-wonder-style">
+#wonder .wonder-intro{max-width:760px;line-height:2}
+.wonder-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.wonder-world{padding:16px;border:1px solid var(--line,#ddd);border-radius:16px;background:rgba(255,255,255,.78)}
+.wonder-world h3{margin:0 0 6px;font-size:16px}.wonder-world p{margin:0 0 12px;font-size:13px;line-height:1.9;color:#71666d}
+.wonder-world button,.wonder-actions button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 12px;background:#211a20;color:#fff;cursor:pointer}
+.wonder-workspace{border:1px solid var(--line,#ddd);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,255,255,.75)}
+.wonder-workspace textarea,.wonder-workspace select{width:100%;padding:11px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit;background:#fff;color:#211a20}
+.wonder-workspace textarea{min-height:110px;resize:vertical}.wonder-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#wonderStatus{min-height:1.7em;font-size:12px;color:#756b72}
+#wonderEntries{display:grid;gap:9px;margin-top:12px}.wonder-entry{padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}.wonder-entry p{white-space:pre-wrap;margin:7px 0}
+.wonder-breath{display:flex;align-items:center;justify-content:center;min-height:150px;margin:12px auto;max-width:260px;border:1px solid var(--line,#ddd);border-radius:18px;background:radial-gradient(circle,#f8e8ee,#fff 72%);text-align:center;padding:18px}
+.wonder-breath span{font-weight:bold;color:#6d4d5b}.wonder-note{font-size:12px;color:#756b72}
+@media(prefers-reduced-motion:no-preference){.wonder-breath.is-breathing span{animation:wonderBreath 8s ease-in-out infinite}@keyframes wonderBreath{0%,100%{transform:scale(.88);opacity:.7}50%{transform:scale(1.13);opacity:1}}}
+</style>
+<section class="panel" id="wonder">
+<h2>عالم خیال</h2>
+<p class="muted wonder-intro">به گوشه‌ای از جهان خیال خوش آمدید؛ جایی برای ساختن دنیاهای ذهنی، نوشتن آرزوها و مکثی کوتاه در میان شلوغی روز. این فضا جای کمک حرفه‌ای یا رسیدگی به مشکلات واقعی را نمی‌گیرد؛ فقط فرصتی آرام برای نفس تازه کردن و خلاقیت است.</p>
+<div class="wonder-worlds" aria-label="جهان‌های خیالی">
+<article class="wonder-world"><h3>کهکشان آرزوها</h3><p>سفری خیالی میان ستاره‌ها؛ برای تصور آینده‌ای روشن و هدف‌هایی که دوست دارید به آن‌ها برسید.</p><button type="button" data-wonder-prompt="در کهکشان آرزوها، من به ستاره‌ای رسیدم که نامش ... بود. آرزوی من این است که ...">ورود به این جهان</button></article>
+<article class="wonder-world"><h3>باغ آرامش</h3><p>باغی خیالی با صدای آب و نسیم؛ چند لحظه مکث و توجه به نفس‌ها.</p><button type="button" data-wonder-prompt="در باغ آرامش، صدای ... را می‌شنوم و احساس می‌کنم ...">ورود به این جهان</button></article>
+<article class="wonder-world"><h3>شهر قصه‌ها</h3><p>شهری که شما نویسنده‌اش هستید؛ شخصیت‌ها، ماجراها و پایان را خودتان می‌سازید.</p><button type="button" data-wonder-prompt="قصه من از شهری آغاز می‌شود که ... شخصیت اصلی آن ... است و ماجرا وقتی شروع شد که ...">ورود به این جهان</button></article>
+<article class="wonder-world"><h3>ساحل فردا</h3><p>تصویر روزی بهتر؛ قدم‌های کوچک و واقعی که می‌توانند شما را به آن نزدیک کنند.</p><button type="button" data-wonder-prompt="اگر فردای دلخواهم را تصور کنم، صبحم با ... آغاز می‌شود و نخستین قدم من ... خواهد بود.">ورود به این جهان</button></article>
+</div>
+<div class="wonder-workspace">
+<h3>دفتر خیال من</h3>
+<label for="wonderMood">حال امروز من</label>
+<select id="wonderMood"><option value="آرام">آرام</option><option value="امیدوار">امیدوار</option><option value="خسته">خسته</option><option value="اندوهگین">اندوهگین</option><option value="پر از ایده">پر از ایده</option><option value="نامشخص">نمی‌دانم</option></select>
+<label for="wonderText">داستان، آرزو یا تصویری که در ذهن دارم</label>
+<textarea id="wonderText" placeholder="از هرجا که دوست دارید آغاز کنید…"></textarea>
+<div class="wonder-actions"><button type="button" id="wonderSave">ذخیره نوشته</button><button type="button" id="wonderClear" class="outline">پاک‌کردن نوشته</button><button type="button" id="wonderNewPrompt" class="outline">ایده تازه</button></div>
+<p id="wonderStatus" role="status"></p>
+<p class="wonder-note">یادداشت‌های این دفتر فقط در همین مرورگر و دستگاه ذخیره می‌شوند و به حساب کاربری یا دستگاه دیگر منتقل نمی‌شوند.</p>
+</div>
+<div class="wonder-workspace">
+<h3>یک مکث کوتاه</h3><p class="muted">اگر مایل هستید، چند دور آرام نفس بکشید: چهار شماره دم، چهار شماره بازدم. هر زمان خواستید می‌توانید متوقف شوید.</p>
+<div class="wonder-breath" id="wonderBreath"><span id="wonderBreathText">آماده‌اید؟</span></div>
+<div class="wonder-actions"><button type="button" id="wonderBreathStart">شروع تمرین</button><button type="button" id="wonderBreathStop" class="outline">توقف</button></div>
+</div>
+<div class="wonder-workspace"><h3>یادداشت‌های ذخیره‌شده</h3><div id="wonderEntries"><p class="wonder-note">هنوز یادداشتی ذخیره نشده است.</p></div></div>
+</section>
+<script id="azi-wonder-script">
+(()=> {
+const $=id=>document.getElementById(id), key='aziwish-wonder-notes-v1';
+const prompts=['اگر می‌توانستم یک کتابخانه میان ستاره‌ها بسازم، در آن چه می‌گذاشتم؟','یک روز ایده‌آل را با پنج جمله توصیف کنید.','برای خودِ آینده‌ام چه پیام مهربانی دارم؟','اگر یک شهر تازه می‌ساختم، قانون نخست آن چه بود؟'];
+function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function render(){const host=$('wonderEntries'),items=read();host.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='wonder-note';p.textContent='هنوز یادداشتی ذخیره نشده است.';host.append(p);return}items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='wonder-entry';const meta=document.createElement('small');meta.textContent=item.mood+' · '+new Date(item.time).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.className='outline';del.textContent='حذف';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('wonderStatus').textContent='ذخیره‌سازی در این مرورگر ممکن نیست.'}});card.append(meta,body,del);host.append(card)})}
+document.querySelectorAll('[data-wonder-prompt]').forEach(button=>button.addEventListener('click',()=>{$('wonderText').value=button.dataset.wonderPrompt;$('wonderText').focus()}));
+$('wonderSave').addEventListener('click',()=>{const text=$('wonderText').value.trim();if(!text){$('wonderStatus').textContent='ابتدا چیزی بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),mood:$('wonderMood').value,text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('wonderText').value='';$('wonderStatus').textContent='یادداشت در همین دستگاه ذخیره شد.';render()}catch{$('wonderStatus').textContent='فضای ذخیره‌سازی مرورگر در دسترس نیست.'}});
+$('wonderClear').addEventListener('click',()=>{$('wonderText').value='';$('wonderStatus').textContent='متن پاک شد؛ یادداشت‌های ذخیره‌شده دست‌نخورده ماندند.'});
+$('wonderNewPrompt').addEventListener('click',()=>{$('wonderText').value=prompts[Math.floor(Math.random()*prompts.length)];$('wonderText').focus()});
+let breathTimer=null,phase=0;
+function stopBreath(){if(breathTimer)clearInterval(breathTimer);breathTimer=null;phase=0;$('wonderBreath').classList.remove('is-breathing');$('wonderBreathText').textContent='هر وقت خواستید دوباره آغاز کنید.'}
+$('wonderBreathStart').addEventListener('click',()=>{stopBreath();const labels=['دم آرام — چهار شماره','بازدم آرام — چهار شماره'];const update=()=>{$('wonderBreathText').textContent=labels[phase%2];phase++};$('wonderBreath').classList.add('is-breathing');update();breathTimer=setInterval(update,4000)});
+$('wonderBreathStop').addEventListener('click',stopBreath);render();
+})();
+</script>
 <section class="panel" id="poetry">
 <h2>گنجینه شعر فارسی</h2>
 <p class="muted">گزیده‌هایی از آثار کلاسیک مولانا و حافظ. این مجموعه در نسخه‌های بعدی قابل گسترش است.</p>
