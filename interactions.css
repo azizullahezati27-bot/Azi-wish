@@ -1,9 +1,12 @@
 body{color:var(--azi-user-text)!important}
 body :is(h1,h2,h3,h4,p,li,label,strong,small,.muted,.note,.kicker,.poetry-verse,.post-comment,.contact-row small,button,a,input,textarea,select,option){color:var(--azi-user-text)}
-.azi-color-dock{position:fixed;z-index:1000;inset:auto 12px 12px auto;display:flex;align-items:flex-end;gap:6px;flex-direction:column}.azi-color-tools{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}.azi-color-tools{position:static;display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}
+.azi-color-dock{position:fixed;z-index:1000;inset:auto 12px 12px auto;display:flex;align-items:flex-end;gap:6px;flex-direction:column}
+.azi-color-tools{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #bba6b2;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 5px 22px #0002;color:#3e3440;font:11px Tahoma,Arial,sans-serif}
+.azi-color-tools.azi-color-hidden{display:none}
 .azi-color-tools span{font-size:11px;white-space:nowrap}
 .azi-color-tools button{width:20px;height:20px;min-width:20px;padding:0;border-radius:50%;border:2px solid #fff;outline:1px solid #8b7d86;cursor:pointer}
 .azi-color-tools button[aria-pressed=true]{outline:2px solid #3c2635;outline-offset:2px}
+.azi-color-open{padding:6px 11px;border:1px solid #9a8793;border-radius:12px;background:rgba(255,255,255,.95);color:#3e3440!important;font:11px Tahoma,Arial,sans-serif;box-shadow:0 3px 12px #0002;cursor:pointer}
 .azi-long-copy{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .azi-long-copy.azi-expanded{display:block;overflow:visible}
 .azi-read-more{display:inline-block!important;margin:2px 0 8px;padding:0;border:0!important;background:transparent!important;color:var(--azi-accent-text)!important;font:10px/1.5 Tahoma,Arial,sans-serif!important;text-decoration:underline;cursor:pointer}
