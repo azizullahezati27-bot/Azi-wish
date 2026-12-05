@@ -7,7 +7,7 @@
  window.AZI_GET_ACTIVE_CONVERSATION=()=>({db,session,currentId});
  const escapeText=s=>String(s??'');
  const makeId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
- const extFor=mime=>mime.includes('ogg')?'ogg':mime.includes('mp4')?'m4a':mime.includes('mpeg')?'mp3':mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':mime.includes('video')?'mp4':mime.includes('jpeg')?'jpg':'webm';
+ const extFor=mime=>mime.includes('pdf')?'pdf':mime.includes('wordprocessingml')?'docx':mime.includes('msword')?'doc':mime.includes('spreadsheetml')?'xlsx':mime.includes('excel')?'xls':mime.includes('text/plain')?'txt':mime.includes('ogg')?'ogg':mime.includes('mp4')?'m4a':mime.includes('mpeg')?'mp3':mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':mime.includes('video')?'mp4':mime.includes('jpeg')?'jpg':'webm';
 
  function addMessageRow(message,authorName){
   const wrap=document.createElement('div');
@@ -95,6 +95,8 @@
     if(urlError){const err=document.createElement('p');err.textContent='رسانه قابل دسترسی نیست.';card.append(err)}
     else if(media.media_kind==='image'){
      const img=document.createElement('img');img.src=urlData.signedUrl;img.alt='تصویر ارسالی';img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:360px;border-radius:10px';card.append(img);
+    }else if(media.media_kind==='document'){
+     const link=document.createElement('a');link.href=urlData.signedUrl;link.target='_blank';link.rel='noopener';link.download=media.original_name||'document';link.textContent='دریافت سند: '+(media.original_name||'فایل پیوست');link.style.cssText='display:inline-block;padding:10px 13px;border:1px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere';card.append(link);
     }else{
      const video=document.createElement('video');video.src=urlData.signedUrl;video.controls=true;video.playsInline=true;video.style.cssText='display:block;width:100%;max-height:360px;border-radius:10px';card.append(video);
     }
@@ -183,9 +185,10 @@
   if(file.size>25*1024*1024){say('حجم فایل نباید بیشتر از ۲۵ مگابایت باشد.');return}
   const mime=file.type||'';
   const contentType=mime.split(';')[0].trim().toLowerCase();
-  const valid=kind==='audio'?contentType.startsWith('audio/'):kind==='image'?contentType.startsWith('image/'):contentType.startsWith('video/');
+  const docs=['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/plain'];
+  const valid=kind==='audio'?contentType.startsWith('audio/'):kind==='image'?contentType.startsWith('image/'):kind==='video'?contentType.startsWith('video/'):kind==='document'?docs.includes(contentType):false;
   if(!valid){say('نوع فایل با گزینه انتخاب‌شده مطابقت ندارد.');return}
-  const allowed=['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'];
+  const allowed=['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm',...docs];
   if(!allowed.includes(contentType)){say('این قالب فایل پشتیبانی نمی‌شود.');return}
   const path=currentId+'/'+session.user.id+'/'+makeId()+'.'+extFor(contentType);
   say('در حال بارگذاری رسانه…');
@@ -197,7 +200,7 @@
    original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:contentType,byte_size:file.size,...expiry
   });
   if(rowError){await db.storage.from(BUCKET).remove([path]);say('ثبت اطلاعات رسانه ناموفق بود: '+rowError.message);return}
-  say(kind==='audio'?'صوت فرستاده شد؛ پس از دومین پخش کامل، دو دقیقه بعد حذف می‌شود.': 'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
+  say(kind==='audio'?'صوت فرستاده شد؛ پس از دومین پخش کامل، دو دقیقه بعد حذف می‌شود.':kind==='document'?'سند / PDF فرستاده شد؛ فایل پس از ۱۲ ساعت منقضی می‌شود.':'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
   await loadMessages();
  }
 
