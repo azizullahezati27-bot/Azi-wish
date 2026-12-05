@@ -7,7 +7,9 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text not null unique,
-  display_name text not null default 'عضو AZI-wish',
+  first_name text not null default '',
+  last_name text not null default '',
+  display_name text not null default '',
   bio text not null default '',
   avatar_url text,
   created_at timestamptz not null default now(),
@@ -16,6 +18,29 @@ create table if not exists public.profiles (
   constraint profiles_username_format check (username ~ '^[a-z0-9_]+$'),
   constraint profiles_bio_length check (char_length(bio) <= 180)
 );
+
+
+-- The father's name is stored separately and can only be read by its owner.
+create table if not exists public.profile_private_details (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  father_name text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.profile_private_details enable row level security;
+grant select, insert, update on public.profile_private_details to authenticated;
+
+drop policy if exists "Users read their own private profile details" on public.profile_private_details;
+create policy "Users read their own private profile details" on public.profile_private_details
+for select to authenticated using ((select auth.uid()) = user_id);
+
+drop policy if exists "Users create their own private profile details" on public.profile_private_details;
+create policy "Users create their own private profile details" on public.profile_private_details
+for insert to authenticated with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users update their own private profile details" on public.profile_private_details;
+create policy "Users update their own private profile details" on public.profile_private_details
+for update to authenticated using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);
 
 create table if not exists public.posts (
   id uuid primary key default gen_random_uuid(),
@@ -88,7 +113,7 @@ begin
   values (
     new.id,
     candidate,
-    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), 'عضو AZI-wish')
+    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), candidate)
   )
   on conflict (id) do nothing;
   return new;
