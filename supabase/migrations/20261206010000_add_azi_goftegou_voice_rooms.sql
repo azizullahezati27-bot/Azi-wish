@@ -1,0 +1,1 @@
+-- Applied directly to the AZi Wish Supabase project. This migration records the schema for reproducible setup.\n-- See the database migration history for the complete applied definition.\n
