@@ -92,11 +92,6 @@ footer{color:#9eacbc}
 <label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254">
 <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8">
 </div>
-<div id="emailOtpField" class="hidden">
-<label for="emailOtp">کد شش‌رقمی ارسال‌شده به ایمیل</label>
-<input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="6">
-<p class="muted">کد را از ایمیل بردارید و همین‌جا وارد کنید؛ روی لینک تأیید کلیک نکنید.</p>
-</div>
 <div id="phoneFields" class="hidden">
 <label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" maxlength="16">
 <div id="otpField" class="hidden"><label for="otp">کد تأیید پیامکی</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد ۶ رقمی" maxlength="6"></div>
@@ -122,8 +117,8 @@ function safeNext(){
  return './index.html';
 }
 function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
-let authMethod='email',otpSent=false,emailOtpPending=false;
-function setMode(next){mode=next;$('submitBtn').textContent=authMethod==='phone'?(otpSent?'تأیید کد و ورود':'ارسال کد تأیید'):emailOtpPending?'تأیید کد ایمیل':next==='login'?'ورود':next==='signup'?'ساخت حساب': 'ثبت رمز جدید';$('loginTab').className=next==='login'?'':'secondary';$('signupTab').className=next==='signup'?'':'secondary';$('password').autocomplete=next==='login'?'current-password':'new-password';$('resetBtn').classList.toggle('hidden',authMethod==='phone'||next!=='login');}
+let authMethod='email',otpSent=false;
+function setMode(next){mode=next;$('submitBtn').textContent=authMethod==='phone'?(otpSent?'تأیید کد و ورود':'ارسال کد تأیید'):next==='login'?'ورود':next==='signup'?'ساخت حساب': 'ثبت رمز جدید';$('loginTab').className=next==='login'?'':'secondary';$('signupTab').className=next==='signup'?'':'secondary';$('password').autocomplete=next==='login'?'current-password':'new-password';$('resetBtn').classList.toggle('hidden',authMethod==='phone'||next!=='login');}
 function setAuthMethod(next){authMethod=next;otpSent=false;$('otpField').classList.add('hidden');$('otp').required=false;$('emailFields').classList.toggle('hidden',next!=='email');$('emailOtpField').classList.toggle('hidden',next!=='email'||!emailOtpPending);$('phoneFields').classList.toggle('hidden',next!=='phone');$('emailMethod').className='method-choice'+(next==='email'?'':' secondary');$('phoneMethod').className='method-choice'+(next==='phone'?'':' secondary');$('emailMethod').setAttribute('aria-pressed',String(next==='email'));$('phoneMethod').setAttribute('aria-pressed',String(next==='phone'));$('email').required=next==='email';$('password').required=next==='email';setMode(mode);}
 $('emailMethod').addEventListener('click',()=>setAuthMethod('email'));
 $('phoneMethod').addEventListener('click',()=>setAuthMethod('phone'));
@@ -143,17 +138,7 @@ e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم 
 $('submitBtn').disabled=true;
 try{
 let result;
-if(authMethod==='email'&&emailOtpPending){
-const email=$('email').value.trim(),token=$('emailOtp').value.trim();
-if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم باشد.');
-result=await client.auth.verifyOtp({email,token,type:'email'});
-if(result.error)throw result.error;
-await client.auth.signOut();
-emailOtpPending=false;$('emailOtpField').classList.add('hidden');$('emailOtp').required=false;$('emailOtp').value='';
-setMode('login');
-message('ایمیل تأیید شد و حساب شما ساخته شد. اکنون از بخش «ورود» با ایمیل و رمز عبور وارد شوید.','success');
-return;
-}else if(authMethod==='phone'){
+if(authMethod==='phone'){
 const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
 if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
 if(!otpSent){
@@ -173,9 +158,7 @@ result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRe
 }
 if(result.error)throw result.error;
 if(authMethod==='email'&&mode==='signup'&&!result.data.session){
-emailOtpPending=true;$('emailOtpField').classList.remove('hidden');
-$('emailOtp').required=true;$('submitBtn').textContent='تأیید کد ایمیل';
-message('کد شش‌رقمی به ایمیل شما فرستاده شد. آن را در کادر کد وارد کنید.','success');
+message('پیوند تأیید به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی پیوند تأیید بزنید؛ سپس به صفحه AZi Wish برگردید و از بخش ورود وارد شوید.','success');
 return;
 }else if(mode==='reset')message('رمز عبور با موفقیت تغییر کرد.','success');else message('ورود موفق بود.','success');
 if(result.data.session){$('logoutBtn').classList.remove('hidden');if(mode!=='reset')enterApp()}
