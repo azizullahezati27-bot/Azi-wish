@@ -309,7 +309,7 @@ async function showPosts(){
  data.forEach(post=>{
   const article=document.createElement('article');article.className='post';
   const author=post.profiles||{},heading=document.createElement('strong');
-  heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'عضو AZI-wish');
+  heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'کاربر AZi Wish');
   const paragraph=document.createElement('p');paragraph.textContent=post.body;
   const date=document.createElement('small');date.dataset.aziTimestamp=post.created_at;date.textContent=new Date(post.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
   const actions=document.createElement('div');actions.className='post-actions';
