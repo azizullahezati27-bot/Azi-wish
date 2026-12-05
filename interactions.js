@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const light=[['ذغالی','#51414c','#a34d70'],['آبی نفتی','#234b62','#287b91'],['زرشکی','#71364a','#a34d70'],['بنفش','#59466f','#8763a5'],['قهوه‌ای','#654b37','#a16d43'],['مشکی','#25232a','#6d5265']];
+const light=[['ذغالی','#51414c','#a34d70'],['آبی نفتی','#234b62','#287b91'],['زرشکی','#71364a','#a34d70'],['بنفش','#59466f','#8763a5'],['قهوه‌ای','#654b37','#a16d43'],['سفید','#ffffff','#dceeff']];
 const dark=[['سفید','#ffffff','#dceeff'],['آبی روشن','#c5e5f7','#8ec9e8'],['صورتی ملایم','#f6dce8','#f0aeca'],['طلایی روشن','#f0dfb4','#d9bd7a'],['نعنایی','#d4eadf','#9bcdb5'],['یاسی','#e3d9fa','#bda5e8']];
 let palette=light;
 function setColor(i,save=true){const p=palette[i]||palette[0];document.documentElement.style.setProperty('--azi-user-text',p[1]);document.documentElement.style.setProperty('--azi-accent-text',p[2]);document.querySelectorAll('.azi-color-tools button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));if(save)try{localStorage.setItem('azi-text-color',String(i))}catch{}}
