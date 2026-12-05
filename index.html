@@ -120,6 +120,7 @@ nav a{border-color:rgba(205,224,242,.34)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./auth-guard.js"></script>
+<link rel="stylesheet" href="./interactions.css?v=20261206-1">
 </head>
 <body>
 <div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
@@ -359,4 +360,5 @@ document.getElementById('shareLocationBtn')?.addEventListener('click',()=>{
  },()=>{out.textContent='اجازه مکان داده نشد یا دریافت مکان ممکن نشد.';},{enableHighAccuracy:true,timeout:10000});
 });
 </script>
-<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script></body></html>
+<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script><script src="./interactions.js?v=20261206-1"></script>
+</body></html>
