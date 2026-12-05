@@ -123,13 +123,13 @@ nav a{border-color:rgba(205,224,242,.34)}
 <body>
 <div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
 <header><div class="brand" aria-label="Azi Wish">Azi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p></header>
+<section class="account-toolbar" aria-label="پنل اختصاصی کاربر"><a href="#notifications">اعلان‌ها</a><a href="./friends.html#incomingList">درخواست‌ها</a><a href="#profile">پروفایل من</a><button id="topLogout" type="button" class="outline">خروج از حساب</button></section>
 <nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./market.html">بازار</a><a href="./students.html">دانشجویان</a></nav>
 <main>
-<section class="welcome glass" id="home"><h1>به دنیای <span style="color:#c91542">AZi Wish</span> خوش آمدید</h1><p>فضایی برای خیال، فرهنگ، خانواده، دوستی، دانش و همکاری.</p></section>
+<section class="welcome glass" id="home"><h1>به دنیای AZi Wish خوش آمدید</h1><p>فضایی برای خیال، فرهنگ، خانواده، دوستی، دانش و همکاری.</p></section>
 <section class="section" id="world"><h2>دنیای AZi</h2><div class="grid">
 <div class="tile"><a href="./culture.html#wonder">🌌 عالم خیال</a></div>
 <div class="tile"><a href="./culture.html#poetry">📜 مولانا و حافظ</a></div>
-<div class="tile"><a href="./culture.html#family">🏡 مهر خانواده</a></div>
 <div class="tile"><a href="./culture.html#joy">😊 آن‌هایی که می‌خندند تا بخندانند</a></div>
 <div class="tile"><a href="./culture.html#cinema">🎬 سینما و Netflix</a></div>
 <div class="tile"><a href="./culture.html#bollywood">🎞️ Bollywood</a></div>
@@ -138,14 +138,15 @@ nav a{border-color:rgba(205,224,242,.34)}
 <div class="tile"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">f Facebook</a></div>
 <div class="tile"><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">☏ WhatsApp</a></div>
 <div class="tile"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">◎ Instagram</a></div>
-<div class="tile"><a href="./contacts.html">👥 مخاطبین</a></div><div class="tile"><a href="./friends.html">🤝 دوستان و آشنایی</a></div><div class="tile"><a href="./messages.html">💬 گروپ چت و پیام‌ها</a></div>
+<div class="tile"><a href="./messages.html">💬 گروپ چت و پیام‌ها</a></div>
 <div class="tile"><a href="./market.html">🛍️ لوازم برند</a></div>
 <div class="tile"><a href="./students.html">🎓 دنیای دانشجویان</a></div>
 <div class="tile"><a href="./index.html#share">↗️ اشتراک‌گذاری AZi</a></div>
-<div class="tile"></div>
+
 </div></section>
 <section class="section" id="profile"><h2>صفحه شخصی من</h2><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <button id="logoutOnline" type="button">خروج از حساب</button></div>
 <div id="profileEditor"><p class="muted">پروفایل شما پس از اتصال پایگاه داده ذخیره می‌شود.</p><input id="name" maxlength="40" placeholder="نام نمایشی"><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه"></textarea><button id="saveProfileBtn" type="button">ذخیره پروفایل</button></div></section>
+<section class="section" id="notifications"><h2>اعلان‌ها</h2><p class="notice">اعلان‌های حساب کاربری در این بخش نمایش داده می‌شوند.</p></section>
 <section class="section" id="share"><h2>اشتراک‌گذاری AZi</h2><p>لینک رسمی برنامه را برای دوستان خود بفرستید.</p><div class="share-row"><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="Facebook">Facebook</button><button type="button" data-share="Instagram">Instagram</button><button type="button" data-share="X">X / Twitter</button></div><p id="shareStatus" class="notice">در صورت پشتیبانی دستگاه، منوی اشتراک‌گذاری باز می‌شود؛ در غیر آن لینک کپی می‌شود.</p></section>
 </main><footer>AZi Wish © 2026<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -162,11 +163,10 @@ function setAuthUI(){
  $('profileEditor').classList.toggle('hidden',!signed);
  $('profileView').classList.toggle('hidden',!signed||!profile);
  $('authHint').textContent=signed?'حساب آنلاین شما متصل است.':'برای ساخت پروفایل و انتشار نوشته، ابتدا وارد حساب آنلاین شوید.';
- $('authLink').textContent=signed?'حساب شما فعال است':'ورود و ثبت‌نام امن آنلاین';
- $('authLink').href=signed?'#profile':'./auth.html';
+ const authLink=$('authLink');if(authLink){authLink.textContent=signed?'حساب شما فعال است':'ورود و ثبت‌نام امن آنلاین';authLink.href=signed?'#profile':'./auth.html';}
  $('logoutOnline').classList.toggle('hidden',!signed);
- $('postText').disabled=!signed;
- $('publishBtn').disabled=!signed;
+ if($('postText'))$('postText').disabled=!signed;
+ if($('publishBtn'))$('publishBtn').disabled=!signed;
  if(!signed){$('profileView').classList.add('hidden');$('profileEditor').classList.add('hidden')}
 }
 function escapeText(value){return String(value??'')}
@@ -246,7 +246,7 @@ async function replyToComment(postId,commentId){
  await showPosts();
 }
 async function showPosts(){
- const container=$('posts');container.replaceChildren();
+ const container=$('posts');if(!container)return;container.replaceChildren();
  if(!db){status('feedStatus','اتصال Supabase تنظیم نشده است.');return}
  const {data,error}=await db.from('posts')
   .select('id,body,created_at,author_id,profiles!posts_author_id_fkey(display_name,username,avatar_url),post_likes(user_id),comments(id,body,created_at,parent_comment_id,author_id,profiles!comments_author_id_fkey(display_name,username))')
@@ -292,11 +292,12 @@ async function init(){
   setTimeout(async()=>{setAuthUI();await loadProfile();await showPosts();window.dispatchEvent(new Event('azi-auth-ready'))},0);
  });
 }
-$('logoutOnline').addEventListener('click',logout);
-$('publishBtn').addEventListener('click',publishPost);
+$('logoutOnline')?.addEventListener('click',logout);
+$('topLogout')?.addEventListener('click',logout);
+$('publishBtn')?.addEventListener('click',publishPost);
 $('saveProfileBtn').addEventListener('click',saveProfile);
 $('editProfileBtn').addEventListener('click',showEditor);
-$('refreshPosts').addEventListener('click',showPosts);
+$('refreshPosts')?.addEventListener('click',showPosts);
 init();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
@@ -310,7 +311,7 @@ document.querySelectorAll('[data-share]').forEach(button=>button.addEventListene
   else{window.prompt('لینک AZi Wish را کپی کنید:',url);}
  }catch(e){if(e.name!=='AbortError')document.getElementById('shareStatus').textContent='اشتراک‌گذاری انجام نشد؛ لینک برنامه: '+url;}
 }));
-document.getElementById('shareLocationBtn').addEventListener('click',()=>{
+document.getElementById('shareLocationBtn')?.addEventListener('click',()=>{
  const out=document.getElementById('locationStatus');
  if(!navigator.geolocation){out.textContent='مرورگر شما مکان‌یابی را پشتیبانی نمی‌کند.';return}
  out.textContent='در انتظار اجازه شما برای دریافت مکان…';
