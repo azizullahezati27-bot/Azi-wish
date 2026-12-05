@@ -239,6 +239,74 @@
   say('پیام برای هر دو طرف حذف شد.');await loadMessages();
  }
 
+
+ async function loadShareRecipients(){
+  if(!db||!session)return;
+  const select=$('shareRecipients');if(!select)return;
+  const {data,error}=await db.from('profiles').select('id,username,display_name').neq('id',session.user.id).order('display_name').limit(500);
+  if(error){$('shareStatus').textContent='فهرست مخاطبان بارگذاری نشد: '+error.message;return}
+  select.replaceChildren();
+  (data||[]).forEach(person=>{
+   const option=document.createElement('option');option.value=person.id;
+   option.textContent=(person.display_name||person.username||'عضو AZi')+' (@'+(person.username||'')+')';
+   select.append(option);
+  });
+ }
+ function syncShareScope(){
+  const all=$('shareScope')?.value==='all';
+  if($('shareRecipientWrap'))$('shareRecipientWrap').classList.toggle('hidden',all);
+ }
+ async function sendTextShare(){
+  if(!db||!session){$('shareStatus').textContent='برای اشتراک‌گذاری ابتدا وارد حساب شوید.';return}
+  const body=$('shareBody').value.trim(),title=$('shareTitle').value.trim();
+  const scope=$('shareScope').value;
+  const recipientIds=scope==='all'?[]:[...$('shareRecipients').selectedOptions].map(x=>x.value);
+  if(!body){$('shareStatus').textContent='متن، جمله یا کلمه را بنویسید.';return}
+  if(scope==='selected'&&!recipientIds.length){$('shareStatus').textContent='حداقل یک مخاطب را انتخاب کنید.';return}
+  if(recipientIds.length>100){$('shareStatus').textContent='در هر بار حداکثر ۱۰۰ مخاطب انتخاب کنید.';return}
+  $('sendTextShare').disabled=true;
+  const {error}=await db.from('azi_text_shares').insert({
+   sender_id:session.user.id,share_scope:scope,recipient_ids:recipientIds,title,body
+  });
+  $('sendTextShare').disabled=false;
+  if(error){$('shareStatus').textContent='اشتراک‌گذاری انجام نشد: '+error.message;return}
+  $('shareTitle').value='';$('shareBody').value='';$('shareRecipients').selectedIndex=-1;
+  $('shareStatus').textContent=scope==='all'?'نوشته از حساب شما برای همهٔ کاربران AZi Wish به اشتراک گذاشته شد.':'نوشته از حساب شما برای '+recipientIds.length+' مخاطب به اشتراک گذاشته شد.';
+  await loadTextShares();
+ }
+ async function loadTextShares(){
+  if(!db||!session||!$('textShareFeed'))return;
+  const feed=$('textShareFeed');feed.replaceChildren();
+  const {data,error}=await db.from('azi_text_shares')
+   .select('id,sender_id,share_scope,recipient_ids,title,body,created_at')
+   .order('created_at',{ascending:false}).limit(50);
+  if(error){feed.textContent='دریافت نوشته‌ها ناموفق بود: '+error.message;return}
+  if(!data?.length){feed.textContent='هنوز نوشته‌ای برای نمایش وجود ندارد.';return}
+  const ids=[...new Set(data.map(x=>x.sender_id))];
+  const profiles=await db.from('profiles').select('id,username,display_name').in('id',ids);
+  const names={};(profiles.data||[]).forEach(p=>names[p.id]=p.display_name||p.username||'عضو AZi');
+  data.forEach(item=>{
+   const article=document.createElement('article');
+   const meta=document.createElement('div');meta.style.cssText='font-size:12px;color:var(--muted);margin-bottom:7px';
+   const who=document.createElement('strong');who.textContent=(names[item.sender_id]||'عضو AZi')+(item.sender_id===session.user.id?' · حساب شما':'');
+   const date=document.createElement('time');date.textContent=' · '+new Date(item.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
+   const audience=document.createElement('span');audience.textContent=' · '+(item.share_scope==='all'?'همهٔ کاربران AZi Wish':(item.recipient_ids?.length||0)+' مخاطب انتخابی');
+   meta.append(who,date,audience);article.append(meta);
+   if(item.title){const heading=document.createElement('h3');heading.textContent=item.title;heading.style.margin='4px 0';article.append(heading)}
+   const paragraph=document.createElement('p');paragraph.textContent=item.body;article.append(paragraph);
+   if(item.sender_id===session.user.id){
+    const remove=document.createElement('button');remove.type='button';remove.className='outline';remove.textContent='حذف اشتراک‌گذاری';
+    remove.onclick=async()=>{
+     if(!confirm('این نوشته از فهرست اشتراک‌گذاری حذف شود؟'))return;
+     const {error:delError}=await db.from('azi_text_shares').delete().eq('id',item.id).eq('sender_id',session.user.id);
+     if(delError){$('shareStatus').textContent='حذف ناموفق بود: '+delError.message;return}
+     await loadTextShares();
+    };article.append(remove);
+   }
+   feed.append(article);
+  });
+ }
+
  async function boot(){
   const ctx=window.AZI_GET_MESSENGER_CONTEXT?.();if(!ctx?.db)return;
   db=ctx.db;session=ctx.session;
@@ -251,6 +319,9 @@
    currentId=null;$('dmTitle').textContent='گفتگو را انتخاب کنید';$('dmMessages').replaceChildren();return;
   }
   await refreshInbox();
+  await loadShareRecipients();
+  await loadTextShares();
+  syncShareScope();
   const requested=new URLSearchParams(location.search).get('conversation');
   if(requested){
    const {data:conversation,error}=await db.from('direct_conversations').select('id,user_a,user_b').eq('id',requested).maybeSingle();
@@ -263,6 +334,8 @@
   say('پیام‌رسان خصوصی آماده است. نام کاربری مخاطب را وارد کنید.');
  }
  $('dmStart')?.addEventListener('click',startConversation);
+ $('sendTextShare')?.addEventListener('click',sendTextShare);
+ $('shareScope')?.addEventListener('change',syncShareScope);
  $('dmSend')?.addEventListener('click',sendMessage);
  $('dmRecord')?.addEventListener('click',toggleRecording);
  $('dmAudioFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,'audio');e.target.value=''});
