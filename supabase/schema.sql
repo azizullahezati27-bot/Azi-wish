@@ -589,3 +589,54 @@ create policy "AZi user videos owner delete" on storage.objects for delete to au
 using (bucket_id='aziwish-user-videos' and exists (
  select 1 from public.azi_user_videos v where v.object_path=name and v.user_id=(select auth.uid())
 ));
+
+
+-- Unique AZi Wish video viewers and downloaders.
+alter table public.azi_user_videos
+  add column if not exists views_count bigint not null default 0,
+  add column if not exists downloads_count bigint not null default 0;
+create table if not exists public.azi_user_video_events (
+  video_id uuid not null references public.azi_user_videos(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  event_type text not null check (event_type in ('view','download')),
+  created_at timestamptz not null default now(),
+  primary key (video_id,user_id,event_type)
+);
+alter table public.azi_user_video_events enable row level security;
+revoke all on public.azi_user_video_events from public, anon, authenticated;
+create or replace function public.record_azi_user_video_event(target_video uuid, event_kind text)
+returns table(views_count bigint, downloads_count bigint)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  viewer_id uuid := auth.uid();
+  owner_id uuid;
+  inserted_rows integer;
+begin
+  if viewer_id is null then raise exception 'برای ثبت بازدید یا دانلود ابتدا وارد حساب شوید'; end if;
+  if event_kind not in ('view','download') then raise exception 'نوع رویداد معتبر نیست'; end if;
+  select v.user_id into owner_id from public.azi_user_videos v
+  where v.id = target_video and v.visibility = 'public';
+  if owner_id is null then raise exception 'ویدئوی عمومی پیدا نشد'; end if;
+  if owner_id = viewer_id then
+    return query select v.views_count,v.downloads_count from public.azi_user_videos v where v.id=target_video;
+    return;
+  end if;
+  insert into public.azi_user_video_events(video_id,user_id,event_type)
+  values(target_video,viewer_id,event_kind)
+  on conflict (video_id,user_id,event_type) do nothing;
+  get diagnostics inserted_rows = row_count;
+  if inserted_rows > 0 then
+    if event_kind = 'view' then
+      update public.azi_user_videos set views_count=views_count+1 where id=target_video;
+    else
+      update public.azi_user_videos set downloads_count=downloads_count+1 where id=target_video;
+    end if;
+  end if;
+  return query select v.views_count,v.downloads_count from public.azi_user_videos v where v.id=target_video;
+end;
+$$;
+revoke all on function public.record_azi_user_video_event(uuid,text) from public, anon;
+grant execute on function public.record_azi_user_video_event(uuid,text) to authenticated;
