@@ -219,12 +219,17 @@ $('authForm').addEventListener('submit',async e=>{
  finally{$('submitBtn').disabled=false}
 });
 $('resendOtpBtn').addEventListener('click',async()=>{
- if(!client||!otpSent)return;
+ if(!client||mode!=='signup')return;
  const btn=$('resendOtpBtn');btn.disabled=true;
  try{
-  const result=authMethod==='email'
-   ?await client.auth.resend({type:'signup',email:$('email').value.trim()})
-   :await client.auth.resend({type:'sms',phone:$('phone').value.trim().replace(/[\\s()-]/g,'')});
+  let result;
+  if(authMethod==='email'){
+   result=await client.auth.resend({type:'signup',email:$('email').value.trim()});
+  }else{
+   if(!otpSent) return;
+   const phone=$('phone').value.trim().replace(/[\\s()-]/g,'');
+   result=await client.auth.resend({type:'sms',phone});
+  }
   if(result.error)throw result.error;
   message(authMethod==='email'?'درخواست ارسال دوبارهٔ پیوند تأیید ثبت شد. صندوق ورودی و هرزنامه را بررسی کنید؛ پیوند قبلی ممکن است دیگر معتبر نباشد.':'درخواست ارسال دوبارهٔ کد پیامکی ثبت شد.','success');
  }catch(err){message(err.message||'ارسال دوبارهٔ کد انجام نشد.','error')}
