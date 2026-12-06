@@ -25,7 +25,7 @@
    if(error)throw error;
    const stats=await recordEvent(item.id,'download');
    showCounts(counts,stats?.views_count,stats?.downloads_count);
-   saveBlob(blob,item.title);
+   saveBlob(blob,item.title,item.mime_type);
    button.textContent='دانلود آغاز شد';
   }catch(e){button.textContent='دانلود ناموفق بود';button.title=e.message||'خطا در دانلود'}
   finally{button.disabled=false;setTimeout(()=>{if(button.isConnected)button.textContent=original},2500)}
