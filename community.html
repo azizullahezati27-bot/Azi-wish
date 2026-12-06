@@ -74,8 +74,8 @@ function scheduledAtValue(){const choice=$('postSchedule').value;if(choice==='no
 async function publishPost(){
 if(!session){location.href='./auth.html';return}
 const field=$('postText'),body=field.value.trim(),audience=$('postAudience').value;let scheduledAt=null;try{scheduledAt=scheduledAtValue()}catch(error){status('feedStatus',error.message);return}
-const allowedIds=audience==='selected'?selectedFriendIds():[];if(audience==='selected'&&!allowedIds.length){alert('برای این نوع انتشار دست‌کم یک دوست را انتخاب کنید.');return}
-if(!body&&!selectedMedia.length){alert('متن بنویسید یا دست‌کم یک عکس/ویدئو انتخاب کنید.');return}
+const allowedIds=audience==='selected'?selectedFriendIds():[];if(audience==='selected'&&!allowedIds.length){status('feedStatus','برای این نوع انتشار دست‌کم یک دوست را انتخاب کنید.');return}
+if(!body&&!selectedMedia.length){status('feedStatus','متن بنویسید یا دست‌کم یک عکس/ویدئو انتخاب کنید.');return}
 $('publishBtn').disabled=true;$('chooseImages').disabled=true;$('chooseVideos').disabled=true;status('feedStatus','در حال ثبت پست و بارگذاری رسانه‌ها…');
 const {data:post,error:postError}=await db.from('posts').insert({author_id:session.user.id,body:body||' ',audience,allowed_user_ids:allowedIds,scheduled_at:scheduledAt}).select('id').single();
 if(postError){status('feedStatus','ثبت پست ناموفق بود: '+postError.message);updateAuth();return}
