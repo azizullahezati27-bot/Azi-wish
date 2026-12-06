@@ -382,7 +382,7 @@ alter table public.direct_message_media add column if not exists fallback_delete
 create index if not exists direct_message_media_fallback_cleanup_idx on public.direct_message_media(fallback_delete_at) where fallback_delete_at is not null;
 alter table public.direct_message_media drop constraint if exists direct_message_media_expiry_rule;
 alter table public.direct_message_media add constraint direct_message_media_expiry_rule check (
- (media_kind='audio' and fallback_delete_at is not null)
+ (media_kind='audio' and delete_after is null and fallback_delete_at is null)
  or (media_kind in ('image','video') and delete_after is not null and fallback_delete_at is null)
 );
 alter table public.direct_message_media enable row level security;
@@ -393,7 +393,7 @@ create policy "Conversation members read media metadata" on public.direct_messag
 drop policy if exists "Conversation members upload own media metadata" on public.direct_message_media;
 create policy "Conversation members upload own media metadata" on public.direct_message_media for insert to authenticated with check (
  sender_id=(select auth.uid()) and play_count=0
- and ((media_kind='audio' and delete_after is null and fallback_delete_at is not null)
+ and ((media_kind='audio' and delete_after is null and fallback_delete_at is null)
    or (media_kind in ('image','video') and delete_after is not null and fallback_delete_at is null))
  and exists(select 1 from public.direct_conversations c where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
 );
@@ -416,10 +416,10 @@ begin
  where m.id=target_media and auth.uid() in (c.user_a,c.user_b) for update of m;
  if not found then raise exception 'فایل پیدا نشد یا دسترسی ندارید'; end if;
  if media_row.media_kind <> 'audio' then raise exception 'شمارش پخش فقط برای صوت فعال است'; end if;
- if media_row.play_count >= 2 then raise exception 'این صوت دو بار پخش شده و دیگر قابل پخش نیست'; end if;
+ if media_row.play_count >= 3 then raise exception 'این صوت سه بار پخش شده و دیگر قابل پخش نیست'; end if;
  if media_row.delete_after is not null and media_row.delete_after <= now() then raise exception 'مهلت پخش این صوت پایان یافته است'; end if;
  update public.direct_message_media set play_count=play_count+1,
- delete_after=case when play_count+1 >= 2 then coalesce(delete_after,now()+interval '2 minutes') else delete_after end
+ delete_after=case when play_count+1 >= 3 then coalesce(delete_after,now()+interval '2 minutes') else delete_after end
  where id=target_media returning play_count,delete_after into plays,scheduled_delete_at;
  return next;
 end;
