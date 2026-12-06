@@ -168,11 +168,11 @@ $('authForm').addEventListener('submit',async e=>{
    if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
    if(authMethod==='email'){
     const email=$('email').value.trim();
-    result=await client.auth.signUp({email,password,options:{emailRedirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'}});
+    result=await client.auth.signUp({email,password,options:{emailRedirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html',data:{azi_welcome_pending:true}}});
    }else{
     const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
     if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
-    result=await client.auth.signUp({phone,password,options:{channel:'sms'}});
+    result=await client.auth.signUp({phone,password,options:{channel:'sms',data:{azi_welcome_pending:true}}});
    }
    if(result.error)throw result.error;
    if(result.data&&result.data.session){$('logoutBtn').classList.remove('hidden');enterApp();return}
