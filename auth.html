@@ -134,14 +134,14 @@ function cleanPhone(value){
 function showLoginMethod(){
  $('emailFields').classList.toggle('hidden',authMethod!=='email');
  $('phoneFields').classList.toggle('hidden',authMethod!=='phone');
- $('email').required=authMethod==='email'&&mode!=='reset';
- $('password').required=authMethod==='email'&&mode!=='reset';
+ $('email').required=mode==='signup'||(authMethod==='email'&&mode==='login');
+ $('password').required=mode==='signup'||(authMethod==='email'&&mode==='login');
  $('phone').required=authMethod==='phone';
  $('phonePassword').required=authMethod==='phone';
  $('loginMethodSwitch').classList.toggle('hidden',mode==='signup'||mode==='verifyPhone'||mode==='reset');
  $('signupPhoneField').classList.toggle('hidden',mode!=='signup');
  $('signupPhone').required=mode==='signup';
- $('emailFields').classList.toggle('hidden',mode==='signup');
+ $('emailFields').classList.toggle('hidden',mode==='verifyPhone'||(mode==='login'&&authMethod!=='email'));
  $('phoneFields').classList.toggle('hidden',mode!=='login'||authMethod!=='phone');
  $('resetBtn').classList.toggle('hidden',mode!=='login'||authMethod!=='email');
 }
