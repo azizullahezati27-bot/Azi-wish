@@ -52,6 +52,12 @@
 
 .wonder-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .wonder-world{padding:16px;border:1px solid var(--line,#ddd);border-radius:16px;background:rgba(255,255,255,.78)}
+.wonder-world-content[hidden]{display:none}
+.wonder-world-content{margin-top:12px}
+.wonder-world-content img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;margin:0 0 10px}
+.wonder-world-content p{margin:8px 0 12px;font-size:13px;line-height:1.9;color:#51444c}
+.wonder-world-content .wonder-detail{padding:10px;border-right:3px solid #9a7888;background:#fbf7fa;border-radius:8px}
+
 .wonder-world h3{margin:0 0 6px;font-size:16px}.wonder-world p{margin:0 0 12px;font-size:13px;line-height:1.9;color:#71666d}
 .wonder-world button,.wonder-actions button{font:inherit;border:1px solid #30252c;border-radius:10px;padding:8px 12px;background:#211a20;color:#fff;cursor:pointer}
 .wonder-workspace{border:1px solid var(--line,#ddd);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,255,255,.75)}
@@ -66,17 +72,44 @@
 <section class="panel" id="wonder">
 <h2>عالم خیال</h2>
 <p class="muted wonder-intro">به گوشه‌ای از جهان خیال خوش آمدید؛ جایی برای ساختن دنیاهای ذهنی، نوشتن آرزوها و مکثی کوتاه در میان شلوغی روز. این فضا جای کمک حرفه‌ای یا رسیدگی به مشکلات واقعی را نمی‌گیرد؛ فقط فرصتی آرام برای نفس تازه کردن و خلاقیت است.</p>
-<div class="wonder-gallery" aria-label="تصاویر عالم خیال">
-<figure><img src="https://data.ipic.ai/images/NwLZGc6sPhQzWIv_1716941731.png" alt="کهکشان رنگارنگ و کوهستان خیالی" loading="lazy"><figcaption>کهکشان آرزوها</figcaption></figure>
-<figure><img src="https://img-v3.deepdreamgenerator.com/6780260/md_vt5i7m_f3223c2664e65bb7da1526667de8523af6e90fb1.jpg" alt="باغ جادویی با رود کوچک و نور لطیف" loading="lazy"><figcaption>باغ آرامش</figcaption></figure>
-<figure><img src="https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/8f057a7d-250b-4ad7-9621-7ac463a19898/uploads/images/29c33a6ee60d1f2ab2b209df91be38a2.png" alt="شهر افسانه‌ای نورانی زیر آسمان شب" loading="lazy"><figcaption>شهر قصه‌ها</figcaption></figure>
-<figure><img src="https://media.easy-peasy.ai/70dd827b-bd99-4406-80d7-8908285874e5/34f1d99d-9fea-4ec2-a892-9db228721058.png" alt="ساحل خیالی هنگام غروب آفتاب" loading="lazy"><figcaption>ساحل فردا</figcaption></figure>
-</div>
+
 <div class="wonder-worlds" aria-label="جهان‌های خیالی">
-<article class="wonder-world"><h3>کهکشان آرزوها</h3><p>سفری خیالی میان ستاره‌ها؛ برای تصور آینده‌ای روشن و هدف‌هایی که دوست دارید به آن‌ها برسید.</p><button type="button" data-wonder-prompt="در کهکشان آرزوها، من به ستاره‌ای رسیدم که نامش ... بود. آرزوی من این است که ...">ورود به این جهان</button><button type="button" class="wonder-detail-toggle" data-double-detail>جزئیات (دو لمس)</button><p class="wonder-detail" hidden>در این سفر، یک آرزوی مهم را به شکل ستاره‌ای تصور کنید. نام، رنگ و نور آن را بنویسید؛ سپس یک قدم کوچک و واقعی برای نزدیک‌شدن به آن مشخص کنید.</p></article>
-<article class="wonder-world"><h3>باغ آرامش</h3><p>باغی خیالی با صدای آب و نسیم؛ چند لحظه مکث و توجه به نفس‌ها.</p><button type="button" data-wonder-prompt="در باغ آرامش، صدای ... را می‌شنوم و احساس می‌کنم ...">ورود به این جهان</button><button type="button" class="wonder-detail-toggle" data-double-detail>جزئیات (دو لمس)</button><p class="wonder-detail" hidden>باغ را با پنج حس خود بسازید: رنگ گل‌ها، صدای آب، بوی خاک، نسیم و حس آرامش. می‌توانید یک صحنه کوتاه از این باغ بنویسید.</p></article>
-<article class="wonder-world"><h3>شهر قصه‌ها</h3><p>شهری که شما نویسنده‌اش هستید؛ شخصیت‌ها، ماجراها و پایان را خودتان می‌سازید.</p><button type="button" data-wonder-prompt="قصه من از شهری آغاز می‌شود که ... شخصیت اصلی آن ... است و ماجرا وقتی شروع شد که ...">ورود به این جهان</button><button type="button" class="wonder-detail-toggle" data-double-detail>جزئیات (دو لمس)</button><p class="wonder-detail" hidden>برای شهر قصه‌ها نامی انتخاب کنید، سه مکان ویژه بسازید و یک شخصیت اصلی با آرزو و چالش مشخص معرفی کنید. سپس آغاز داستان را بنویسید.</p></article>
-<article class="wonder-world"><h3>ساحل فردا</h3><p>تصویر روزی بهتر؛ قدم‌های کوچک و واقعی که می‌توانند شما را به آن نزدیک کنند.</p><button type="button" data-wonder-prompt="اگر فردای دلخواهم را تصور کنم، صبحم با ... آغاز می‌شود و نخستین قدم من ... خواهد بود.">ورود به این جهان</button><button type="button" class="wonder-detail-toggle" data-double-detail>جزئیات (دو لمس)</button><p class="wonder-detail" hidden>فردای دلخواه را در سه بخش توصیف کنید: چه چیزی می‌خواهید تغییر کند، چه چیزی باید حفظ شود و امروز چه کار کوچکی از دست‌تان برمی‌آید؟</p></article>
+<article class="wonder-world" data-world-card>
+<h3>کهکشان آرزوها</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">برای نمایش، دو بار لمس کنید</button>
+<div class="wonder-world-content" hidden>
+<img src="https://data.ipic.ai/images/NwLZGc6sPhQzWIv_1716941731.png" alt="کهکشان رنگارنگ و کوهستان خیالی" loading="lazy">
+<p>سفری خیالی میان ستاره‌ها؛ برای تصور آینده‌ای روشن و هدف‌هایی که دوست دارید به آن‌ها برسید.</p>
+<p class="wonder-detail">در این سفر، یک آرزوی مهم را به شکل ستاره‌ای تصور کنید. نام، رنگ و نور آن را بنویسید؛ سپس یک قدم کوچک و واقعی برای نزدیک‌شدن به آن مشخص کنید.</p>
+<button type="button" data-wonder-prompt="در کهکشان آرزوها، من به ستاره‌ای رسیدم که نامش ... بود. آرزوی من این است که ...">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>باغ آرامش</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">برای نمایش، دو بار لمس کنید</button>
+<div class="wonder-world-content" hidden>
+<img src="https://img-v3.deepdreamgenerator.com/6780260/md_vt5i7m_f3223c2664e65bb7da1526667de8523af6e90fb1.jpg" alt="باغ جادویی با رود کوچک و نور لطیف" loading="lazy">
+<p>باغی خیالی با صدای آب و نسیم؛ چند لحظه مکث و توجه به نفس‌ها.</p>
+<p class="wonder-detail">باغ را با پنج حس خود بسازید: رنگ گل‌ها، صدای آب، بوی خاک، نسیم و حس آرامش. می‌توانید یک صحنه کوتاه از این باغ بنویسید.</p>
+<button type="button" data-wonder-prompt="در باغ آرامش، صدای ... را می‌شنوم و احساس می‌کنم ...">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>شهر قصه‌ها</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">برای نمایش، دو بار لمس کنید</button>
+<div class="wonder-world-content" hidden>
+<img src="https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/8f057a7d-250b-4ad7-9621-7ac463a19898/uploads/images/29c33a6ee60d1f2ab2b209df91be38a2.png" alt="شهر افسانه‌ای نورانی زیر آسمان شب" loading="lazy">
+<p>شهری که شما نویسنده‌اش هستید؛ شخصیت‌ها، ماجراها و پایان را خودتان می‌سازید.</p>
+<p class="wonder-detail">برای شهر قصه‌ها نامی انتخاب کنید، سه مکان ویژه بسازید و یک شخصیت اصلی با آرزو و چالش مشخص معرفی کنید. سپس آغاز داستان را بنویسید.</p>
+<button type="button" data-wonder-prompt="قصه من از شهری آغاز می‌شود که ... شخصیت اصلی آن ... است و ماجرا وقتی شروع شد که ...">ورود به این جهان</button>
+</div></article>
+<article class="wonder-world" data-world-card>
+<h3>ساحل فردا</h3>
+<button type="button" class="wonder-detail-toggle" data-world-toggle aria-expanded="false">برای نمایش، دو بار لمس کنید</button>
+<div class="wonder-world-content" hidden>
+<img src="https://media.easy-peasy.ai/70dd827b-bd99-4406-80d7-8908285874e5/34f1d99d-9fea-4ec2-a892-9db228721058.png" alt="ساحل خیالی هنگام غروب آفتاب" loading="lazy">
+<p>تصویر روزی بهتر؛ قدم‌های کوچک و واقعی که می‌توانند شما را به آن نزدیک کنند.</p>
+<p class="wonder-detail">فردای دلخواه را در سه بخش توصیف کنید: چه چیزی می‌خواهید تغییر کند، چه چیزی باید حفظ شود و امروز چه کار کوچکی از دست‌تان برمی‌آید؟</p>
+<button type="button" data-wonder-prompt="اگر فردای دلخواهم را تصور کنم، صبحم با ... آغاز می‌شود و نخستین قدم من ... خواهد بود.">ورود به این جهان</button>
+</div></article>
 </div>
 <div class="wonder-workspace">
 <h3>دفتر خیال من</h3>
@@ -102,7 +135,7 @@ const prompts=['اگر می‌توانستم یک کتابخانه میان ست
 function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
 function render(){const host=$('wonderEntries'),items=read();host.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='wonder-note';p.textContent='هنوز یادداشتی ذخیره نشده است.';host.append(p);return}items.slice().reverse().forEach(item=>{const card=document.createElement('article');card.className='wonder-entry';const meta=document.createElement('small');meta.textContent=item.mood+' · '+new Date(item.time).toLocaleString();const body=document.createElement('p');body.textContent=item.text;const del=document.createElement('button');del.type='button';del.className='outline';del.textContent='حذف';del.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify(read().filter(x=>x.id!==item.id)));render()}catch{$('wonderStatus').textContent='ذخیره‌سازی در این مرورگر ممکن نیست.'}});card.append(meta,body,del);host.append(card)})}
 document.querySelectorAll('[data-wonder-prompt]').forEach(button=>button.addEventListener('click',()=>{$('wonderText').value=button.dataset.wonderPrompt;$('wonderText').focus()}));
-document.querySelectorAll('[data-double-detail]').forEach(button=>{let lastTap=0;button.addEventListener('click',()=>{const now=Date.now();if(now-lastTap<1200){const detail=button.parentElement.querySelector('.wonder-detail,.joy-detail');if(detail){detail.hidden=false;detail.classList.add('is-visible');button.textContent='جزئیات نمایش داده شد';button.setAttribute('aria-expanded','true')}lastTap=0}else{lastTap=now;button.textContent='یک بار دیگر لمس کنید';button.setAttribute('aria-expanded','false')}})});
+document.querySelectorAll('[data-world-toggle]').forEach(button=>{let lastTap=0;button.addEventListener('click',()=>{const now=Date.now();if(now-lastTap>0&&now-lastTap<=1200){const content=button.parentElement.querySelector('.wonder-world-content');const opening=content.hidden;content.hidden=!opening;button.textContent=opening?'برای بستن، دو بار لمس کنید':'برای نمایش، دو بار لمس کنید';button.setAttribute('aria-expanded',String(opening));lastTap=0}else{lastTap=now;button.textContent='یک بار دیگر لمس کنید'}})});
 $('wonderSave').addEventListener('click',()=>{const text=$('wonderText').value.trim();if(!text){$('wonderStatus').textContent='ابتدا چیزی بنویسید.';return}try{const items=read();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),mood:$('wonderMood').value,text,time:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items));$('wonderText').value='';$('wonderStatus').textContent='یادداشت در همین دستگاه ذخیره شد.';render()}catch{$('wonderStatus').textContent='فضای ذخیره‌سازی مرورگر در دسترس نیست.'}});
 $('wonderClear').addEventListener('click',()=>{$('wonderText').value='';$('wonderStatus').textContent='متن پاک شد؛ یادداشت‌های ذخیره‌شده دست‌نخورده ماندند.'});
 $('wonderNewPrompt').addEventListener('click',()=>{$('wonderText').value=prompts[Math.floor(Math.random()*prompts.length)];$('wonderText').focus()});
