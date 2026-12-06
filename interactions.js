@@ -9,8 +9,8 @@ function topics(root=document){const selector='.panel>h1,.panel>h2,.panel>h3,.pa
 
 function iconActions(root=document){
  const rules=[
-  [/^(?:♥\\s*)?پسند(?:یدن|یده‌اید)?(?:\\s*\\d+)?$/i,'heart','پسند'],
-  [/^(?:نوشتن دیدگاه|دیدگاه(?:‌ها)?|نظر|comment(?:s)?)(?:\\s*\\d+)?$/i,'message-circle','نوشتن دیدگاه'],
+  [/^(?:♥\s*)?پسند(?:یدن|یده‌اید)?(?:\s*\\d+)?$/i,'heart','پسند'],
+  [/^(?:نوشتن دیدگاه|دیدگاه(?:‌ها)?|نظر|comment(?:s)?)(?:\s*\\d+)?$/i,'message-circle','نوشتن دیدگاه'],
   [/^(?:اشتراک‌گذاری(?: پیوند)?|اشتراک گذاری(?: پیوند)?|share(?: link)?|share video)$/i,'share-2','اشتراک‌گذاری'],
   [/^(?:دانلود(?: ویدئو| فایل)?|download(?: video)?|save)$/i,'download','دانلود'],
   [/^(?:ترجمه|نمایش ترجمه|پنهان‌کردن ترجمه|تلاش دوباره|translate)$/i,'languages','ترجمه'],
@@ -43,7 +43,7 @@ function iconActions(root=document){
  };
  root.querySelectorAll('button,a.action').forEach(el=>{
   if(el.dataset.aziIconReady||el.querySelector('.azi-action-icon'))return;
-  const raw=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim();
+  const raw=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   if(!raw)return;
   const found=rules.find(([re])=>re.test(raw));
   if(!found)return;
