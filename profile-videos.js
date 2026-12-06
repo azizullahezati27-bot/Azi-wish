@@ -36,7 +36,7 @@
       const url=await signedUrl(item.object_path,7*24*60*60);
       if(navigator.share){await navigator.share({title:item.title||'ویدئوی AZi Wish',text:item.description||'ویدئو در AZi Wish',url});}
       else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);status('پیوند هفت‌روزه ویدئو کپی شد.');}
-      else {window.prompt('پیوند ویدئو را کپی کنید:',url);}
+      else {const field=node('input','user-video-share-link');field.type='text';field.readOnly=true;field.value=url;field.setAttribute('aria-label','پیوند اشتراک‌گذاری ویدئو');const host=$('userVideosStatus');if(host){host.replaceChildren(document.createTextNode('پیوند را برای اشتراک‌گذاری انتخاب و کپی کنید: '),field);field.focus();field.select();}}
     }catch(e){if(e?.name!=='AbortError')status('ساخت پیوند اشتراک‌گذاری ناموفق بود: '+e.message)}
   }
 
