@@ -393,7 +393,9 @@ async function showOneTimeWelcome(){
  const overlay=$('aziWelcomeOverlay'),timer=$('aziWelcomeCountdown');
  if(!overlay||!timer)return;
  const expiresAt=new Date(state.expires_at).getTime();
+ let interval=null;
  const hide=async()=>{
+  if(interval)clearInterval(interval);
   overlay.classList.add('hidden');
   await db.from('user_welcome_state').update({removed_at:new Date().toISOString()}).eq('user_id',userId);
   await db.auth.updateUser({data:{azi_welcome_pending:false}});
@@ -404,8 +406,8 @@ async function showOneTimeWelcome(){
   if(remaining<=0){clearInterval(interval);hide()}
  };
  $('aziWelcomeClose')?.addEventListener('click',hide,{once:true});
- overlay.classList.remove('hidden');tick();
- const interval=setInterval(tick,1000);
+ overlay.classList.remove('hidden');
+ interval=setInterval(tick,1000);tick();
 }
 \nasync function init(){
  if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
