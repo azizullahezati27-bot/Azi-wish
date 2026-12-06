@@ -14,6 +14,46 @@
 .poetry-verse{white-space:pre-line;line-height:2.2;margin:0;color:#302830}
 .poetry-count{font-size:12px;color:#777}
 @media(max-width:520px){.poetry-tools{grid-template-columns:1fr}}
+
+/* AZi Wish: keep every culture section aligned with the navy page theme. */
+.poetry-tools input,.poetry-tools select,
+.family-workspace input,.family-workspace select,.family-workspace textarea,
+.joy-form input,.joy-form select,.joy-form textarea,
+.wonder-workspace textarea,.wonder-workspace select,
+.wonder-experience-story textarea{
+  background:rgba(5,20,34,.88)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.42)!important;
+}
+.poetry-tools input::placeholder,.family-workspace input::placeholder,
+.family-workspace textarea::placeholder,.joy-form input::placeholder,
+.joy-form textarea::placeholder,.wonder-workspace textarea::placeholder,
+.wonder-experience-story textarea::placeholder{color:#b9c9d8!important;opacity:1}
+.poetry-tools select option,.family-workspace select option,.joy-form select option,
+.wonder-workspace select option{background:#10263b;color:#edf2f8}
+#poetryCollection .poetry-card,
+.family-person,.family-workspace,.family-entry,
+.joy-card,.joy-form,.joy-user-post,
+.wonder-world,.wonder-experience,.wonder-workspace,
+.wonder-entry,.wonder-experience-gallery figure,
+.wonder-experience-story,.wonder-video{
+  background:linear-gradient(135deg,rgba(23,50,73,.94),rgba(8,25,42,.96))!important;
+  border:1px solid rgba(204,224,244,.34)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+}
+.poetry-verse,.family-person p,.family-entry p,.joy-card p,
+.wonder-world p,.wonder-world-content p,.wonder-experience-story p,
+.family-privacy,.joy-small,.poetry-count{color:#c1cedb!important}
+.poetry-author,.joy-tag{color:#b9d4ec!important}
+.family-person button,.family-actions button,.joy-tabs button,
+.joy-actions button,.joy-card button,.wonder-world button,
+.wonder-actions button,.wonder-detail-toggle,.joy-detail-toggle{
+  background:#10283e!important;color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.48)!important;
+}
+.wonder-experience-gallery figcaption{color:#dce8f3!important;background:#10263b}
+
 </style>
 <style id="azi-auth-gate">html{visibility:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
