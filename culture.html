@@ -54,6 +54,29 @@
 }
 .wonder-experience-gallery figcaption{color:#dce8f3!important;background:#10263b}
 
+/* Dark detail panels and controls: remove the pale/white blocks in this page. */
+.wonder-detail,.joy-detail,.wonder-detail.is-visible,.joy-detail.is-visible{
+  display:block;
+  background:rgba(5,20,34,.96)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.35)!important;
+  border-right:3px solid #d6b56e!important;
+}
+.wonder-world .wonder-detail-toggle,.joy-detail-toggle,
+#wonderExperienceHead button,#wonderBackToWorlds,#wonderBackToWorldsBottom{
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98))!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(214,181,110,.55)!important;
+}
+.wonder-breath{
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98))!important;
+  border-color:rgba(214,181,110,.4)!important;
+}
+.wonder-breath span{color:#d6b56e!important}
+.brand,.brand small,.kicker,.hero h1,#wonder>h2,#poetry>h2,#family>h2,#joy>h2{
+  color:#d6b56e!important;
+}
+
 </style>
 <style id="azi-auth-gate">html{visibility:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
