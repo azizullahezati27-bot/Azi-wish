@@ -409,7 +409,8 @@ async function showOneTimeWelcome(){
  overlay.classList.remove('hidden');
  interval=setInterval(tick,1000);tick();
 }
-\nasync function init(){
+
+async function init(){
  if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
  db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
  const {data,error}=await db.auth.getSession();
