@@ -73,7 +73,7 @@ function selectedFriendIds(){return Array.from($('friendPicker').querySelectorAl
 function scheduledAtValue(){const choice=$('postSchedule').value;if(choice==='now')return null;if(choice==='date'){const day=$('scheduleDate').value,time=$('scheduleTime').value;if(!day||!time)throw new Error('تاریخ و ساعت انتشار را انتخاب کنید.');const date=new Date(day+'T'+time);if(Number.isNaN(date.getTime())||date.getTime()<=Date.now())throw new Error('زمان انتخاب‌شده باید در آینده باشد.');return date.toISOString()}const hours=Number(choice);if(![1,3,6].includes(hours))return null;return new Date(Date.now()+hours*3600000).toISOString()}
 async function publishPost(){
 if(!session){location.href='./auth.html';return}
-const field=$('postText'),body=field.value.trim(),audience=$('postAudience').value;let scheduledAt=null;try{scheduledAt=scheduledAtValue()}catch(error){alert(error.message);return}
+const field=$('postText'),body=field.value.trim(),audience=$('postAudience').value;let scheduledAt=null;try{scheduledAt=scheduledAtValue()}catch(error){status('feedStatus',error.message);return}
 const allowedIds=audience==='selected'?selectedFriendIds():[];if(audience==='selected'&&!allowedIds.length){alert('برای این نوع انتشار دست‌کم یک دوست را انتخاب کنید.');return}
 if(!body&&!selectedMedia.length){alert('متن بنویسید یا دست‌کم یک عکس/ویدئو انتخاب کنید.');return}
 $('publishBtn').disabled=true;$('chooseImages').disabled=true;$('chooseVideos').disabled=true;status('feedStatus','در حال ثبت پست و بارگذاری رسانه‌ها…');
