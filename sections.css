@@ -28,3 +28,26 @@ h2{font-size:21px;font-weight:500;color:#edf4fb;margin:0 0 12px}
 .contact-row strong,.contact-row small{display:block}.contact-row small{color:#b7c6d4;font-size:12px}
 button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero,.panel{padding:17px}.brand{font-size:32px}.shell{padding:12px 11px 42px}.section-nav{gap:6px}.section-nav a{font-size:12px;padding:6px 9px}.search-row{grid-template-columns:1fr}.contact-row{align-items:flex-start}}
+
+
+/* AZi Wish shared navy-and-gold finish */
+:root{--azi-gold:#d6b56e;--azi-panel:rgba(8,25,42,.94)}
+.brand,.brand small,.kicker,.hero h1,h2,.panel>h3,.panel>h4{
+  color:var(--azi-gold)!important;
+}
+body :is(input,textarea,select){
+  background:rgba(5,20,34,.94)!important;
+  color:var(--azi-user-text,#edf2f8)!important;
+  border:1px solid rgba(204,224,244,.42)!important;
+  border-radius:11px;
+}
+body :is(input,textarea,select)::placeholder{color:#b9c9d8!important;opacity:1}
+body select option{background:#10263b;color:#edf2f8}
+body :is(button,.action,.back,.outline){
+  background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98));
+  color:var(--azi-user-text,#edf2f8);
+  border:1px solid rgba(214,181,110,.52);
+}
+body :is(button,.action,.back,.outline):hover{
+  border-color:var(--azi-gold);
+}
