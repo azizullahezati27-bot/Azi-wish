@@ -253,3 +253,49 @@ drop policy if exists "Users can create own welcome state" on public.user_welcom
 create policy "Users can create own welcome state" on public.user_welcome_state for insert to authenticated with check ((select auth.uid()) = user_id);
 drop policy if exists "Users can update own welcome state" on public.user_welcome_state;
 create policy "Users can update own welcome state" on public.user_welcome_state for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+
+-- User-owned video library and optional publishing for signed-in AZi Wish members.
+create table if not exists public.azi_user_videos (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  object_path text not null unique,
+  title text not null default '',
+  description text not null default '',
+  visibility text not null default 'private' check (visibility in ('private','public')),
+  mime_type text not null check (mime_type in ('video/mp4','video/webm','video/quicktime')),
+  file_size bigint not null check (file_size > 0 and file_size <= 52428800),
+  created_at timestamptz not null default now(),
+  constraint azi_user_videos_title_length check (char_length(title) <= 120),
+  constraint azi_user_videos_description_length check (char_length(description) <= 1000)
+);
+create index if not exists azi_user_videos_user_created_idx on public.azi_user_videos(user_id, created_at desc);
+create index if not exists azi_user_videos_public_created_idx on public.azi_user_videos(created_at desc) where visibility='public';
+alter table public.azi_user_videos enable row level security;
+revoke all on public.azi_user_videos from anon;
+grant select, insert, update, delete on public.azi_user_videos to authenticated;
+drop policy if exists "Users read own and published videos" on public.azi_user_videos;
+create policy "Users read own and published videos" on public.azi_user_videos for select to authenticated using (user_id=(select auth.uid()) or visibility='public');
+drop policy if exists "Users add own videos" on public.azi_user_videos;
+create policy "Users add own videos" on public.azi_user_videos for insert to authenticated with check (user_id=(select auth.uid()));
+drop policy if exists "Users update own videos" on public.azi_user_videos;
+create policy "Users update own videos" on public.azi_user_videos for update to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));
+drop policy if exists "Users delete own videos" on public.azi_user_videos;
+create policy "Users delete own videos" on public.azi_user_videos for delete to authenticated using (user_id=(select auth.uid()));
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('aziwish-user-videos','aziwish-user-videos',false,52428800,array['video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update set public=false,file_size_limit=52428800,allowed_mime_types=excluded.allowed_mime_types;
+drop policy if exists "AZi user videos owner upload" on storage.objects;
+create policy "AZi user videos owner upload" on storage.objects for insert to authenticated
+with check (bucket_id='aziwish-user-videos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+drop policy if exists "AZi user videos owner or published read" on storage.objects;
+create policy "AZi user videos owner or published read" on storage.objects for select to authenticated
+using (bucket_id='aziwish-user-videos' and exists (
+ select 1 from public.azi_user_videos v where v.object_path=name and (v.user_id=(select auth.uid()) or v.visibility='public')
+));
+drop policy if exists "AZi user videos owner delete" on storage.objects;
+create policy "AZi user videos owner delete" on storage.objects for delete to authenticated
+using (bucket_id='aziwish-user-videos' and exists (
+ select 1 from public.azi_user_videos v where v.object_path=name and v.user_id=(select auth.uid())
+));
