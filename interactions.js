@@ -9,20 +9,20 @@ function topics(root=document){const selector='.panel>h1,.panel>h2,.panel>h3,.pa
 
 function iconActions(root=document){
  const rules=[
-  [/^(?:پسند|پسندیدن|like|liked)$/i,'heart','پسند'],
-  [/^(?:نوشتن دیدگاه|دیدگاه|نظر|comment|comments)$/i,'message-circle','نوشتن دیدگاه'],
-  [/^(?:اشتراک‌گذاری(?: پیوند)?|اشتراک گذاری(?: پیوند)?|share|share link)$/i,'share-2','اشتراک‌گذاری'],
+  [/^(?:♥\\s*)?پسند(?:یدن|یده‌اید)?(?:\\s*\\d+)?$/i,'heart','پسند'],
+  [/^(?:نوشتن دیدگاه|دیدگاه(?:‌ها)?|نظر|comment(?:s)?)(?:\\s*\\d+)?$/i,'message-circle','نوشتن دیدگاه'],
+  [/^(?:اشتراک‌گذاری(?: پیوند)?|اشتراک گذاری(?: پیوند)?|share(?: link)?|share video)$/i,'share-2','اشتراک‌گذاری'],
   [/^(?:دانلود(?: ویدئو| فایل)?|download(?: video)?|save)$/i,'download','دانلود'],
-  [/^(?:ترجمه|نمایش ترجمه|translate)$/i,'languages','ترجمه'],
-  [/^(?:پاسخ|پاسخ به دیدگاه|reply)$/i,'reply','پاسخ'],
+  [/^(?:ترجمه|نمایش ترجمه|پنهان‌کردن ترجمه|تلاش دوباره|translate)$/i,'languages','ترجمه'],
+  [/^(?:پاسخ(?: به دیدگاه| صاحب پست)?|reply)$/i,'reply','پاسخ'],
   [/^(?:ارسال|فرستادن|send)$/i,'send','ارسال'],
   [/^(?:ضبط پیام صوتی|ضبط صوت|record audio)$/i,'mic','ضبط پیام صوتی'],
   [/^(?:افزودن عکس|انتخاب عکس|add photo)$/i,'image-plus','افزودن عکس'],
   [/^(?:افزودن ویدئو|انتخاب ویدئو|add video)$/i,'video','افزودن ویدئو'],
-  [/^(?:حذف ویدئو|حذف|delete|remove)$/i,'trash-2','حذف'],
+  [/^(?:حذف(?: ویدئو| پست من| دایمی)?|delete|remove)$/i,'trash-2','حذف'],
   [/^(?:تازه‌سازی فید|تازه‌سازی|refresh)$/i,'refresh-cw','تازه‌سازی'],
   [/^(?:بستن|close)$/i,'x','بستن'],
-  [/^(?:ثبت پست|انتشار|publish)$/i,'send','ثبت پست']
+  [/^(?:ثبت پست|انتشار|publish)$/i,'send','ثبت پست'],\n  [/^(?:ویرایش)$/i,'edit','ویرایش']
  ];
  const paths={
   heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
@@ -37,7 +37,7 @@ function iconActions(root=document){
   video:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
   trash:'<path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/>',
   refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/>',
-  x:'<path d="m18 6-12 12M6 6l12 12"/>'
+  x:'<path d="m18 6-12 12M6 6l12 12"/>',\n  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>'
  };
  root.querySelectorAll('button,a.action').forEach(el=>{
   if(el.dataset.aziIconReady||el.querySelector('.azi-action-icon'))return;
@@ -56,6 +56,6 @@ function iconActions(root=document){
   if(el.tagName==='A'&&!el.getAttribute('role'))el.setAttribute('role','button');
  });
 }
-\nfunction init(){addColorPicker();longText();topics();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){longText();topics();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
+\nfunction init(){addIconStyles();addColorPicker();longText();topics();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){longText();topics();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
