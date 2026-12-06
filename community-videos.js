@@ -14,7 +14,7 @@
  function saveBlob(blob,title){
   const url=URL.createObjectURL(blob),a=el('a');
   const safe=(title||'aziwish-video').replaceAll('/','-').replaceAll('\\','-').slice(0,80);
-  a.href=url;a.download=safe+'.mp4';a.style.display='none';document.body.append(a);a.click();a.remove();
+  a.href=url;const ext=({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'}[item.mime_type]||'mp4');a.download=safe+'.'+ext;a.style.display='none';document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
  }
  async function downloadVideo(item,button,counts){
