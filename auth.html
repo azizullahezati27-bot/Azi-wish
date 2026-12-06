@@ -208,7 +208,7 @@ $('authForm').addEventListener('submit',async e=>{
     $('logoutBtn').classList.remove('hidden');
     await beginPhoneVerification(phone);
    }else{
-    message('ثبت‌نام اولیه انجام شد. پیوند تأیید به ایمیل شما فرستاده می‌شود. پس از بازکردن پیوند، همین دستگاه مرحله تأیید شماره موبایل را ادامه می‌دهد.','success');
+    message('درخواست ثبت‌نام ثبت شد. صندوق ورودی، پوشه هرزنامه (Spam) و تبلیغات (Promotions) را بررسی کنید. اگر ایمیل نرسید، دکمه «ارسال دوباره پیوند تأیید ایمیل» را بزنید و ثبت‌نام را چند بار تکرار نکنید. پس از بازکردن پیوند، مرحله تأیید موبایل ادامه می‌یابد.','success');
     $('submitBtn').classList.add('hidden');
     $('resendOtpBtn').classList.remove('hidden');
     $('resendOtpBtn').textContent='ارسال دوباره پیوند تأیید ایمیل';
@@ -255,7 +255,7 @@ $('resendOtpBtn').addEventListener('click',async()=>{
   }else if(mode==='signup'){
    const {error}=await client.auth.resend({type:'signup',email:$('email').value.trim().toLowerCase()});
    if(error)throw error;
-   message('درخواست ارسال دوباره پیوند تأیید ایمیل ثبت شد.','success');
+   message('درخواست ارسال دوباره به سرویس ایمیل داده شد. صندوق ورودی، Spam و Promotions را بررسی کنید؛ اگر هنوز نرسیده، کمی بعد دوباره تلاش کنید.','success');
   }
  }catch(err){message(err.message||'ارسال دوباره انجام نشد.','error')}
  finally{btn.disabled=false}
