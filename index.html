@@ -330,21 +330,34 @@ async function likePost(postId,alreadyLiked,button){
  }else{button.dataset.liked=String(nextLiked)}
  button.disabled=false;
 }
+function openCommentComposer(host,postId,commentId=null){
+ if(!session){status('feedStatus','برای نوشتن دیدگاه یا پاسخ، ابتدا وارد حساب شوید.');return}
+ if(!host)return;
+ const existing=host.querySelector('.azi-comment-composer');
+ if(existing){existing.querySelector('textarea')?.focus();return}
+ const form=document.createElement('form');form.className='azi-comment-composer';form.style.cssText='display:grid;gap:8px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035)';
+ const field=document.createElement('textarea');field.rows=3;field.maxLength=2000;field.required=true;field.placeholder=commentId?'پاسخ خود را بنویسید…':'دیدگاه خود را بنویسید…';field.style.cssText='width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.12);color:inherit;font:inherit;resize:vertical';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+ const submit=document.createElement('button');submit.type='submit';submit.textContent=commentId?'ثبت پاسخ':'ثبت دیدگاه';
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='outline';cancel.textContent='لغو';cancel.addEventListener('click',()=>form.remove());
+ actions.append(submit,cancel);form.append(field,actions);host.append(form);field.focus();
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();const body=field.value.trim();if(!body)return;
+  submit.disabled=true;cancel.disabled=true;status('feedStatus',commentId?'در حال ثبت پاسخ…':'در حال ثبت دیدگاه…');
+  const row={post_id:postId,author_id:session.user.id,body};
+  if(commentId)row.parent_comment_id=commentId;
+  const {error}=await db.from('comments').insert(row);
+  if(error){status('feedStatus',(commentId?'ثبت پاسخ':'ثبت دیدگاه')+' ناموفق بود: '+error.message);submit.disabled=false;cancel.disabled=false;return}
+  status('feedStatus',commentId?'پاسخ ثبت شد.':'دیدگاه ثبت شد.');await showPosts();
+ });
+}
 async function commentPost(postId){
- if(!session){alert('برای نوشتن دیدگاه وارد حساب شوید.');return}
- const body=prompt('دیدگاه خود را بنویسید:');
- if(!body?.trim())return;
- const {error}=await db.from('comments').insert({post_id:postId,author_id:session.user.id,body:body.trim()});
- if(error){status('feedStatus','ثبت دیدگاه ناموفق بود: '+error.message);return}
- await showPosts();
+ const article=document.querySelector('[data-post-id="'+postId+'"]');
+ openCommentComposer(article,postId);
 }
 async function replyToComment(postId,commentId){
- if(!session){alert('برای پاسخ‌دادن ابتدا وارد حساب شوید.');location.href='./auth.html';return}
- const body=prompt('پاسخ خود را بنویسید:');
- if(!body?.trim())return;
- const {error}=await db.from('comments').insert({post_id:postId,parent_comment_id:commentId,author_id:session.user.id,body:body.trim()});
- if(error){status('feedStatus','ثبت پاسخ ناموفق بود: '+error.message);return}
- await showPosts();
+ const thread=document.querySelector('[data-comment-id="'+commentId+'"]');
+ openCommentComposer(thread,postId,commentId);
 }
 async function showPosts(){
  const container=$('posts');if(!container)return;container.replaceChildren();
@@ -355,7 +368,7 @@ async function showPosts(){
  if(error){status('feedStatus','دریافت نوشته‌ها ممکن نشود. بررسی کنید SQL schema در Supabase اجرا شده باشد. '+error.message);return}
  status('feedStatus',data.length?'نمایش نوشته‌های عمومی آنلاین':'هنوز نوشته‌ای منتشر نشده است.');
  data.forEach(post=>{
-  const article=document.createElement('article');article.className='post';
+  const article=document.createElement('article');article.className='post';article.dataset.postId=post.id;
   const author=post.profiles||{},heading=document.createElement('strong');
   heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'کاربر AZi Wish');
   const paragraph=document.createElement('p');paragraph.textContent=post.body;
@@ -367,7 +380,7 @@ async function showPosts(){
   actions.append(like,comment);article.append(heading,paragraph,date,actions);
   const comments=post.comments||[];
   comments.filter(c=>!c.parent_comment_id).forEach(c=>{
-   const thread=document.createElement('div');thread.style.cssText='margin-top:9px;padding:8px 10px;border-inline-start:2px solid var(--line)';
+   const thread=document.createElement('div');thread.dataset.commentId=c.id;thread.style.cssText='margin-top:9px;padding:8px 10px;border-inline-start:2px solid var(--line)';
    const line=document.createElement('p');line.className='muted';line.textContent='💬 '+(c.profiles?.display_name||c.profiles?.username||'عضو')+' : '+c.body;thread.append(line);
    if(session?.user?.id===post.author_id){
     const reply=document.createElement('button');reply.type='button';reply.className='outline';reply.textContent='پاسخ صاحب پست';reply.style.cssText='padding:4px 9px;font-size:11px';reply.addEventListener('click',()=>replyToComment(post.id,c.id));thread.append(reply);
