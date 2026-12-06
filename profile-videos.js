@@ -69,6 +69,29 @@
     }
   }
 
+  async function resumableUpload(file,path){
+    if(!window.tus?.Upload)throw new Error('ابزار بارگذاری امن ویدئو آماده نیست؛ صفحه را تازه‌سازی کنید.');
+    return new Promise((resolve,reject)=>{
+      const upload=new window.tus.Upload(file,{
+        endpoint:'https://vwapnekvffclveogeqkm.storage.supabase.co/storage/v1/upload/resumable',
+        retryDelays:[0,3000,5000,10000,20000],
+        headers:{authorization:'Bearer '+session.access_token,apikey:cfg.anonKey},
+        uploadDataDuringCreation:true,
+        removeFingerprintOnSuccess:true,
+        chunkSize:6*1024*1024,
+        metadata:{bucketName:bucket,objectName:path,contentType:file.type,cacheControl:'3600'},
+        fingerprint:async (f,options)=>[f.name,f.size,f.type,f.lastModified,options.metadata.objectName].join('-'),
+        onError:error=>reject(error),
+        onProgress:(sent,total)=>status('بارگذاری ویدئو: '+Math.floor(sent/total*100)+'٪'),
+        onSuccess:()=>resolve()
+      });
+      upload.findPreviousUploads().then(previous=>{
+        if(previous.length)upload.resumeFromPreviousUpload(previous[0]);
+        upload.start();
+      }).catch(reject);
+    });
+  }
+
   async function upload(){
     if(busy)return;
     const file=$('userVideoFile').files?.[0];
@@ -84,8 +107,7 @@
     const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;
     try{
       status('در حال بارگذاری فایل ویدئو…');
-      const up=await db.storage.from(bucket).upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
-      if(up.error)throw up.error;
+      await resumableUpload(file,path);
       status('فایل بارگذاری شد؛ در حال ثبت در حساب شما…');
       const saved=await db.from('azi_user_videos').insert({
         user_id:session.user.id,object_path:path,title,description,visibility,
