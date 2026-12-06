@@ -163,7 +163,7 @@ async function beginPhoneVerification(phone){
  const normalized=cleanPhone(phone);
  const {error}=await client.auth.updateUser({phone:normalized});
  if(error)throw error;
- sessionStorage.setItem(PENDING_PHONE_KEY,normalized);
+ localStorage.setItem(PENDING_PHONE_KEY,normalized);
  $('signupPhone').value=normalized;
  $('otp').value='';
  setMode('verifyPhone');
@@ -183,7 +183,7 @@ if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cf
   if(error){message(error.message,'error');return}
   if(data.session){
    $('logoutBtn').classList.remove('hidden');
-   const pending=sessionStorage.getItem(PENDING_PHONE_KEY);
+   const pending=localStorage.getItem(PENDING_PHONE_KEY);
    if(pending){try{await beginPhoneVerification(pending)}catch(e){message('حساب ایمیل تأیید شد، اما ارسال کد موبایل انجام نشد: '+(e.message||''),'error')}}
    else enterApp();
   }else $('status').classList.add('hidden');
@@ -201,7 +201,7 @@ $('authForm').addEventListener('submit',async e=>{
    const phone=cleanPhone($('signupPhone').value);
    if(!email)throw new Error('ایمیل را وارد کنید.');
    if(password.length<8)throw new Error('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.');
-   sessionStorage.setItem(PENDING_PHONE_KEY,phone);
+   localStorage.setItem(PENDING_PHONE_KEY,phone);
    result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl,data:{azi_welcome_pending:true}}});
    if(result.error)throw result.error;
    if(result.data&&result.data.session){
@@ -216,12 +216,12 @@ $('authForm').addEventListener('submit',async e=>{
    return;
   }
   if(mode==='verifyPhone'){
-   const phone=sessionStorage.getItem(PENDING_PHONE_KEY)||cleanPhone($('signupPhone').value);
+   const phone=localStorage.getItem(PENDING_PHONE_KEY)||cleanPhone($('signupPhone').value);
    const token=$('otp').value.trim();
    if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید دقیقاً ۶ رقم داشته باشد.');
    result=await client.auth.verifyOtp({phone,token,type:'phone_change'});
    if(result.error)throw result.error;
-   sessionStorage.removeItem(PENDING_PHONE_KEY);
+   localStorage.removeItem(PENDING_PHONE_KEY);
    $('logoutBtn').classList.remove('hidden');
    enterApp();return;
   }
@@ -247,7 +247,7 @@ $('resendOtpBtn').addEventListener('click',async()=>{
  const btn=$('resendOtpBtn');btn.disabled=true;
  try{
   if(mode==='verifyPhone'){
-   const phone=sessionStorage.getItem(PENDING_PHONE_KEY);
+   const phone=localStorage.getItem(PENDING_PHONE_KEY);
    if(!phone)throw new Error('شماره ثبت‌نام پیدا نشد؛ لطفاً دوباره ثبت‌نام کنید.');
    const {error}=await client.auth.updateUser({phone});
    if(error)throw error;
@@ -271,7 +271,7 @@ $('logoutBtn').addEventListener('click',async()=>{
  if(!window.confirm('آیا می‌خواهید از این حساب در این دستگاه خارج شوید؟ حساب و اطلاعات شما حذف نمی‌شود.'))return;
  const {error}=await client.auth.signOut({scope:'local'});
  if(error){message(error.message,'error');return}
- sessionStorage.removeItem(PENDING_PHONE_KEY);
+ localStorage.removeItem(PENDING_PHONE_KEY);
  $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. حساب و اطلاعات شما حذف نشده است.','success');
 });
 })();
