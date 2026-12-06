@@ -38,6 +38,13 @@
 </section>
 <style id="azi-wonder-style">
 #wonder .wonder-intro{max-width:760px;line-height:2}
+#wonder .wonder-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:18px 0 22px}
+#wonder .wonder-gallery figure{margin:0;overflow:hidden;border:1px solid var(--line,rgba(205,224,242,.3));border-radius:16px;background:rgba(8,24,41,.8);box-shadow:0 10px 26px #0002}
+#wonder .wonder-gallery img{display:block;width:100%;height:190px;object-fit:cover;transition:transform .35s ease}
+#wonder .wonder-gallery figure:hover img{transform:scale(1.035)}
+#wonder .wonder-gallery figcaption{padding:9px 12px;color:var(--ink,#edf2f8);font-size:13px;text-align:center}
+@media(max-width:520px){#wonder .wonder-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#wonder .wonder-gallery img{height:135px}}
+
 .wonder-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .wonder-world{padding:16px;border:1px solid var(--line,#ddd);border-radius:16px;background:rgba(255,255,255,.78)}
 .wonder-world h3{margin:0 0 6px;font-size:16px}.wonder-world p{margin:0 0 12px;font-size:13px;line-height:1.9;color:#71666d}
@@ -54,6 +61,12 @@
 <section class="panel" id="wonder">
 <h2>عالم خیال</h2>
 <p class="muted wonder-intro">به گوشه‌ای از جهان خیال خوش آمدید؛ جایی برای ساختن دنیاهای ذهنی، نوشتن آرزوها و مکثی کوتاه در میان شلوغی روز. این فضا جای کمک حرفه‌ای یا رسیدگی به مشکلات واقعی را نمی‌گیرد؛ فقط فرصتی آرام برای نفس تازه کردن و خلاقیت است.</p>
+<div class="wonder-gallery" aria-label="تصاویر عالم خیال">
+<figure><img src="https://data.ipic.ai/images/NwLZGc6sPhQzWIv_1716941731.png" alt="کهکشان رنگارنگ و کوهستان خیالی" loading="lazy"><figcaption>کهکشان آرزوها</figcaption></figure>
+<figure><img src="https://img-v3.deepdreamgenerator.com/6780260/md_vt5i7m_f3223c2664e65bb7da1526667de8523af6e90fb1.jpg" alt="باغ جادویی با رود کوچک و نور لطیف" loading="lazy"><figcaption>باغ آرامش</figcaption></figure>
+<figure><img src="https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/8f057a7d-250b-4ad7-9621-7ac463a19898/uploads/images/29c33a6ee60d1f2ab2b209df91be38a2.png" alt="شهر افسانه‌ای نورانی زیر آسمان شب" loading="lazy"><figcaption>شهر قصه‌ها</figcaption></figure>
+<figure><img src="https://media.easy-peasy.ai/70dd827b-bd99-4406-80d7-8908285874e5/34f1d99d-9fea-4ec2-a892-9db228721058.png" alt="ساحل خیالی هنگام غروب آفتاب" loading="lazy"><figcaption>ساحل فردا</figcaption></figure>
+</div>
 <div class="wonder-worlds" aria-label="جهان‌های خیالی">
 <article class="wonder-world"><h3>کهکشان آرزوها</h3><p>سفری خیالی میان ستاره‌ها؛ برای تصور آینده‌ای روشن و هدف‌هایی که دوست دارید به آن‌ها برسید.</p><button type="button" data-wonder-prompt="در کهکشان آرزوها، من به ستاره‌ای رسیدم که نامش ... بود. آرزوی من این است که ...">ورود به این جهان</button></article>
 <article class="wonder-world"><h3>باغ آرامش</h3><p>باغی خیالی با صدای آب و نسیم؛ چند لحظه مکث و توجه به نفس‌ها.</p><button type="button" data-wonder-prompt="در باغ آرامش، صدای ... را می‌شنوم و احساس می‌کنم ...">ورود به این جهان</button></article>
