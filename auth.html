@@ -116,7 +116,7 @@ footer{color:#9eacbc}
 'use strict';
 const $=id=>document.getElementById(id);
 const PENDING_PHONE_KEY='azi_pending_signup_phone';
-let mode='login',client=null,authMethod='email',otpPurpose='phone_change';
+let mode='login',client=null,authMethod='email';
 const redirectUrl='https://azizullahezati27-bot.github.io/Azi-wish/auth.html';
 function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'');$('status').classList.remove('hidden')}
 function safeNext(){
@@ -125,7 +125,7 @@ function safeNext(){
  try{const target=new URL(value,location.origin);if(target.origin===location.origin&&target.pathname.startsWith('/Azi-wish/'))return target.href}catch(e){}
  return './index.html';
 }
-function enterApp(){sessionStorage.removeItem(PENDING_PHONE_KEY);message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
+function enterApp(){localStorage.removeItem(PENDING_PHONE_KEY);message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
 function cleanPhone(value){
  const phone=(value||'').trim().replace(/[\s()-]/g,'');
  if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
@@ -136,8 +136,8 @@ function showLoginMethod(){
  $('phoneFields').classList.toggle('hidden',authMethod!=='phone');
  $('email').required=mode==='signup'||(authMethod==='email'&&mode==='login');
  $('password').required=mode==='signup'||(authMethod==='email'&&mode==='login');
- $('phone').required=authMethod==='phone';
- $('phonePassword').required=authMethod==='phone';
+ $('phone').required=mode==='login'&&authMethod==='phone';
+ $('phonePassword').required=mode==='login'&&authMethod==='phone';
  $('loginMethodSwitch').classList.toggle('hidden',mode==='signup'||mode==='verifyPhone'||mode==='reset');
  $('signupPhoneField').classList.toggle('hidden',mode!=='signup');
  $('signupPhone').required=mode==='signup';
