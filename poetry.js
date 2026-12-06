@@ -2,6 +2,19 @@
 (() => {
   'use strict';
   const poems = [
+    { poet:'رودکی', title:'بوی جوی مولیان', text:'بوی جوی مولیان آید همی\nیاد یار مهربان آید همی' },
+    { poet:'رودکی', title:'زندگی', text:'هر که ناموخت از گذشت روزگار\nنیز ناموزد ز هیچ آموزگار' },
+    { poet:'فردوسی', title:'آغاز شاهنامه', text:'به نام خداوند جان و خرد\nکزین برتر اندیشه برنگذرد' },
+    { poet:'فردوسی', title:'توانایی و دانایی', text:'توانا بود هر که دانا بود\nز دانش دل پیر برنا بود' },
+    { poet:'خیام', title:'گذر عمر', text:'این قافلهٔ عمر عجب می‌گذرد\nدریاب دمی که با طرب می‌گذرد' },
+    { poet:'خیام', title:'امروز را دریاب', text:'از دی که گذشت هیچ از او یاد مکن\nفردا که نیامده‌ست فریاد مکن' },
+    { poet:'سعدی', title:'بنی‌آدم', text:'بنی‌آدم اعضای یک پیکرند\nکه در آفرینش ز یک گوهرند\nچو عضوی به درد آورد روزگار\nدگر عضوها را نماند قرار' },
+    { poet:'سعدی', title:'نیکی', text:'تو نیکی می‌کن و در دجله انداز\nکه ایزد در بیابانت دهد باز' },
+    { poet:'سعدی', title:'گلستان', text:'به جهان خرم از آنم که جهان خرم از اوست\nعاشقم بر همه عالم که همه عالم از اوست' },
+    { poet:'عطار', title:'راه عشق', text:'تو پای به راه در نه و هیچ مپرس\nخود راه بگویدت که چون باید رفت' },
+    { poet:'نظامی', title:'دانش', text:'درخت تو گر بار دانش بگیرد\nبه زیر آوری چرخ نیلوفری را' },
+    { poet:'سنایی', title:'یاد خدا', text:'ملکا ذکر تو گویم که تو پاکی و خدایی\nنروم جز به همان ره که توام راهنمایی' },
+    { poet:'جامی', title:'محبت', text:'هر که را جامه ز عشقی چاک شد\nاو ز حرص و عیب کلی پاک شد' },
     { poet:'مولانا', title:'نی‌نامه', text:'بشنو از نی چون حکایت می‌کند\nوز جدایی‌ها شکایت می‌کند\nکز نیستان تا مرا ببریده‌اند\nاز نفیرم مرد و زن نالیده‌اند' },
     { poet:'مولانا', title:'بازگشت به اصل', text:'هر کسی کو دور ماند از اصل خویش\nباز جوید روزگار وصل خویش' },
     { poet:'مولانا', title:'دگرگونی عشق', text:'از محبت تلخ‌ها شیرین شود\nاز محبت مس‌ها زرین شود\nاز محبت دردها صافی شود\nاز محبت دردها شافی شود' },
@@ -28,6 +41,17 @@
   if (!root) return;
   const search = document.getElementById('poetrySearch');
   const filter = document.getElementById('poetFilter');
+  // Build the poet selector from the poets represented in this collection.
+  const poetNames = [...new Set(poems.map(p => p.poet))];
+  const existing = new Set([...filter.options].map(option => option.value));
+  poetNames.forEach(name => {
+    if (!existing.has(name)) {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      filter.append(option);
+    }
+  });
   const count = document.getElementById('poetryCount');
 
   function render() {
