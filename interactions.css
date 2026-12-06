@@ -31,3 +31,10 @@ body :is(button.primary,.btn-primary,.submit-btn,.feed-compose button,.post-acti
 .azi-color-tools{background:rgba(255,255,255,.94)!important;color:#3e3440!important}
 .azi-color-open{background:rgba(255,255,255,.95)!important;color:#3e3440!important}
 .azi-color-tools :is(span,button){color:#3e3440!important}
+
+/* Compact, accessible action icons shared by every AZi Wish page */
+.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:0!important;width:38px;min-width:38px;height:36px;min-height:36px;padding:7px!important;border-radius:11px!important;position:relative}
+.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.azi-action-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}
+.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}
