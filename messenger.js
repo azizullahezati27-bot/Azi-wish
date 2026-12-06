@@ -58,36 +58,36 @@
     const expired=document.createElement('p');expired.textContent='این رسانه در انتظار پاک‌سازی است.';card.append(expired);
    }else if(media.media_kind==='audio'){
     const play=document.createElement('button');play.type='button';play.className='outline';
-    play.textContent='▶ پخش صوت ('+media.play_count+'/2)';
-    play.disabled=media.play_count>=2;
+    play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
+    play.disabled=media.play_count>=3;
     const audio=document.createElement('audio');audio.preload='none';audio.style.display='block';audio.controls=false;
     let isPlaying=false;
     play.onclick=async()=>{
-     if(isPlaying||media.play_count>=2)return;
+     if(isPlaying||media.play_count>=3)return;
      isPlaying=true;play.disabled=true;
      const {data:urlData,error:urlError}=await db.storage.from(BUCKET).createSignedUrl(media.object_path,300);
-     if(urlError){say('بازکردن صوت ممکن نشد: '+urlError.message);isPlaying=false;play.disabled=media.play_count>=2;return}
+     if(urlError){say('بازکردن صوت ممکن نشد: '+urlError.message);isPlaying=false;play.disabled=media.play_count>=3;return}
      audio.src=urlData.signedUrl;
      audio.currentTime=0;
      audio.onended=async()=>{
       audio.onended=null;
       const {data:count,error:countError}=await db.rpc('register_direct_media_play',{target_media:media.id});
-      if(countError){say('پخش کامل شد، اما ثبت شمارش ناموفق بود: '+countError.message);isPlaying=false;play.disabled=media.play_count>=2;return}
+      if(countError){say('پخش کامل شد، اما ثبت شمارش ناموفق بود: '+countError.message);isPlaying=false;play.disabled=media.play_count>=3;return}
       const plays=Array.isArray(count)?count[0]?.plays:count?.plays;
       media.play_count=Number(plays)||media.play_count+1;
       const scheduled=Array.isArray(count)?count[0]?.scheduled_delete_at:count?.scheduled_delete_at;
-      play.textContent='▶ پخش صوت ('+media.play_count+'/2)';
-      if(media.play_count>=2){
+      play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
+      if(media.play_count>=3){
        media.delete_after=scheduled||media.delete_after;
-       say('دومین پخش کامل شد؛ صوت دو دقیقه بعد به‌صورت خودکار حذف می‌شود.');
+       say('سومین پخش کامل شد؛ صوت دو دقیقه بعد به‌صورت خودکار حذف می‌شود.');
       }else{
-       say('اولین پخش کامل شد. یک بار دیگر قابل شنیدن است.');
+       say('پخش کامل شد. هنوز می‌توانید صوت را دوباره گوش کنید.');
       }
-      isPlaying=false;play.disabled=media.play_count>=2;
+      isPlaying=false;play.disabled=media.play_count>=3;
      };
-     audio.onerror=()=>{audio.onended=null;isPlaying=false;play.disabled=media.play_count>=2;say('پخش صوت با خطا روبه‌رو شد.')};
+     audio.onerror=()=>{audio.onended=null;isPlaying=false;play.disabled=media.play_count>=3;say('پخش صوت با خطا روبه‌رو شد.')};
      try{await audio.play();say('در حال پخش صوت…')}
-     catch(e){audio.onended=null;isPlaying=false;play.disabled=media.play_count>=2;say('پخش صوت ممکن نشد: '+e.message)}
+     catch(e){audio.onended=null;isPlaying=false;play.disabled=media.play_count>=3;say('پخش صوت ممکن نشد: '+e.message)}
     };
     card.append(play,audio);
    }else{
@@ -194,13 +194,13 @@
   say('در حال بارگذاری رسانه…');
   const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType,upsert:false});
   if(uploadError){say('بارگذاری ناموفق بود: '+uploadError.message);return}
-  const expiry=kind==='audio'?{fallback_delete_at:new Date(Date.now()+12*60*60*1000).toISOString()}:{delete_after:new Date(Date.now()+12*60*60*1000).toISOString()};
+  const expiry=kind==='audio'?{}:{delete_after:new Date(Date.now()+12*60*60*1000).toISOString()};
   const {error:rowError}=await db.from('direct_message_media').insert({
    conversation_id:currentId,sender_id:session.user.id,media_kind:kind,object_path:path,
    original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:contentType,byte_size:file.size,...expiry
   });
   if(rowError){await db.storage.from(BUCKET).remove([path]);say('ثبت اطلاعات رسانه ناموفق بود: '+rowError.message);return}
-  say(kind==='audio'?'صوت فرستاده شد؛ پس از دومین پخش کامل، دو دقیقه بعد حذف می‌شود.':kind==='document'?'سند / PDF فرستاده شد؛ فایل پس از ۱۲ ساعت منقضی می‌شود.':'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
+  say(kind==='audio'?'صوت فرستاده شد؛ پس از سومین پخش کامل، دو دقیقه بعد حذف می‌شود.':kind==='document'?'سند / PDF فرستاده شد؛ فایل پس از ۱۲ ساعت منقضی می‌شود.':'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
   await loadMessages();
  }
 
