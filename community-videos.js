@@ -30,6 +30,7 @@
   }catch(e){button.textContent='دانلود ناموفق بود';button.title=e.message||'خطا در دانلود'}
   finally{button.disabled=false;setTimeout(()=>{if(button.isConnected)button.textContent=original},2500)}
  }
+ async function shareVideo(item,button){const original=button.textContent;button.disabled=true;button.textContent='آماده‌سازی…';try{const {data,error}=await db.storage.from(bucket).createSignedUrl(item.object_path,7*24*60*60);if(error||!data?.signedUrl)throw error||new Error('پیوند ساخته نشد');const payload={title:item.title||'ویدئوی AZi Wish',text:item.description||'ویدئو در AZi Wish',url:data.signedUrl};if(navigator.share)await navigator.share(payload);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.signedUrl);button.textContent='پیوند کپی شد'}else{const field=el('input','community-video-share-link');field.type='text';field.readOnly=true;field.value=data.signedUrl;field.setAttribute('aria-label','پیوند اشتراک‌گذاری ویدئو');button.parentElement.append(field);field.focus();field.select();button.textContent='پیوند آماده است'}}catch(e){if(e?.name!=='AbortError'){button.title=e.message||'خطا در اشتراک‌گذاری';button.textContent='تلاش دوباره'}}finally{button.disabled=false;setTimeout(()=>{if(button.isConnected)button.textContent=original},2500)}}
  async function init(){
   if(!window.supabase||!cfg?.url||!cfg?.anonKey){host.textContent='اتصال به ویدئوهای جامعه در دسترس نیست.';return}
   db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -65,7 +66,7 @@
     card.append(video);
    }
    const actions=el('div','community-video-actions');
-   const download=el('button','community-video-download','دانلود ویدئو');download.type='button';download.addEventListener('click',()=>downloadVideo(item,download,counts));actions.append(download);
+   const download=el('button','community-video-download','دانلود ویدئو');download.type='button';download.addEventListener('click',()=>downloadVideo(item,download,counts));const share=el('button','community-video-share','اشتراک‌گذاری');share.type='button';share.addEventListener('click',()=>shareVideo(item,share));actions.append(download,share);
    card.append(actions);host.append(card);
   }
  }
