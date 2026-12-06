@@ -10,7 +10,7 @@ const allowedExtensions = new Set([
 ]);
 const excluded = new Set([
   '.git', 'node_modules', 'www', 'android', 'ios', 'scripts',
-  'supabase', 'coverage', 'dist'
+  'supabase', 'coverage', 'dist', 'package.json', 'package-lock.json'
 ]);
 
 await rm(output, { recursive: true, force: true });
