@@ -235,3 +235,21 @@ grant insert, update on public.profiles to authenticated;
 grant insert, update, delete on public.posts to authenticated;
 grant insert, delete on public.post_likes to authenticated;
 grant insert, delete on public.comments to authenticated;
+
+-- One-time welcome guide state. The guide text is rendered only in the client.
+-- The row stores timing only, not the welcome message content.
+create table if not exists public.user_welcome_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  shown_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '2 minutes'),
+  removed_at timestamptz
+);
+alter table public.user_welcome_state enable row level security;
+revoke all on public.user_welcome_state from anon;
+grant select, insert, update on public.user_welcome_state to authenticated;
+drop policy if exists "Users can read own welcome state" on public.user_welcome_state;
+create policy "Users can read own welcome state" on public.user_welcome_state for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "Users can create own welcome state" on public.user_welcome_state;
+create policy "Users can create own welcome state" on public.user_welcome_state for insert to authenticated with check ((select auth.uid()) = user_id);
+drop policy if exists "Users can update own welcome state" on public.user_welcome_state;
+create policy "Users can update own welcome state" on public.user_welcome_state for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
