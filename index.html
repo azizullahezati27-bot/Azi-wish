@@ -313,13 +313,22 @@ async function publishPost(){
  if(error){status('feedStatus','انتشار نوشته ناموفق بود: '+error.message);return}
  field.value='';status('feedStatus','نوشته با موفقیت در فضای آنلاین منتشر شد.');await showPosts();
 }
-async function likePost(postId,alreadyLiked){
- if(!session){alert('برای پسندیدن نوشته وارد حساب شوید.');return}
- const result=alreadyLiked
-  ?await db.from('post_likes').delete().eq('post_id',postId).eq('user_id',session.user.id)
-  :await db.from('post_likes').insert({post_id:postId,user_id:session.user.id});
- if(result.error){status('feedStatus','ثبت پسند ناموفق بود: '+result.error.message);return}
- await showPosts();
+async function likePost(postId,alreadyLiked,button){
+ if(!session){status('feedStatus','برای پسندیدن، ابتدا وارد حساب شوید.');return}
+ if(!button||button.disabled)return;
+ const count=Number(button.dataset.count||0),nextLiked=!alreadyLiked;
+ button.disabled=true;button.dataset.liked=String(nextLiked);button.dataset.count=String(Math.max(0,count+(nextLiked?1:-1)));
+ button.textContent=(nextLiked?'♥ پسندیده‌اید':'♥ پسند')+' '+button.dataset.count;
+ button.setAttribute('aria-pressed',String(nextLiked));
+ const result=nextLiked
+  ?await db.from('post_likes').insert({post_id:postId,user_id:session.user.id})
+  :await db.from('post_likes').delete().eq('post_id',postId).eq('user_id',session.user.id);
+ if(result.error){
+  button.dataset.liked=String(alreadyLiked);button.dataset.count=String(count);
+  button.textContent=(alreadyLiked?'♥ پسندیده‌اید':'♥ پسند')+' '+count;button.setAttribute('aria-pressed',String(alreadyLiked));
+  status('feedStatus','ثبت پسند انجام نشد؛ دوباره تلاش کنید.');
+ }else{button.dataset.liked=String(nextLiked)}
+ button.disabled=false;
 }
 async function commentPost(postId){
  if(!session){alert('برای نوشتن دیدگاه وارد حساب شوید.');return}
@@ -353,7 +362,7 @@ async function showPosts(){
   const date=document.createElement('small');date.dataset.aziTimestamp=post.created_at;date.textContent=new Date(post.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
   const actions=document.createElement('div');actions.className='post-actions';
   const liked=(post.post_likes||[]).some(x=>x.user_id===session?.user?.id);
-  const like=document.createElement('button');like.className='love';like.textContent=(liked?'♥ پسندیده‌اید':'♥ پسند')+' '+(post.post_likes||[]).length;like.onclick=()=>likePost(post.id,liked);
+  const like=document.createElement('button');like.className='love';like.dataset.liked=String(liked);like.dataset.count=String((post.post_likes||[]).length);like.setAttribute('aria-pressed',String(liked));like.textContent=(liked?'♥ پسندیده‌اید':'♥ پسند')+' '+like.dataset.count;like.onclick=()=>likePost(post.id,like.dataset.liked==='true',like);
   const comment=document.createElement('button');comment.className='outline';comment.textContent='نوشتن دیدگاه';comment.onclick=()=>commentPost(post.id);
   actions.append(like,comment);article.append(heading,paragraph,date,actions);
   const comments=post.comments||[];
