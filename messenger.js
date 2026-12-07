@@ -122,12 +122,12 @@
   box.scrollTop=box.scrollHeight;
  }
 
- async function showContactDetails(conversation,personId,name){
+ async function showContactDetails(conversation,personId,name,conversationIds=[conversation.id]){
   const panel=$('dmContactDetails');if(!panel)return;
   panel.hidden=false;panel.replaceChildren();
   const heading=document.createElement('strong');heading.textContent='جزئیات مخاطب: '+name;panel.append(heading);
   const loading=document.createElement('p');loading.textContent='در حال دریافت آمار پیام‌ها…';panel.append(loading);
-  const {data:messages,error}=await db.from('direct_messages').select('sender_id,created_at').eq('conversation_id',conversation.id).order('created_at',{ascending:true}).limit(1000);
+  const {data:messages,error}=await db.from('direct_messages').select('sender_id,created_at').in('conversation_id',conversationIds).order('created_at',{ascending:true}).limit(1000);
   loading.remove();
   if(error){const err=document.createElement('p');err.textContent='آمار پیام‌ها دریافت نشد: '+error.message;panel.append(err);return}
   const rows=messages||[],sent=rows.filter(x=>x.sender_id===session.user.id).length,received=rows.length-sent;
@@ -149,13 +149,14 @@
   window.dispatchEvent(new CustomEvent('azi-conversations-loaded',{detail:{ids:(data||[]).map(c=>c.id)}}));
   if(!data?.length){box.textContent='';return}
   const latestByPerson=new Map();
-  (data||[]).forEach(c=>{const otherId=c.user_a===session.user.id?c.user_b:c.user_a;if(!latestByPerson.has(otherId))latestByPerson.set(otherId,c)});
+  (data||[]).forEach(c=>{const otherId=c.user_a===session.user.id?c.user_b:c.user_a;const item=latestByPerson.get(otherId)||{latest:c,ids:[]};item.ids.push(c.id);if(new Date(c.created_at)>new Date(item.latest.created_at))item.latest=c;latestByPerson.set(otherId,item)});
   const unique=[...latestByPerson.entries()];
   const otherIds=unique.map(([id])=>id);
   const p=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',otherIds);
   const people={};(p.data||[]).forEach(x=>people[x.id]=x);
   const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,otherIds):{};
-  unique.forEach(([otherId,c])=>{
+  unique.forEach(([otherId,group])=>{
+   const c=group.latest;
    const other=people[otherId]||{};
    const name=other.display_name||other.username||'عضو AZi';
    const card=document.createElement('article');card.className='azi-call-contact';
@@ -166,7 +167,7 @@
    const label=document.createElement('span');label.className='azi-contact-name';label.textContent=name;
    const handle=document.createElement('small');handle.textContent=other.username?'@'+other.username:'';
    const identity=document.createElement('span');identity.className='azi-contact-identity';identity.append(label,handle);
-   select.append(avatar,identity);select.onclick=()=>showContactDetails(c,otherId,name);
+   select.append(avatar,identity);select.onclick=()=>showContactDetails(c,otherId,name,group.ids);
    const actions=document.createElement('div');actions.className='azi-contact-actions';
    const makeAction=(type,title,path)=>{const b=document.createElement('button');b.type='button';b.className='call-icon-button outline';b.title=title;b.setAttribute('aria-label',title);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';b.onclick=async e=>{e.stopPropagation();await selectConversation(c.id,name);window.dispatchEvent(new CustomEvent('azi-call-request',{detail:{type}}))};return b};
    actions.append(makeAction('audio','تماس صوتی','<path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/>'),makeAction('video','تماس تصویری','<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>'));
