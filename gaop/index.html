@@ -17,6 +17,8 @@
     <label class="auth-label" id="authNameWrap" hidden>نام نمایشی<input id="authName" autocomplete="name" placeholder="نام شما"></label>
     <label class="auth-label">ایمیل یا شماره تلفن<input id="authIdentifier" autocomplete="username" placeholder="ایمیل یا شماره با کد کشور" dir="auto"></label>
     <label class="auth-label">رمز عبور<input id="authPassword" type="password" autocomplete="current-password" placeholder="رمز عبور"></label>
+    <label class="auth-label" id="authOtpWrap" hidden>کد تأیید پیامک<input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="کد ارسال‌شده"></label>
+    <button class="secondary-btn auth-submit" id="verifyOtpBtn" hidden>تأیید شماره تلفن</button>
     <button class="primary-btn auth-submit" id="authSubmit">ورود</button>
     <p class="auth-message" id="authMessage" role="status" aria-live="polite">برای ورود از اطلاعات حساب AZi Wish استفاده کنید.</p>
     <small class="auth-foot">برای شماره تلفن، کد کشور را وارد کنید؛ ارسال پیامک به فعال‌بودن سرویس SMS وابسته است.</small>
