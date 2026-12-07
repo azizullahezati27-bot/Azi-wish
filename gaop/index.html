@@ -7,8 +7,23 @@
 <title>AZi Wish Gaop</title>
 </head>
 <body>
-<div class="app-shell">
-<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">A</span><span><b>AZi Wish</b><small>GAOP</small></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تغییر حالت" aria-label="تغییر حالت روشن و تاریک">◐</button><button class="avatar" aria-label="حساب کاربری">A</button></div></header>
+<section class="auth-screen" id="authScreen" dir="rtl">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-mark">A</span><div><b>AZi Wish</b><small>GAOP</small></div></div>
+    <p class="eyebrow">حساب مشترک AZi Wish</p>
+    <h1 id="authTitle">ورود به Gaop</h1>
+    <p class="auth-copy">با همان حساب AZi Wish وارد شوید؛ حساب جداگانه لازم نیست.</p>
+    <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">ورود</button><button type="button" class="auth-tab" id="signupTab">ثبت‌نام</button></div>
+    <label class="auth-label" id="authNameWrap" hidden>نام نمایشی<input id="authName" autocomplete="name" placeholder="نام شما"></label>
+    <label class="auth-label">ایمیل یا شماره تلفن<input id="authIdentifier" autocomplete="username" placeholder="ایمیل یا شماره با کد کشور" dir="auto"></label>
+    <label class="auth-label">رمز عبور<input id="authPassword" type="password" autocomplete="current-password" placeholder="رمز عبور"></label>
+    <button class="primary-btn auth-submit" id="authSubmit">ورود</button>
+    <p class="auth-message" id="authMessage" role="status" aria-live="polite">برای ورود از اطلاعات حساب AZi Wish استفاده کنید.</p>
+    <small class="auth-foot">برای شماره تلفن، کد کشور را وارد کنید؛ ارسال پیامک به فعال‌بودن سرویس SMS وابسته است.</small>
+  </div>
+</section>
+<div class="app-shell hidden">
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">A</span><span><b>AZi Wish</b><small>GAOP</small></span></a><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تغییر حالت" aria-label="تغییر حالت روشن و تاریک">◐</button><button class="avatar" id="accountBtn" aria-label="خروج از حساب" title="خروج از حساب">A</button></div></header>
 <main class="layout">
 <aside class="sidebar"><div class="sidebar-head"><div><p class="eyebrow">ارتباطات شما</p><h1>پیام‌ها</h1></div><button class="icon-btn" id="newChatBtn" title="پیام تازه" aria-label="پیام تازه">＋</button></div>
 <label class="search"><span>⌕</span><input id="searchInput" placeholder="جست‌وجوی مخاطب" autocomplete="off"></label>
@@ -23,5 +38,5 @@
 <div class="composer"><div class="composer-tools"><button class="tool-btn" id="fileBtn" title="ارسال سند و فایل" aria-label="ارسال سند و فایل">＋</button><input id="fileInput" type="file" hidden><button class="tool-btn" id="imageBtn" title="ارسال عکس و ویدئو" aria-label="ارسال عکس و ویدئو">▧</button><button class="tool-btn" id="locationBtn" title="اشتراک موقعیت" aria-label="اشتراک موقعیت">⌖</button></div><textarea id="messageInput" rows="1" placeholder="پیام خود را بنویسید..." aria-label="متن پیام"></textarea><button class="send-btn" id="sendBtn" aria-label="آماده‌سازی پیام" title="آماده‌سازی پیام">➤</button><button class="tool-btn mic-btn" id="recordBtn" title="ضبط پیام صوتی" aria-label="ضبط پیام صوتی">🎙</button></div><div class="composer-hint" id="composerHint">Enter برای ارسال نمایشی · Shift + Enter برای خط تازه</div></div>
 </section></main></div>
 <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="بستن">×</button><p class="eyebrow">AZi Wish Gaop</p><h2 id="modalTitle">شروع گفت‌وگو</h2><p id="modalText">برای شروع، نام یا شناسهٔ مخاطب را وارد کنید.</p><input id="newContactName" placeholder="نام مخاطب یا شناسه"><div class="modal-actions"><button class="secondary-btn" id="cancelModal">انصراف</button><button class="primary-btn" id="createChatBtn">ادامه</button></div></section></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="./app.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script src="./app.js"></script>
 </body></html>
