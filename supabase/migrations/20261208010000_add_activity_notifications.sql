@@ -17,8 +17,20 @@ create index if not exists azi_notifications_recipient_created_idx
   on public.azi_notifications(recipient_id, created_at desc);
 create index if not exists azi_notifications_unread_idx
   on public.azi_notifications(recipient_id) where read_at is null;
+do $
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (
+       select 1 from pg_publication_tables
+       where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'azi_notifications'
+     ) then
+    execute 'alter publication supabase_realtime add table public.azi_notifications';
+  end if;
+end;
+$;
 alter table public.azi_notifications enable row level security;
-grant select, update on public.azi_notifications to authenticated;
+grant select on public.azi_notifications to authenticated;
+grant update (read_at) on public.azi_notifications to authenticated;
 drop policy if exists "Users read own notifications" on public.azi_notifications;
 create policy "Users read own notifications" on public.azi_notifications
 for select to authenticated using ((select auth.uid()) = recipient_id);
