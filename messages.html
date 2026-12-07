@@ -47,7 +47,7 @@ video{background:#000}
 <section class="hero">
 <div class="kicker">PRIVATE MESSENGER</div>
 <h1>پیام‌رسان خصوصی AZi Wish</h1>
-<p class="muted">گفتگوها، پیام‌های صوتی و رسانه‌ها در این صفحهٔ مستقل مدیریت می‌شوند.</p>
+
 <p id="connectionStatus" class="note" aria-live="polite">در حال اتصال به حساب…</p>
 <p id="dmStatus" class="note" aria-live="polite">برای استفاده از پیام‌رسان وارد حساب شوید.</p>
 </section>
@@ -68,13 +68,13 @@ video{background:#000}
 </section>
 
 <section class="panel messenger-panel" id="chat"><h2>پیام‌رسان خصوصی AZi</h2>
-<p class="notice">نسخهٔ نخست: پیام خصوصی متنی با دسترسی محدود به دو عضو گفتگو. برای آغاز گفتگو، نام کاربری دقیق مخاطب را وارد کنید.</p>
+
 <div class="form-row"><input id="dmUsername" maxlength="30" placeholder="نام کاربری مخاطب (username)"><button id="dmStart" type="button">شروع گفتگوی خصوصی</button></div>
 
 <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start">
  <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div><div id="dmContactDetails" class="notice" hidden aria-live="polite" style="margin-top:10px"></div></div>
  <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong>
- <div class="dm-attachment-bar" aria-label="پیوست پیام"><button id="dmRecord" type="button" class="outline" disabled>ضبط صوت</button><button id="dmAudioPick" type="button" class="outline" disabled onclick="document.getElementById('dmAudioFile').click()">انتخاب صوت</button><button id="dmMediaPick" type="button" class="outline" disabled onclick="document.getElementById('dmMediaFile').click()">عکس / ویدئو</button><button id="dmDocumentPick" type="button" class="outline" disabled onclick="document.getElementById('dmDocumentFile').click()">سند / PDF</button><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden><input id="dmDocumentFile" class="hidden" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" hidden></div><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div><textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button></div>
+ <div class="dm-attachment-bar" aria-label="پیوست پیام"><button id="dmRecord" type="button" class="outline" disabled aria-label="ضبط پیام صوتی" title="ضبط پیام صوتی">●</button><button id="dmAudioPick" type="button" class="outline" aria-label="انتخاب صوت" title="انتخاب صوت" disabled onclick="document.getElementById('dmAudioFile').click()" aria-label="انتخاب صوت" title="انتخاب صوت">♫</button><button id="dmMediaPick" type="button" class="outline" aria-label="انتخاب رسانه" title="انتخاب رسانه" disabled onclick="document.getElementById('dmMediaFile').click()" aria-label="انتخاب عکس یا ویدئو" title="انتخاب عکس یا ویدئو">▧</button><button id="dmDocumentPick" type="button" class="outline" aria-label="انتخاب سند" title="انتخاب سند" disabled onclick="document.getElementById('dmDocumentFile').click()" aria-label="انتخاب سند" title="انتخاب سند">▤</button><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden><input id="dmDocumentFile" class="hidden" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" hidden></div><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div><textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button></div>
  <div id="callPanel" class="notice" style="margin-top:12px">
   <strong>تماس صوتی و تصویری</strong>
   <p id="callStatus" aria-live="polite">برای تماس، یک گفتگو را باز کنید.</p>
@@ -89,11 +89,10 @@ video{background:#000}
    <div><video id="localCallVideo" class="hidden" autoplay muted playsinline style="width:100%;max-height:150px;border-radius:12px;background:#000"></video><small>نمای دوربین شما</small></div>
    <div><video id="remoteCallVideo" class="hidden" autoplay playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000"></video><audio id="remoteCallAudio" autoplay playsinline></audio><small>تصویر یا صدای مخاطب</small></div>
   </div>
-  <small>تماس برای اتصال مستقیم از WebRTC استفاده می‌کند. بعضی شبکه‌ها برای برقراری تماس به سرور TURN نیاز دارند.</small>
+  
  </div>
  </div></div>
-<div class="notice" style="margin-top:14px">صوت پس از دومین بار شنیدن کامل، دو دقیقه بعد به‌صورت خودکار حذف می‌شود؛ اگر دو بار کامل شنیده نشود، پس از ۱۲ ساعت پاک می‌شود. عکس و ویدئو نیز پس از ۱۲ ساعت به‌صورت خودکار حذف می‌شوند. حذف پیام متنی برای همه فقط توسط فرستنده مجاز است.</div>
-<p class="muted">اشتراک مکان فقط با اقدام و اجازهٔ صریح کاربر انجام می‌شود.</p><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
+<a class="outline" href="./settings.html" aria-label="تنظیمات پیام و صدا" title="تنظیمات پیام و صدا">⚙</a><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
 
 <footer class="note">AZi Wish © 2026 · <a href="./privacy.html">حریم خصوصی</a> · <a href="./terms.html">شرایط استفاده</a></footer>
 </div>
@@ -120,5 +119,5 @@ async function initMessengerPage(){
 <script src="./calls.js"></script>
 <script src="./language.js?v=20261205-6"></script>
 <script>initMessengerPage();</script>
-<script src="./interactions.js?v=20261207-17"></script>
+<script src="./interactions.js?v=20261208-native-controls"></script>
 </body></html>
