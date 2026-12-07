@@ -62,7 +62,7 @@ function iconActions(root=document){
   circle:'<circle cx="12" cy="12" r="8"/>'
  };
  root.querySelectorAll('button,a.action').forEach(el=>{
-  if(el.dataset.aziIconReady&&el.querySelector('.azi-action-icon'))return;
+  if(el.classList.contains('azi-settings-color')||el.classList.contains('azi-settings-theme'))return;\n  if(el.dataset.aziIconReady&&el.querySelector('.azi-action-icon'))return;
   const raw=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   if(!raw)return;
   if(el.querySelector('img,video,svg'))return;
