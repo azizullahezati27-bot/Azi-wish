@@ -136,6 +136,33 @@ nav a{border-color:rgba(205,224,242,.34)}
 .azi-welcome-note{font-size:11px;color:#766b72;border-top:1px solid #eadde5;padding-top:9px;margin:13px 0}
 #aziWelcomeClose{width:100%;background:#211820;color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
 @media(max-width:480px){.azi-welcome-panel{padding:15px;border-radius:14px}.azi-welcome-panel h2{font-size:19px}}
+
+/* Critical consistency fix: AZi Wish light rose/ivory brand palette (no green, blue or diamond styling). */
+:root{color-scheme:light;--ink:#211820;--muted:#756b72;--line:rgba(48,35,42,.14);--pink:#e94367;--violet:#d88ca6;--cyan:#f4dce5;--rose:#f8edf1;--azi-ink:#211820;--azi-muted:#756b72;--azi-rose:#e94367;--azi-rose-deep:#d92e57;--azi-border:rgba(48,35,42,.14);--azi-surface:rgba(255,255,255,.88)}
+html{background:#fff;color-scheme:light}
+body{color:#211820;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231,.82),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(239,226,232,.85),transparent 34%),linear-gradient(145deg,#fff 0%,#fff9fb 52%,#f7f2f4 100%)}
+body:before{opacity:.18;background-image:radial-gradient(2px 2px at 12% 18%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 73% 24%,#9f7183 45%,transparent 55%),radial-gradient(2px 2px at 38% 77%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 88% 82%,#9f7183 45%,transparent 55%)}
+body:after{content:none!important}
+.glass,.section,.tile{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,247,250,.82));border:1px solid rgba(70,42,53,.13);box-shadow:0 12px 34px rgba(62,35,45,.07),inset 0 1px 0 #fff;color:#211820}
+.welcome h1,.section h2,.tile{color:#211820}.welcome p,.muted,.tile small,.post small{color:#756b72}
+nav{background:rgba(255,255,255,.88);border-color:rgba(35,25,31,.12);box-shadow:0 8px 28px #26151b0a}
+nav a{background:rgba(255,255,255,.9);border-color:#21171d24;color:#211820}
+button,.action{background:linear-gradient(145deg,#211820,#45313c);border:1px solid #211820;color:#fff;box-shadow:0 5px 14px rgba(30,20,25,.12)}
+button.love,.love{background:linear-gradient(120deg,#f15b78,#d92e57);border-color:#d92e57;color:#fff}
+button.outline,.action.outline{background:rgba(255,255,255,.9);border-color:#241a202b;color:#211820}
+input,textarea,select{background:rgba(255,255,255,.96);border-color:#30232a25;color:#211820}
+input::placeholder,textarea::placeholder{color:#8b7d84}
+.notice{background:rgba(255,255,255,.88);border-color:#3c29321c;color:#62545b}
+.avatar{background:linear-gradient(145deg,#fff,#f9e9ef);border-color:#d9b7c3}
+footer{border-color:#30232a18;color:#756b72}footer a{color:#d9365d}
+#azi-splash{background:linear-gradient(145deg,#fff,#fff4f7 60%,#f4edf1)!important;color:#211820!important}
+#azi-splash .letter{color:#211820!important;text-shadow:none!important}
+#azi-splash .loader{border-color:#eadde5!important;border-top-color:#e94367!important}
+.notification-count{background:#e94367!important;color:#fff!important}
+.notification-item.unread{border-color:#e9436788!important;background:#e9436712!important}
+.notification-item a{color:#d9365d!important}
+@media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none!important}}
+
 </style></head>
 <body>
 <div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
