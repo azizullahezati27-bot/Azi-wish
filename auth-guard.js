@@ -5,7 +5,10 @@
   var target = './auth.html?next=' + encodeURIComponent(current);
 
   function deny() {
-    location.replace(target);
+    // Always release the startup screen before redirecting. If navigation is slow,
+    // users must not be trapped behind an endless splash spinner.
+    allow();
+    window.setTimeout(function () { location.replace(target); }, 80);
   }
 
   function allow() {
@@ -45,9 +48,10 @@
     });
     Promise.race([verification, timeout]).then(function (result) {
       var user = result && result.data && result.data.user;
-      var confirmedAt = user && (user.email_confirmed_at || user.confirmed_at);
+      var confirmedAt = user && (user.email_confirmed_at || user.phone_confirmed_at || user.confirmed_at);
+      var hasLoginIdentifier = user && (user.email || user.phone);
 
-      if (result.error || !user || !user.id || !user.email || !confirmedAt) {
+      if (result.error || !user || !user.id || !hasLoginIdentifier || !confirmedAt) {
         deny();
         return;
       }
