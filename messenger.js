@@ -177,7 +177,7 @@
   currentId=id;currentName=name;$('dmTitle').textContent='گفتگو با '+name;
   window.dispatchEvent(new CustomEvent('azi-conversation-selected',{detail:{id}}));
   $('dmComposer').disabled=false;$('dmSend').disabled=false;
-  ['dmRecord','dmAudioPick','dmMediaPick','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=false});
+  ['dmRecord','dmAudioPick','dmMediaPick','dmDocumentPick','dmAudioFile','dmMediaFile','dmDocumentFile'].forEach(id=>{if($(id))$(id).disabled=false});
   if(channel){await db.removeChannel(channel);channel=null}
   channel=db.channel('azi-dm-'+id)
    .on('postgres_changes',{event:'*',schema:'public',table:'direct_messages',filter:'conversation_id=eq.'+id},()=>loadMessages())
@@ -345,7 +345,7 @@
   if(!session){
    say('برای استفاده از پیام‌رسان، ابتدا وارد حساب شوید.');
    $('dmComposer').disabled=true;$('dmSend').disabled=true;
-   ['dmRecord','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=true});
+   ['dmRecord','dmAudioPick','dmMediaPick','dmDocumentPick','dmAudioFile','dmMediaFile','dmDocumentFile'].forEach(id=>{if($(id))$(id).disabled=true});
    $('dmInbox').textContent='پس از ورود، گفتگوهای شما نمایش داده می‌شود.';
    if(channel){await db.removeChannel(channel);channel=null}
    currentId=null;$('dmTitle').textContent='گفتگو را انتخاب کنید';$('dmMessages').replaceChildren();return;
@@ -372,6 +372,8 @@
  $('dmRecord')?.addEventListener('click',toggleRecording);
  $('dmAudioFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,'audio');e.target.value=''});
  $('dmMediaFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,f.type.startsWith('image/')?'image':'video');e.target.value=''});
+ $('dmDocumentPick')?.addEventListener('click',()=> $('dmDocumentFile')?.click());
+ $('dmDocumentFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,'document');e.target.value=''});
  $('dmComposer')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
  window.addEventListener('azi-auth-ready',boot);
  document.addEventListener('DOMContentLoaded',boot);
