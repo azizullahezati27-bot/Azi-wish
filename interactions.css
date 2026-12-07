@@ -52,3 +52,13 @@ body :is(.wonder-workspace textarea,.wonder-workspace select,.wonder-experience-
 .tile .azi-nav-icon{display:grid;width:34px;height:34px;margin:0 auto 8px;border-radius:11px;font-size:18px}
 .profile-tabs .azi-nav-icon{display:inline-grid}
 .section-nav a,.profile-tabs a{display:inline-flex;align-items:center}
+
+/* Keep culture controls consistent even where legacy inline styles exist. */
+body :is(.wonder-world button,.wonder-actions button,.wonder-detail-toggle,.joy-detail-toggle,.joy-tabs button,.joy-actions button,.joy-card button,.family-person button,.family-actions button){
+ background:linear-gradient(135deg,rgba(23,50,73,.98),rgba(8,25,42,.98))!important;
+ color:#edf2f8!important;border:1px solid rgba(214,181,110,.5)!important;
+}
+body .joy-tabs button[aria-pressed="true"]{
+ background:linear-gradient(135deg,#d6b56e,#9d7941)!important;
+ color:#101b27!important;border-color:#e4cb91!important;
+}
