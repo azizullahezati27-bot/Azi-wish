@@ -16,7 +16,7 @@
 .friend-row:last-child{border-bottom:0}
 .friend-person{min-width:0;display:flex;flex-direction:column;gap:4px}.friend-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#eef2f6;border:1px solid var(--friend-line);font-size:20px}.friend-avatar img{width:100%;height:100%;object-fit:cover}
 .friend-person strong{color:var(--friend-ink)}
-.friend-person small{color:#718094;direction:ltr;text-align:right}
+.friend-person small{color:#718094;direction:ltr;text-align:right}.friend-person .friend-request-time{direction:rtl;text-align:right;color:#9a8150;font-size:11px}
 .friend-actions{display:flex;gap:6px;flex-wrap:wrap}
 .friend-actions button,.friend-row button{font-size:12px;padding:8px 11px}
 .friend-secondary{background:#fff!important;color:var(--friend-ink)!important;border:1px solid var(--friend-line)!important}
@@ -118,7 +118,7 @@ async function refreshLists(){
   items.forEach(r=>{const other=people[r.sender_id===session.user.id?r.recipient_id:r.sender_id];if(!other)return;const actions=node('div','friend-actions');
    if(id==='incomingList'){actions.append(button('قبول',()=>respond(r.id,true)),button('رد',()=>respond(r.id,false),true))}
    if(id==='friendList'){actions.append(button('پیام',()=>openChat(other.id),true),button('مسدود',()=>blockUser(other.id),true))}
-   box.append(personRow(other,actions));
+   const row=personRow(other,actions);if(id==='incomingList'||id==='sentList'){const when=node('small','friend-request-time','زمان درخواست: '+new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(r.created_at)));row.querySelector('.friend-person').append(when)}box.append(row);
   });
  }
  const blockedBox=$('blockedList');blockedBox.replaceChildren();if(!blockedIds.size){blockedBox.className='friend-empty';blockedBox.textContent='کاربری را مسدود نکرده‌اید.';}else{blockedBox.className='';for(const id of blockedIds){const person=people[id];if(!person)continue;const actions=node('div','friend-actions');actions.append(button('رفع مسدودیت',async()=>{const {error}=await db.rpc('set_azi_user_block',{target_user:id,block_user:false});if(error){say('searchStatus','رفع مسدودیت انجام نشد: '+error.message);return}await refreshLists();}));blockedBox.append(personRow(person,actions));}}
