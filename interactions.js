@@ -52,10 +52,9 @@ function iconActions(root=document){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.classList.add('azi-action-icon');
   svg.innerHTML=paths[name==='image-plus'?'image':name==='trash-2'?'trash':name]||'';
-  const caption=document.createElement('span');caption.className='azi-action-text';caption.textContent=raw;
-  el.replaceChildren(svg,caption);
+  el.insertBefore(svg,el.firstChild);
   el.classList.add('azi-icon-action');el.dataset.aziIconReady='1';
-  el.setAttribute('aria-label',label);el.setAttribute('title',label);
+  el.setAttribute('aria-label',label==='گزینه'?raw:label);el.setAttribute('title',label==='گزینه'?raw:label);
   if(el.tagName==='A'&&!el.getAttribute('role'))el.setAttribute('role','button');
  });
 }
