@@ -90,3 +90,14 @@ body.azi-copy-cleaned .hero>.kicker[hidden],body.azi-copy-cleaned .hero>p[hidden
 .azi-drawer-links{grid-template-columns:1fr;gap:7px}
 .azi-drawer-link{min-height:42px}
 @media(prefers-reduced-motion:reduce){.azi-drawer{transition:none}}
+
+
+/* Remove white decorative surfaces on app pages while preserving all text and the sign-in page. */
+body.azi-no-white-ui *:not(input):not(textarea):not(select):not(option):not(button):not(img):not(video):not(canvas):not(svg):not(path):not(.azi-color-tools):not(.azi-color-open){background-color:transparent!important}
+body.azi-no-white-ui :is(.panel,.card,.tile,.hero,.post,.notification-item,.content-card,.profile-card,.market-card,.student-card,.voice-panel,.room-card,section,article,figure,fieldset,details){border-color:var(--azi-line,rgba(204,224,244,.34))!important}
+body.azi-no-white-ui :is(button,.btn,.action,.back,.outline,a.button){background:linear-gradient(135deg,#173249,#0a192a)!important;color:var(--azi-user-text,#edf2f8)!important}
+.azi-color-dock{inset:auto 9px 9px auto!important;gap:4px!important}
+.azi-color-open{min-width:32px!important;width:32px!important;height:32px!important;padding:0!important;border-radius:50%!important;background:linear-gradient(145deg,#d6b56e,#9d7941)!important;color:#101b27!important;border:1px solid #e8ce91!important;font-size:10px!important;box-shadow:0 3px 12px #0004!important}
+.azi-color-tools{padding:5px 7px!important;gap:5px!important;border-color:rgba(214,181,110,.5)!important;border-radius:12px!important;background:#10263b!important;color:#edf2f8!important}
+.azi-color-tools span{color:#edf2f8!important}
+.azi-color-tools button{width:17px!important;height:17px!important;min-width:17px!important}
