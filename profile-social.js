@@ -31,9 +31,10 @@
  async function loadPhotos(){
   const grid=$('myPhotosGrid');grid.replaceChildren();say('در حال جمع‌آوری عکس‌های شما…');
   const photos=[];
-  const {data:posts,error:postsError}=await db.from('posts').select('id').eq('author_id',session.user.id).order('created_at',{ascending:false}).limit(500);
+  const {data:posts,error:postsError}=await db.from('posts').select('id,media_path,media_type,created_at').eq('author_id',session.user.id).order('created_at',{ascending:false}).limit(500);
   if(postsError)throw postsError;
   const postIds=(posts||[]).map(x=>x.id);
+  (posts||[]).filter(x=>x.media_type==='image'&&x.media_path).forEach(x=>photos.push({bucket:bucketFeed,path:x.media_path,label:'عکس پست',date:x.created_at}));
   if(postIds.length){
    const {data:media,error}=await db.from('post_media').select('id,media_path,created_at').in('post_id',postIds).eq('media_type','image').order('created_at',{ascending:false}).limit(500);
    if(error)throw error;
