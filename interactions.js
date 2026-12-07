@@ -39,14 +39,15 @@ function iconActions(root=document){
   trash:'<path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/>',
   refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/>',
   x:'<path d="m18 6-12 12M6 6l12 12"/>',
-  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>'
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+  circle:'<circle cx="12" cy="12" r="8"/>'
  };
  root.querySelectorAll('button,a.action').forEach(el=>{
   if(el.dataset.aziIconReady&&el.querySelector('.azi-action-icon'))return;
   const raw=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   if(!raw)return;
-  const found=rules.find(([re])=>re.test(raw));
-  if(!found)return;
+  if(el.querySelector('img,video,svg'))return;
+  const found=rules.find(([re])=>re.test(raw))||[null,'circle','گزینه'];
   const [re,name,label]=found;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.classList.add('azi-action-icon');
