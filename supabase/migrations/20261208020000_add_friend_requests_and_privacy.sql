@@ -70,9 +70,7 @@ begin
     set status='accepted',updated_at=now()
     where sender_id=target_user and recipient_id=current_id and status='pending';
   if found then
-    insert into public.azi_friend_requests(sender_id,recipient_id,status)
-    values(current_id,target_user,'accepted')
-    on conflict(sender_id,recipient_id) do update set status='accepted',updated_at=now();
+    -- The reverse pending request is now the accepted friendship record.
     return 'accepted';
   end if;
 
