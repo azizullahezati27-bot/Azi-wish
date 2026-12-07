@@ -68,7 +68,24 @@ button.secondary{background:rgba(10,28,46,.85);border-color:rgba(143,185,220,.35
 .notice{background:rgba(8,25,42,.84);border-color:rgba(143,185,220,.20);color:#c1cbd5}
 .error{color:#ff9eae}.success{color:#9edbb8}
 footer{color:#9eacbc}
+.success{color:#a9c9e3}
 ::selection{background:#8fb9dc;color:#071321}
+
+
+/* Final login-page polish: no green accents; the A makes one 3-second turn. */
+.brand-name{
+  display:inline-block;
+  transform-origin:50% 50%;
+  animation:azi-logo-turn 3s ease-in-out 1 both;
+}
+@keyframes azi-logo-turn{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.success{color:#a9c9e3!important}
+@media(prefers-reduced-motion:reduce){
+  .brand-name{animation:none;transform:none}
+}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
