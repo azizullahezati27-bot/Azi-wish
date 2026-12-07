@@ -71,8 +71,7 @@ function navigationIcons(root=document){
  root.querySelectorAll('.section-nav a,.profile-tabs a,nav a,.tile').forEach(el=>{
   if(el.querySelector('.azi-nav-icon'))return;
   const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
-  const match=rules.find(([re])=>re.test(label));
-  if(!match)return;
+  const match=rules.find(([re])=>re.test(label))||[null,'✦'];
   const icon=document.createElement('span');icon.className='azi-nav-icon';icon.setAttribute('aria-hidden','true');icon.textContent=match[1];
   el.insertBefore(icon,el.firstChild);
  });
