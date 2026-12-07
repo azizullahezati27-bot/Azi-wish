@@ -178,4 +178,5 @@ function buildSettings(){const themeHost=document.getElementById('azi-settings-t
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 const pref=document.createElement('script');pref.src='./app-preferences.js?v=20261208-1';document.head.append(pref);
+const badgeScript=document.createElement('script');badgeScript.src='./notification-badges.js?v=20261208-1';document.head.append(badgeScript);
 })();
