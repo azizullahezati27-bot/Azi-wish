@@ -434,7 +434,7 @@ async function showOneTimeWelcome(){
 
 async function init(){
  if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
- db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;
  const {data,error}=await db.auth.getSession();
  if(error){status('connectionStatus','خطای اتصال حساب: '+error.message);return}
  session=data.session;
