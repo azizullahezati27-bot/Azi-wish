@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id);
  const cfg=window.AZI_SUPABASE_CONFIG;
  let db=null,session=null;
- const bucketFeed='aziwish-feed-media',bucketMoments='aziwish-moments',bucketAvatar='aziwish-avatars';
+ const bucketFeed='aziwish-feed-media',bucketMoments='aziwish-moments',bucketAvatar='aziwish-avatars',bucketMessages='aziwish-private-media';
  const fa=n=>Number(n||0).toLocaleString('fa-AF');
  function say(message){const el=$('myPhotosStatus');if(el)el.textContent=message}
  function element(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
@@ -43,6 +43,15 @@
   const {data:moments,error:momentsError}=await db.from('azi_moments').select('id,media_path,caption,created_at').eq('user_id',session.user.id).eq('media_type','image').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(100);
   if(momentsError)throw momentsError;
   (moments||[]).forEach(x=>photos.push({bucket:bucketMoments,path:x.media_path,label:x.caption||'لحظه',date:x.created_at}));
+  const now=new Date().toISOString();
+  const {data:messagePhotos,error:messagePhotoError}=await db.from('direct_message_media')
+   .select('object_path,original_name,created_at,delete_after,fallback_delete_at')
+   .eq('sender_id',session.user.id).eq('media_kind','image')
+   .or('delete_after.is.null,delete_after.gt.'+now)
+   .or('fallback_delete_at.is.null,fallback_delete_at.gt.'+now)
+   .order('created_at',{ascending:false}).limit(100);
+  if(messagePhotoError)throw messagePhotoError;
+  (messagePhotos||[]).forEach(x=>photos.push({bucket:bucketMessages,path:x.object_path,label:'عکس پیام',date:x.created_at}));
   const {data:avatar,error:avatarError}=await db.from('azi_profile_avatars').select('object_path,updated_at').eq('user_id',session.user.id).maybeSingle();
   if(avatarError)throw avatarError;
   if(avatar?.object_path)photos.push({bucket:bucketAvatar,path:avatar.object_path,label:'عکس پروفایل',date:avatar.updated_at});
