@@ -296,25 +296,32 @@ async function loadProfile(){
 async function loadNotifications(){
  const list=$('notificationList');if(!list)return;list.replaceChildren();
  if(!session){$('notificationCount').textContent='0';status('notificationStatus','برای دیدن اعلان‌ها وارد حساب شوید.');return}
- const {data,error}=await db.from('azi_notifications').select('id,notification_type,entity_id,title,body,created_at,read_at,profiles!azi_notifications_actor_id_fkey(display_name,username)').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(40);
- if(error){status('notificationStatus','دریافت اعلان‌ها ممکن نشد: '+error.message);return}
+ const {data,error}=await db.from('azi_notifications').select('id,actor_id,kind,post_id,comment_id,request_id,created_at,read_at,actor:profiles!azi_notifications_actor_id_fkey(display_name,username,avatar_url)').eq('recipient_id',session.user.id).order('created_at',{ascending:false}).limit(40);
+ if(error){status('notificationStatus','دریافت اعلان‌ها ممکن نشد. فایل مهاجرت اعلان‌ها را در Supabase اجرا کنید. '+error.message);return}
  const rows=data||[],unread=rows.filter(n=>!n.read_at).length;
  $('notificationCount').textContent=String(unread>99?'99+':unread);
  status('notificationStatus',rows.length?'آخرین اعلان‌های حساب شما':'هنوز اعلانی ندارید.');
+ const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,rows.map(n=>n.actor_id)): {};
+ const messages={like:'پست شما را پسندید.',comment:'در پست شما دیدگاه نوشت.',share:'پست شما را به اشتراک گذاشت.',friend_request:'برای شما درخواست دوستی فرستاد.',friend_accepted:'درخواست دوستی شما را پذیرفت.'};
  rows.forEach(n=>{
-  const item=document.createElement('article');item.className='notification-item'+(n.read_at?'':' unread');
-  const heading=document.createElement('strong');heading.textContent=n.title||'اعلان جدید';
-  const actor=n.profiles?.display_name||n.profiles?.username;
-  const body=document.createElement('p');body.textContent=(actor?actor+' — ':'')+(n.body||'');
+  const item=document.createElement('article');item.className='notification-item'+(n.read_at?'':' unread');item.tabIndex=0;item.setAttribute('role','link');
+  const actor=n.actor||{},heading=document.createElement('strong');heading.textContent=actor.display_name||actor.username||'کاربر AZi Wish';
+  const body=document.createElement('p');body.textContent=messages[n.kind]||'فعالیت جدیدی ثبت شد.';
   const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString(window.AZI_LOCALE||'fa-AF');
-  const link=document.createElement('a');if(n.notification_type==='direct_message'){link.href='./messages.html';link.textContent='بازکردن پیام‌رسان'}else{link.href='./friends.html'+(n.notification_type==='friend_request'?'#incomingList':'#friendList');link.textContent=n.notification_type==='friend_request'?'دیدن درخواست دوستی':'دیدن فهرست دوستان'}
-  if(!n.read_at){item.addEventListener('click',async(event)=>{const target=event.target;const destination=target.closest&&target.closest('a')?target.closest('a').href:null;const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('user_id',session.user.id);if(!updateError){item.classList.remove('unread');await loadNotifications();if(destination)location.href=destination}})}
-  item.append(heading,body,date,link);list.append(item);
+  const avatar= document.createElement('span');avatar.className='notification-avatar';
+  const avatarUrl=avatarUrls[n.actor_id]||actor.avatar_url;
+  if(avatarUrl){const img=document.createElement('img');img.src=avatarUrl;img.alt='تصویر کاربر';avatar.append(img)}else avatar.textContent='👤';
+  const open=async()=>{if(!n.read_at){const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('recipient_id',session.user.id);if(!updateError)await loadNotifications()}
+   if(n.post_id)location.href='./community.html#post-'+encodeURIComponent(n.post_id);
+   else if(n.kind.startsWith('friend_'))location.href='./friends.html#incomingList';
+  };
+  item.addEventListener('click',open);item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  item.append(avatar,heading,body,date);list.append(item);
  });
 }
 async function markAllNotificationsRead(){
  if(!session)return;
- const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('user_id',session.user.id).is('read_at',null);
+ const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('recipient_id',session.user.id).is('read_at',null);
  if(error){status('notificationStatus','به‌روزرسانی اعلان‌ها ناموفق بود: '+error.message);return}
  await loadNotifications();
 }
@@ -322,7 +329,7 @@ function subscribeNotifications(){
  if(notificationsChannel){db.removeChannel(notificationsChannel);notificationsChannel=null}
  if(!session)return;
  notificationsChannel=db.channel('azi-notifications-'+session.user.id)
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'user_id=eq.'+session.user.id},()=>loadNotifications())
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'recipient_id=eq.'+session.user.id},()=>loadNotifications())
   .subscribe();
 }
 async function showEditor(){
