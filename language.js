@@ -244,7 +244,7 @@ function mount(){
   style.textContent='.language-picker{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;color:inherit;font-size:12px;white-space:nowrap}.language-picker select{background:rgba(12,32,50,.96);color:#fff;border:1px solid rgba(160,190,220,.55);border-radius:9px;padding:6px 8px;font:inherit;max-width:160px}.azi-founder-credit{display:block;text-align:center;margin:24px auto 12px;padding:8px 12px;color:#9aabba;font-size:10px;line-height:1.5;opacity:.82}.azi-founder-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(160,190,220,.45)}';
   document.head.append(style);
  }
- const host=document.querySelector('.section-nav')||document.querySelector('nav')||document.querySelector('header.top')||document.querySelector('.brand-head')||document.querySelector('header');
+ const host=document.querySelector('header.top')||document.querySelector('.brand-head')||document.querySelector('.azi-settings-header')||document.querySelector('header')||document.querySelector('.section-nav')||document.querySelector('nav')||document.body;
  if(!host)return;
  const wrap=document.createElement('label');wrap.className='language-picker';wrap.setAttribute('aria-label','Language');wrap.textContent='🌐 ';
  const select=document.createElement('select');select.setAttribute('aria-label','Language');
