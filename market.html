@@ -172,7 +172,7 @@ $('listingForm').addEventListener('submit',async event=>{
 $('cancelEdit').addEventListener('click',resetForm);
 $('refreshListings').addEventListener('click',loadListings);
 $('marketSearch').addEventListener('input',renderListings);
-$('provinceFilter').addEventListener('change',renderListings);
+$('provinceFilter').addEventListener('input',renderListings);
 async function init(){
  if(!window.supabase||!cfg?.url||!cfg?.anonKey){message('marketStatus','اتصال پایگاه داده تنظیم نشده است.','error');$('listingForm').hidden=true;return}
  db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;
