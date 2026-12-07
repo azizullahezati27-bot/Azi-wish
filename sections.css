@@ -63,3 +63,6 @@ body :is(h1,h2,h3,.kicker,.brand){color:#f0d69b}
 body :is(button,.action,.back,.outline){border-radius:11px}
 body :is(.tile,.panel,.hero){overflow-wrap:anywhere}
 @media(max-width:560px){body{font-size:14px}.shell{padding-inline:10px}.panel,.hero{padding:15px}}
+
+/* App-like responsive orientation and icon-only media controls */
+html{min-height:100%;overscroll-behavior-y:contain}body{overflow-x:hidden}@media(orientation:landscape){.shell{max-width:1400px}.section-nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}.section-nav a{flex:0 0 auto}}@media(orientation:portrait){.shell{max-width:100%}}.dm-attachment-bar button{flex:0 0 44px!important;min-width:44px!important;width:44px;height:44px;padding:8px!important;font-size:0!important}.dm-attachment-bar button svg{width:21px;height:21px}
