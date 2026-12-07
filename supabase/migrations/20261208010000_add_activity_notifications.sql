@@ -8,7 +8,7 @@ create table if not exists public.azi_notifications (
   kind text not null check (kind in ('like','comment','friend_request','friend_accepted','share')),
   post_id uuid references public.posts(id) on delete cascade,
   comment_id uuid references public.comments(id) on delete cascade,
-  request_id uuid references public.azi_friend_requests(id) on delete cascade,
+  request_id uuid,
   created_at timestamptz not null default now(),
   read_at timestamptz,
   constraint azi_notifications_not_self check (recipient_id <> actor_id)
@@ -75,9 +75,14 @@ begin
   return new;
 end;
 $$;
-drop trigger if exists azi_notify_friend_request_trigger on public.azi_friend_requests;
-create trigger azi_notify_friend_request_trigger after insert or update of status on public.azi_friend_requests
-for each row execute function public.azi_notify_friend_request();
+do $$
+begin
+  if to_regclass('public.azi_friend_requests') is not null then
+    execute 'drop trigger if exists azi_notify_friend_request_trigger on public.azi_friend_requests';
+    execute 'create trigger azi_notify_friend_request_trigger after insert or update of status on public.azi_friend_requests for each row execute function public.azi_notify_friend_request()';
+  end if;
+end;
+$$;
 
 create or replace function public.azi_record_post_share(target_post uuid)
 returns void language plpgsql security definer set search_path = ''
