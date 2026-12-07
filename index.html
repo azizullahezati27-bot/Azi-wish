@@ -144,7 +144,7 @@ body a:focus-visible,body button:focus-visible{outline:2px solid var(--azi-gold)
 <script defer src="./supabase-config.js?v=20261207-2"></script>
 <script defer src="./auth-guard.js?v=20261207-2"></script>
 <script>(function(){window.setTimeout(function(){var root=document.documentElement;if(root.getAttribute("data-auth-check")==="pending"){root.style.visibility="visible";root.removeAttribute("data-auth-check");var next=location.pathname+location.search+location.hash;location.replace("./auth.html?next="+encodeURIComponent(next));}},7000);})();</script>
-<link rel="stylesheet" href="./interactions.css?v=20261207-9">
+<link rel="stylesheet" href="./interactions.css?v=20261207-10">
 <script src="./avatar-client.js?v=20261206-1"></script>
 <style id="azi-welcome-style">
 .azi-welcome-overlay{position:fixed;inset:0;z-index:100000;background:rgba(9,15,25,.72);backdrop-filter:blur(9px);display:grid;place-items:center;padding:14px}
@@ -528,5 +528,5 @@ document.getElementById('shareLocationBtn')?.addEventListener('click',()=>{
  },()=>{out.textContent='اجازه مکان داده نشد یا دریافت مکان ممکن نشد.';},{enableHighAccuracy:true,timeout:10000});
 });
 </script>
-<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;let done=false;function hide(){if(done)return;done=true;s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)}document.addEventListener("azi:auth-ready",hide,{once:true});setTimeout(hide,5000);})();</script><script src="./interactions.js?v=20261207-16"></script>
+<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;let done=false;function hide(){if(done)return;done=true;s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)}document.addEventListener("azi:auth-ready",hide,{once:true});setTimeout(hide,5000);})();</script><script src="./interactions.js?v=20261207-17"></script>
 </body></html>
