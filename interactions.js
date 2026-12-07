@@ -68,7 +68,7 @@ function navigationIcons(root=document){
   [/خانواده|مهر/,'♡'],[/طنز|لبخند/,'☻'],[/سینما|Netflix|Bollywood/,'▣'],[/تنظیمات/,'⚙']
  ];
  root.querySelectorAll('.section-nav a,.profile-tabs a,nav a,.tile a').forEach(el=>{
-  if(el.querySelector('.azi-nav-icon'))return;
+  if(el.closest('.azi-drawer')||el.querySelector('.azi-nav-icon'))return;
   const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   const match=rules.find(([re])=>re.test(label))||[null,'✦'];
   const icon=document.createElement('span');icon.className='azi-nav-icon';icon.setAttribute('aria-hidden','true');
