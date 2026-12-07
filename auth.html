@@ -90,6 +90,8 @@ footer{color:#9eacbc}
 <button id="submitBtn" type="submit">ورود</button>
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
+<button id="resendConfirmBtn" type="button" class="secondary hidden" disabled>ارسال دوباره ایمیل تأیید</button>
+<p id="resendCountdown" class="muted hidden" aria-live="polite"></p>
 <div id="status" class="notice hidden" role="status" aria-live="polite"></div>
 <p id="switchAccountHint" class="muted">برای تغییر حساب، ایمیل و رمز حساب دیگر را وارد کنید؛ نیازی به بستن برنامه نیست.</p>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
@@ -100,7 +102,8 @@ footer{color:#9eacbc}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-let mode='login',client=null;
+let mode='login',client=null,resendTicker=null;
+const cooldownMs=60000;
 const redirectUrl='https://azizullahezati27-bot.github.io/Azi-wish/auth.html';
 function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'');$('status').classList.remove('hidden')}
 function safeNext(){
@@ -110,6 +113,17 @@ function safeNext(){
  return './index.html';
 }
 function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
+function cooldownKey(email){return 'azi-email-confirm-next:'+email.toLowerCase()}
+function getCooldown(email){try{return Number(localStorage.getItem(cooldownKey(email))||0)}catch(e){return 0}}
+function setCooldown(email){try{localStorage.setItem(cooldownKey(email),String(Date.now()+cooldownMs))}catch(e){};renderCooldown()}
+function renderCooldown(){
+ if(resendTicker){clearInterval(resendTicker);resendTicker=null}
+ const email=$('email').value.trim().toLowerCase(),btn=$('resendConfirmBtn'),label=$('resendCountdown');
+ if(mode!=='signup'||!email){btn.classList.add('hidden');label.classList.add('hidden');return}
+ btn.classList.remove('hidden');label.classList.remove('hidden');
+ const tick=()=>{const left=Math.max(0,getCooldown(email)-Date.now());btn.disabled=left>0;label.textContent=left>0?'برای ارسال دوباره '+Math.ceil(left/1000)+' ثانیه صبر کنید.':'اکنون می‌توانید ایمیل تأیید را دوباره ارسال کنید.';if(left<=0&&resendTicker){clearInterval(resendTicker);resendTicker=null}};
+ tick();if(getCooldown(email)>Date.now())resendTicker=setInterval(tick,1000);
+}
 function setMode(next){
  mode=next;
  $('submitBtn').classList.remove('hidden');
@@ -118,10 +132,14 @@ function setMode(next){
  $('signupTab').className=next==='signup'?'':'secondary';
  $('password').autocomplete=next==='login'?'current-password':'new-password';
  $('resetBtn').classList.toggle('hidden',next!=='login');
+ $('resendConfirmBtn').classList.toggle('hidden',next!=='signup');
+ $('resendCountdown').classList.toggle('hidden',next!=='signup');
  $('password').value='';
+ renderCooldown();
 }
 $('loginTab').addEventListener('click',()=>setMode('login'));
 $('signupTab').addEventListener('click',()=>setMode('signup'));
+$('email').addEventListener('input',renderCooldown);
 setMode('login');
 if(new URLSearchParams(location.search).get('switch')==='1')$('switchAccountHint').classList.remove('hidden');else $('switchAccountHint').classList.add('hidden');
 const cfg=window.AZI_SUPABASE_CONFIG;
@@ -150,7 +168,7 @@ $('authForm').addEventListener('submit',async e=>{
    result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl,data:{azi_welcome_pending:true}}});
    if(result.error)throw result.error;
    if(result.data&&result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
-   else message('ثبت‌نام انجام شد. برای فعال‌شدن حساب، پیوند تأیید را از ایمیل خود باز کنید. پوشه Spam و Promotions را نیز بررسی کنید.','success');
+   else {setCooldown(email);setMode('signup');message('ثبت‌نام انجام شد. برای فعال‌شدن حساب، پیوند تأیید را از ایمیل خود باز کنید. تا ۶۰ ثانیه امکان ارسال دوباره وجود ندارد. پوشه Spam و Promotions را نیز بررسی کنید.','success');}
    return;
   }
   if(mode==='reset'){
@@ -163,6 +181,23 @@ $('authForm').addEventListener('submit',async e=>{
   if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
  }catch(err){message(err.message||'عملیات انجام نشد.','error')}
  finally{$('submitBtn').disabled=false}
+});
+$('resendConfirmBtn').addEventListener('click',async()=>{
+ if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+ const email=$('email').value.trim().toLowerCase();
+ if(!email){message('ابتدا ایمیل ثبت‌نام را وارد کنید.','error');return}
+ const left=getCooldown(email)-Date.now();
+ if(left>0){renderCooldown();message('برای ارسال دوباره '+Math.ceil(left/1000)+' ثانیه صبر کنید.','error');return}
+ $('resendConfirmBtn').disabled=true;
+ try{
+  const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:redirectUrl}});
+  if(error)throw error;
+  setCooldown(email);
+  message('درخواست ارسال مجدد با موفقیت به Supabase فرستاده شد. صندوق ورودی و پوشه Spam را بررسی کنید.','success');
+ }catch(err){
+  message(err.message||'ارسال ایمیل تأیید انجام نشد.','error');
+  renderCooldown();
+ }
 });
 $('resetBtn').addEventListener('click',async()=>{
  if(!client){message('ابتدا تنظیمات Supabase را تکمیل کنید.','error');return}
