@@ -3,8 +3,17 @@
  const $=id=>document.getElementById(id);
  let db=null,session=null,conversationId=null,callConversationId=null,peer=null,localStream=null;
  const channels=new Map();
- let remoteUserId=null,mediaType=null,callState='idle',incomingOffer=null,queuedIce=[];
+ let remoteUserId=null,mediaType=null,callState='idle',incomingOffer=null,queuedIce=[],callLogId=null,callTimer=null;
  const setStatus=s=>{if($('callStatus'))$('callStatus').textContent=s};
+ const writeCallLog=status=>{
+  if(!session?.user?.id||!remoteUserId)return;
+  let logs=[];try{logs=JSON.parse(localStorage.getItem('azi-call-history-'+session.user.id)||'[]')}catch{}
+  const record={id:callLogId||String(Date.now()),peerId:remoteUserId,type:mediaType||'audio',status,at:new Date().toISOString()};
+  const index=logs.findIndex(x=>x.id===record.id);
+  if(index>=0)logs[index]={...logs[index],...record};else logs.unshift(record);
+  try{localStorage.setItem('azi-call-history-'+session.user.id,JSON.stringify(logs.slice(0,250)))}catch{}
+ };
+ const clearCallTimer=()=>{if(callTimer){clearTimeout(callTimer);callTimer=null}};
  const setState=s=>{
   callState=s;
   const incoming=s==='incoming',active=['calling','connecting','connected'].includes(s);
@@ -84,12 +93,13 @@
    callConversationId=conversationId;
    if(!await subscribeToConversation(callConversationId))throw new Error('اتصال کانال تماس برقرار نشد.');
    remoteUserId=targetUserId;
-   mediaType=type;localStream=await requestMedia(type);
+   mediaType=type;callLogId=String(Date.now())+'-'+Math.random().toString(36).slice(2);writeCallLog('outgoing');localStream=await requestMedia(type);
    if(type==='video'){$('localCallVideo').srcObject=localStream;$('localCallVideo').classList.remove('hidden')}
    makePeer();
    const offer=await peer.createOffer();await peer.setLocalDescription(offer);
    setState('calling');setStatus(type==='video'?'تماس تصویری در حال زنگ‌زدن است…':'تماس صوتی در حال زنگ‌زدن است…');
    await signal('call_offer',{to:remoteUserId,type,sdp:peer.localDescription.toJSON()});
+   callTimer=setTimeout(async()=>{if(callState==='calling'){writeCallLog('missed');setStatus('پاسخی دریافت نشد؛ تماس بی‌پاسخ ثبت شد.');await cleanup(false)}},35000);
   }catch(e){setStatus('شروع تماس ناموفق بود: '+e.message);await cleanup(false)}
  }
  async function receiveOffer(p){
@@ -97,7 +107,7 @@
   if(!p.conversation_id||!channels.has(p.conversation_id))return;
   if(callState!=='idle'){try{await signal('call_busy',{to:p.from})}catch{};return}
   callConversationId=p.conversation_id;
-  incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';
+  incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';callLogId=String(Date.now())+'-'+Math.random().toString(36).slice(2);writeCallLog('incoming');
   const {data}=await db.from('profiles').select('display_name,username').eq('id',p.from).maybeSingle();
   const name=data?.display_name||data?.username||'مخاطب';
   setState('incoming');setStatus((mediaType==='video'?'تماس تصویری ورودی از ':'تماس صوتی ورودی از ')+name);
@@ -114,7 +124,7 @@
    for(const c of pendingCandidates.splice(0)){try{await peer.addIceCandidate(new RTCIceCandidate(c))}catch{}}
    const answer=await peer.createAnswer();await peer.setLocalDescription(answer);
    await signal('call_answer',{to:remoteUserId,sdp:peer.localDescription.toJSON()});
-   incomingOffer=null;setState('connecting');setStatus('تماس پذیرفته شد؛ در حال اتصال…');
+   incomingOffer=null;writeCallLog('answered');clearCallTimer();setState('connecting');setStatus('تماس پذیرفته شد؛ در حال اتصال…');
   }catch(e){setStatus('پذیرش تماس ناموفق بود: '+e.message);await cleanup(false)}
  }
  async function receiveAnswer(p){
@@ -132,10 +142,11 @@
   else pendingCandidates.push(p.candidate);
  }
  async function declineCall(){
-  if(incomingOffer)try{await signal('call_decline',{to:remoteUserId})}catch{}
+  if(incomingOffer){writeCallLog('rejected');try{await signal('call_decline',{to:remoteUserId})}catch{}}
   await cleanup(false);setStatus('تماس رد شد.');
  }
  async function cleanup(notify=false){
+  clearCallTimer();
   if(notify&&remoteUserId&&channels.has(callConversationId))try{await signal('call_end',{to:remoteUserId})}catch{}
   if(peer){peer.ontrack=null;peer.onicecandidate=null;peer.close();peer=null}
   if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
@@ -145,7 +156,7 @@
   incomingOffer=null;remoteUserId=null;mediaType=null;callConversationId=null;pendingCandidates.length=0;
   setState('idle');
  }
- async function hangup(){await cleanup(true);setStatus('تماس پایان یافت.')}
+ async function hangup(){if(callState==='connected')writeCallLog('ended');await cleanup(true);setStatus('تماس پایان یافت.')}
  window.addEventListener('azi-conversation-selected',async e=>{
   const next=e.detail?.id;
   conversationId=next||null;
