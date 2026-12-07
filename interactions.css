@@ -40,7 +40,7 @@ body :is(button.primary,.btn-primary,.submit-btn,.feed-compose button,.post-acti
 .azi-icon-action:disabled{opacity:.48;cursor:not-allowed}
 
 /* Consistent dark surfaces: prevent white cards and merged low-contrast sections. */
-body :is(.wonder-detail,.joy-detail,.wonder-world-content,.wonder-workspace,.wonder-entry,.wonder-experience,.wonder-experience-story,.wonder-video,.wonder-breath,.wonder-experience-gallery figure,.family-person,.family-entry,.joy-card,.joy-form,.joy-user-post,.poetry-card,.personal-details-view,.notification-item){
+body :is(.wonder-world,.wonder-detail,.joy-detail,.wonder-world-content,.wonder-workspace,.wonder-entry,.wonder-experience,.wonder-experience-story,.wonder-video,.wonder-breath,.wonder-experience-gallery figure,.family-person,.family-entry,.joy-card,.joy-form,.joy-user-post,.poetry-card,.personal-details-view,.notification-item){
  background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97))!important;
  color:var(--azi-user-text,#edf2f8)!important;
  border-color:var(--azi-line,rgba(204,224,244,.34))!important;
