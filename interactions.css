@@ -126,3 +126,8 @@ html[data-azi-theme="light"] .azi-drawer-close{color:#263342!important}
 html[data-azi-theme="light"] .azi-color-tools{background:#fff;color:#263342;border-color:#ccd5df}
 html[data-azi-theme="light"] .azi-color-open{background:#fff!important;color:#263342!important;border-color:#cbd5df}
 @media(max-width:560px){.azi-monogram{top:9px!important;right:8px!important;left:auto!important;width:40px;height:40px}.azi-theme-toggle{top:9px;right:56px;width:38px;height:38px}.azi-color-dock{inset:auto 8px 8px auto}}
+
+html{--azi-theme-accent:#c79a3b}
+body :is(.section h2:before,.azi-nav-icon,.azi-drawer-icon,.azi-read-more,a:hover){color:var(--azi-theme-accent)!important}
+body :is(.panel,.section,.tile,.hero,.post,.notice,.azi-call-contact){border-color:color-mix(in srgb,var(--azi-theme-accent) 30%,transparent)}
+.azi-monogram,.azi-theme-toggle{border-color:color-mix(in srgb,var(--azi-theme-accent) 65%,transparent)}
