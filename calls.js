@@ -40,7 +40,7 @@
    .on('broadcast',{event:'call_offer'},({payload})=>receiveOffer(payload))
    .on('broadcast',{event:'call_answer'},({payload})=>receiveAnswer(payload))
    .on('broadcast',{event:'ice_candidate'},({payload})=>receiveCandidate(payload))
-   .on('broadcast',{event:'call_decline'},({payload})=>{if(payload?.to===session.user.id){setStatus('مخاطب تماس را رد کرد.');cleanup(false)}})
+   .on('broadcast',{event:'call_decline'},({payload})=>{if(payload?.to===session.user.id){writeCallLog('rejected');setStatus('مخاطب تماس را رد کرد.');cleanup(false)}})
    .on('broadcast',{event:'call_end'},({payload})=>{if(payload?.from!==session.user.id){setStatus('تماس توسط مخاطب پایان یافت.');cleanup(false)}})
    .on('broadcast',{event:'call_busy'},({payload})=>{if(payload?.to===session.user.id){setStatus('مخاطب در تماس دیگری است.');cleanup(false)}})
    .subscribe(status=>{if(status==='SUBSCRIBED')setStatus('تماس امن آماده است.');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setStatus('کانال تماس وصل نشد؛ مجوز Realtime را بررسی کنید.')});
@@ -107,7 +107,7 @@
   if(!p.conversation_id||!channels.has(p.conversation_id))return;
   if(callState!=='idle'){try{await signal('call_busy',{to:p.from})}catch{};return}
   callConversationId=p.conversation_id;
-  incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';callLogId=String(Date.now())+'-'+Math.random().toString(36).slice(2);writeCallLog('incoming');
+  incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';callLogId=String(Date.now())+'-'+Math.random().toString(36).slice(2);writeCallLog('incoming');clearCallTimer();callTimer=setTimeout(async()=>{if(callState==='incoming'){writeCallLog('missed');setStatus('تماس ورودی بی‌پاسخ ماند.');await cleanup(false)}},35000);
   const {data}=await db.from('profiles').select('display_name,username').eq('id',p.from).maybeSingle();
   const name=data?.display_name||data?.username||'مخاطب';
   setState('incoming');setStatus((mediaType==='video'?'تماس تصویری ورودی از ':'تماس صوتی ورودی از ')+name);
@@ -131,6 +131,7 @@
   if(!peer||p?.to!==session?.user?.id||p.from!==remoteUserId||!p.sdp)return;
   try{
    await peer.setRemoteDescription(new RTCSessionDescription(p.sdp));
+   writeCallLog('answered');clearCallTimer();
    for(const c of pendingCandidates.splice(0)){try{await peer.addIceCandidate(new RTCIceCandidate(c))}catch{}}
    setState('connecting');setStatus('پاسخ دریافت شد؛ در حال اتصال…');
   }catch(e){setStatus('پاسخ تماس نامعتبر است: '+e.message);await cleanup(false)}
