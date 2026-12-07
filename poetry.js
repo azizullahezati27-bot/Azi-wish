@@ -70,6 +70,8 @@
       filter.append(option);
     }
   });
+  const requestedPoet = new URLSearchParams(location.search).get('poet');
+  if (requestedPoet && poetNames.includes(requestedPoet)) filter.value = requestedPoet;
   const count = document.getElementById('poetryCount');
 
   function render() {
