@@ -191,7 +191,15 @@ footer{border-color:#30232a18;color:#756b72}footer a{color:#d9365d}
 <body>
 <div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
 <header><div class="brand" aria-label="Azi Wish">Azi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p></header>
-<section class="account-toolbar" aria-label="پنل اختصاصی کاربر"><a href="#notifications">اعلان‌ها</a><a href="./friends.html#incomingList">درخواست‌ها</a><a href="#profile">پروفایل من</a><a href="./profile.html">عکس و حریم خصوصی</a><a class="action outline" href="./auth.html?switch=1&amp;next=./index.html">ورود با حساب دیگر</a><button id="topLogout" type="button" class="outline">خروج از حساب</button></section>
+<section class="home-action-grid" aria-label="دسترسی سریع">
+<a class="home-action" href="#notifications"><span class="home-action-icon" aria-hidden="true">♧</span><strong>اعلان‌ها</strong><small>پیام‌ها و رویدادهای تازه</small></a>
+<a class="home-action" href="./communication.html"><span class="home-action-icon" aria-hidden="true">☎</span><strong>تماس صوتی و تصویری</strong><small>ارتباط با مخاطبین</small></a>
+<a class="home-action" href="./help.html"><span class="home-action-icon" aria-hidden="true">✧</span><strong>درخواست یاری</strong><small>ثبت و پیگیری درخواست کمک</small></a>
+<a class="home-action" href="./friends.html#incomingList"><span class="home-action-icon" aria-hidden="true">♙</span><strong>درخواست‌های دوستی</strong><small>پذیرش یا پاسخ به درخواست‌ها</small></a>
+<a class="home-action" href="./messages.html"><span class="home-action-icon" aria-hidden="true">▤</span><strong>پیام‌رسان</strong><small>گفتگوهای خصوصی</small></a>
+<a class="home-action" href="./contacts.html"><span class="home-action-icon" aria-hidden="true">◎</span><strong>مخاطبین</strong><small>فهرست و جزئیات مخاطبین</small></a>
+</section>
+<section class="account-toolbar" aria-label="ابزار حساب کاربری"><a href="#profile">پروفایل من</a><a href="./profile.html">عکس و حریم خصوصی</a><a class="action outline" href="./auth.html?switch=1&amp;next=./index.html">تغییر حساب</a><button id="topLogout" type="button" class="outline">خروج از حساب</button></section>
 <section id="topProfileCard" class="top-profile-card hidden" aria-label="پروفایل کاربر"><div id="topProfileAvatar" class="top-profile-avatar">👤</div><div class="top-profile-copy"><strong id="topProfileName">پروفایل من</strong><span id="topProfileFather"></span><small id="topProfileBio"></small></div><a href="./profile.html">ویرایش پروفایل و عکس</a></section>
 <nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./location.html">موقعیت و نقشه</a><a href="./voice-rooms.html">گفتنی‌ها</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a><a href="./profile.html#myPhotos">عکس‌های من</a><a href="./live.html">پخش زنده</a></nav>
 <main>
@@ -202,13 +210,6 @@ footer{border-color:#30232a18;color:#756b72}footer a{color:#d9365d}
 <div class="tile"><a href="./culture.html#joy">😊 آن‌هایی که می‌خندند تا بخندانند</a></div>
 <div class="tile"><a href="./culture.html#cinema">🎬 سینما و Netflix</a></div>
 <div class="tile"><a href="./culture.html#bollywood">🎞️ Bollywood</a></div>
-<div class="tile"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">▶️ YouTube</a></div>
-<div class="tile"><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">♪ TikTok</a></div>
-<div class="tile"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">f Facebook</a></div>
-<div class="tile"><a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">☏ WhatsApp</a></div>
-<div class="tile"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">◎ Instagram</a></div>
-<div class="tile communication-launcher"><a href="./communication.html" aria-label="ورود به مخاطبین و تماس صوتی" title="تماس صوتی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/></svg><span class="azi-action-label">تماس صوتی</span></a></div>
-<div class="tile communication-launcher"><a href="./communication.html" aria-label="ورود به مخاطبین و تماس تصویری" title="تماس تصویری"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span class="azi-action-label">تماس تصویری</span></a></div>
 
 <div class="tile"><a href="./students.html">🎓 دنیای دانشجویان</a></div>
 <div class="tile"><a href="./index.html#share">↗️ اشتراک‌گذاری AZi</a></div>
