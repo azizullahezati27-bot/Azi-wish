@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='aziwish-shell-20261208-1';
+const CACHE_NAME='aziwish-shell-20261208-2';
 const SHELL_ASSETS=[
  './','./index.html','./auth.html','./contacts.html','./friends.html','./messages.html',
  './community.html','./culture.html','./market.html','./profile.html','./settings.html',
@@ -29,8 +29,8 @@ self.addEventListener('fetch',event=>{
  }
  if(/\.(?:js|css|svg|png|jpe?g|webp|gif|avif|ico|woff2?|ttf|json)$/i.test(url.pathname)){
   event.respondWith(caches.open(CACHE_NAME).then(async cache=>{
-   const cached=await cache.match(request);
-   const refresh=fetch(request).then(response=>{if(response.ok&&response.type==='basic')cache.put(request,response.clone());return response}).catch(()=>cached);
+   const cached=await cache.match(request,{ignoreSearch:true});
+   const refresh=fetch(request).then(response=>{if(response.ok&&response.type==='basic'){cache.put(request,response.clone());cache.put(new Request(url.origin+url.pathname),response.clone());}return response}).catch(()=>cached);
    return cached||refresh;
   }));
  }
