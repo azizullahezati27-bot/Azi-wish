@@ -284,7 +284,7 @@ body.azi-no-white-ui button,body.azi-no-white-ui .action{border-radius:12px}
 button[aria-label][title]:hover::after{content:attr(title);position:absolute;z-index:120;inset:auto auto calc(100% + 6px) 50%;transform:translateX(-50%);padding:4px 8px;border-radius:7px;background:#17131a;color:#fff;font:11px Tahoma,Arial,sans-serif;white-space:nowrap;pointer-events:none}
 
 /* Quiet touch feedback and compact unread counters */
-.azi-count-badge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;display:grid;place-items:center;background:#d6b56e;color:#071321;font:700 10px/1 Tahoma,Arial,sans-serif;border:1px solid #071321;box-shadow:none;pointer-events:none}.azi-count-badge[hidden]{display:none!important}.azi-quick-link{position:relative;-webkit-tap-highlight-color:transparent}.azi-quick-link:active,.azi-drawer-link:active,button:active,.action:active{transform:none!important;box-shadow:none!important;filter:brightness(.96)}
+.azi-count-badge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;display:grid;place-items:center;background:#d6b56e;color:#071321;font:700 10px/1 Tahoma,Arial,sans-serif;border:1px solid #071321;box-shadow:none;pointer-events:none}.azi-count-badge[hidden]{display:none!important}.azi-quick-link{position:relative;-webkit-tap-highlight-color:transparent}.azi-quick-link:active,.azi-drawer-link:active,button:active,.action:active{transform:none!important;box-shadow:none!important;filter:none!important}
 
 
 /* AZi Wish: clear, named touch controls and no decorative tap shadows. */
