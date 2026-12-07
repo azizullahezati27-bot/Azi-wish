@@ -156,3 +156,6 @@ html[data-azi-theme="light"] .azi-menu-search-wrap{color:#657386}
 html[data-azi-theme="light"] .azi-menu-social>strong{color:#526174}
 html[data-azi-theme="light"] .azi-social-link{color:#263342!important;background:#f2f5f8;border-color:#d4dce5}
 @media(max-width:560px){.azi-drawer{width:min(360px,88vw)!important;padding:13px 12px 18px!important}.azi-drawer-links{gap:5px}.azi-drawer-link{min-height:39px;padding:8px 10px}}
+
+@media(max-width:560px){.azi-monogram{width:46px!important;height:46px!important;font-size:28px!important;top:8px!important;right:8px!important}}
+@media(min-width:561px){.azi-monogram{width:50px!important;height:50px!important;font-size:29px!important}}
