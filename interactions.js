@@ -59,15 +59,15 @@ function iconActions(root=document){
  });
 }
 
-function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
+function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px;color:#d6b56e;font-size:18px;line-height:1}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
 function navigationIcons(root=document){
  const rules=[
-  [/خانه|بازگشت/,'🏠'],[/مخاطبین|تماس/,'👥'],[/دوستان|آشنایی/,'🤝'],[/پیام‌رسان|پیام خصوصی|گفتگو/,'💬'],
-  [/صفحه مجازی|جامعه|فید|پست/,'▤'],[/فرهنگ|شعر|مولانا|حافظ/,'📜'],[/دانشجو|دانش/,'🎓'],
-  [/پروفایل|حساب کاربری|عکس‌های من/,'👤'],[/ویدئو/,'▶'],[/عکس|گالری/,'▧'],[/عالم خیال|خیال/,'✧'],
+  [/خانه|بازگشت/,'⌂'],[/مخاطبین|تماس/,'♙'],[/دوستان|آشنایی/,'♧'],[/پیام‌رسان|پیام خصوصی|گفتگو/,'◌'],
+  [/صفحه مجازی|جامعه|فید|پست/,'▤'],[/فرهنگ|شعر|مولانا|حافظ/,'▧'],[/دانشجو|دانش/,'⌑'],
+  [/پروفایل|حساب کاربری|عکس‌های من/,'◎'],[/ویدئو|پخش زنده/,'▷'],[/عکس|گالری/,'▧'],[/عالم خیال|خیال/,'✧'],
   [/خانواده|مهر/,'♡'],[/طنز|لبخند/,'☻'],[/سینما|Netflix|Bollywood/,'▣'],[/تنظیمات/,'⚙']
  ];
- root.querySelectorAll('.section-nav a,.profile-tabs a,nav a,.tile').forEach(el=>{
+ root.querySelectorAll('.section-nav a,.profile-tabs a,nav a,.tile a').forEach(el=>{
   if(el.querySelector('.azi-nav-icon'))return;
   const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   const match=rules.find(([re])=>re.test(label))||[null,'✦'];
