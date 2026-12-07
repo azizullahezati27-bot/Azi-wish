@@ -51,3 +51,15 @@ body :is(button,.action,.back,.outline){
 body :is(button,.action,.back,.outline):hover{
   border-color:var(--azi-gold);
 }
+
+/* Final shared contrast and spacing layer for all AZi Wish pages. */
+:root{color-scheme:dark;--azi-gold:#d6b56e;--azi-ink:#edf2f8;--azi-muted:#b9c9d8;--azi-line:rgba(204,224,244,.34)}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 10%,rgba(35,75,103,.55),transparent 46%),linear-gradient(160deg,#071321,#10263b 58%,#081827)!important}
+body :is(.hero,.panel,.tile,.profile-overview,.profile-gallery,.profile-settings,.community-videos-panel,.moments-panel){background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97));border:1px solid var(--azi-line);box-shadow:0 14px 32px rgba(0,0,0,.2);color:#edf2f8}
+body :is(input,textarea,select){background:rgba(5,20,34,.96)!important;color:#edf2f8!important;border:1px solid var(--azi-line)!important}
+body :is(input,textarea,select)::placeholder{color:#b9c9d8!important}
+body :is(.muted,.note,.user-videos-help,.user-videos-muted,.poetry-count){color:#b9c9d8}
+body :is(h1,h2,h3,.kicker,.brand){color:#f0d69b}
+body :is(button,.action,.back,.outline){border-radius:11px}
+body :is(.tile,.panel,.hero){overflow-wrap:anywhere}
+@media(max-width:560px){body{font-size:14px}.shell{padding-inline:10px}.panel,.hero{padding:15px}}
