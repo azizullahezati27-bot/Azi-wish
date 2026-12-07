@@ -45,7 +45,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p class="muted">برای میزبانی، یک اتاق تازه بسازید. کد اتاق را فقط با مخاطبان موردنظر به اشتراک بگذارید. برای تماشا، کد میزبان را وارد کنید.</p>
 <div class="grid">
 <article><h3>میزبان</h3><p class="muted">شروع پخش دوربین و میکروفون. مجوز میزبان باید از طرف مدیریت AZi Wish برای حساب شما فعال شده باشد.</p><div class="actions"><button id="createRoom">ساخت کد اتاق</button><button id="startHost" disabled>شروع پخش زنده</button></div><div id="hostCode" class="code" aria-live="polite"></div></article>
-<article><h3>بیننده</h3><p class="muted">با کد اتاقی که میزبان فرستاده است وارد شوید. بیننده به‌صورت پیش‌فرض اجازهٔ ارسال صدا و تصویر ندارد.</p><label for="roomCode">کد اتاق</label><input id="roomCode" maxlength="20" autocomplete="off" placeholder="کد اتاق را وارد کنید"><div class="actions"><button id="joinRoom">پیوستن به پخش</button></div></article>
+<article><h3>بیننده</h3><p class="muted">با کد اتاقی که میزبان فرستاده است وارد شوید. بیننده به‌صورت پیش‌فرض اجازهٔ ارسال صدا و تصویر ندارد.</p><label for="roomCode">کد اتاق</label><input id="roomCode" maxlength="32" autocomplete="off" placeholder="کد اتاق را وارد کنید"><div class="actions"><button id="joinRoom">پیوستن به پخش</button></div></article>
 </div>
 <div class="actions"><button id="leaveRoom" class="secondary" disabled>خروج و قطع اتصال</button></div>
 <div id="status" class="muted" role="status" aria-live="polite">برای استفاده، ابتدا وارد حساب AZi Wish شوید.</div>
@@ -73,7 +73,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  let room = null;
  let pendingHostCode = "";
  const say = (message) => { status.textContent = message; };
- const makeCode = () => crypto.randomUUID().replace(/-/g,"").slice(0,12);
+ const makeCode = () => crypto.randomUUID().replace(/-/g,"").slice(0,32);
  const cleanView = () => { videoGrid.replaceChildren(); stageHint.classList.remove("hidden"); };
 
  async function getAccess(roomCode, role) {
@@ -150,7 +150,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  });
  joinButton.addEventListener("click", async () => {
    const code = codeInput.value.trim().toLowerCase();
-   if (!/^[a-f0-9]{8,20}$/.test(code)) { say("کد اتاق معتبر نیست."); return; }
+   if (!/^[a-f0-9]{32}$/.test(code)) { say("کد اتاق معتبر نیست."); return; }
    try { await connect(code,"viewer"); }
    catch (error) { say(error.message || "پیوستن ناموفق بود."); }
  });
