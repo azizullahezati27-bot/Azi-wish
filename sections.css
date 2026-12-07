@@ -66,3 +66,5 @@ body :is(.tile,.panel,.hero){overflow-wrap:anywhere}
 
 /* App-like responsive orientation and icon-only media controls */
 html{min-height:100%;overscroll-behavior-y:contain}body{overflow-x:hidden}@media(orientation:landscape){.shell{max-width:1400px}.section-nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}.section-nav a{flex:0 0 auto}}@media(orientation:portrait){.shell{max-width:100%}}.dm-attachment-bar button{flex:0 0 44px!important;min-width:44px!important;width:44px;height:44px;padding:8px!important;font-size:0!important}.dm-attachment-bar button svg{width:21px;height:21px}
+
+.dm-attachment-bar button svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
