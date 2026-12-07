@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff9fb"><link rel="icon" type="image/svg+xml" href="./icon.svg?v=3"><title>ورود و ثبت‌نام | AZi Wish</title>
+<meta name="theme-color" content="#071321"><link rel="icon" type="image/svg+xml" href="./icon.svg?v=3"><title>ورود و ثبت‌نام | AZi Wish</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#211820;--muted:#796b73;--rose:#d94368;--line:#eadde3;--paper:#fffdfd}
@@ -132,10 +132,29 @@ button.secondary{background:#fff!important;border-color:#d9c8d0!important;color:
 footer{color:#756b72!important}
 @media(max-width:480px){body{padding:18px 12px 30px}.magazine-page{padding:20px 16px}.brand-name{font-size:clamp(100px,27vw,132px)}}
 
+
+/* Final AZi Wish account theme: navy glass and soft gold, never a white page. */
+:root{color-scheme:dark;--ink:#edf2f8;--muted:#b9c9d8;--rose:#d6b56e;--line:rgba(204,224,244,.34)}
+html{background:#071321;color-scheme:dark}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 15%,rgba(35,75,103,.55),transparent 44%),linear-gradient(160deg,#071321,#10263b 58%,#081827)}
+.magazine-page{background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97));border:1px solid rgba(204,224,244,.34);border-radius:18px;box-shadow:0 16px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06);color:#edf2f8}
+.magazine-page:before{background:linear-gradient(transparent,#d6b56e,transparent)}
+h1,h2,.page-kicker,.brand-ornament{color:#f0d69b}
+.muted,.magazine-copy,.brand-caption,label,footer{color:#b9c9d8}
+input{background:rgba(5,20,34,.96);color:#edf2f8;border-color:rgba(204,224,244,.36)}
+input::placeholder{color:#9fb1c2}
+button,.link{background:linear-gradient(135deg,#d6b56e,#9d7941);color:#101b27;border:1px solid #e4cb91;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(214,181,110,.42)}
+.notice{background:rgba(5,20,34,.9);border-color:rgba(204,224,244,.3);color:#d4e0eb}
+.error{color:#ff9eae}.success{color:#b9dfc7}
+#phoneMethodTab,#phoneFields{display:none!important}
+#emailMethodTab{width:100%}
+.tabs{display:block}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
-  <link rel="stylesheet" href="./interactions.css?v=20261207-1">
+  <link rel="stylesheet" href="./interactions.css?v=20261207-2">
 </head>
 <body><div class="page">
 <header class="brand-head" aria-label="AZi Wish">
@@ -330,5 +349,5 @@ $('logoutBtn').addEventListener('click',async()=>{
  $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. حساب و اطلاعات شما حذف نشده است.','success');
 });
 })();
-</script><script src="./language.js?v=20261205-6"></script><script src="./interactions.js?v=20261207-1"></script>
+</script><script src="./language.js?v=20261205-6"></script><script src="./interactions.js?v=20261207-4"></script>
 </body></html>
