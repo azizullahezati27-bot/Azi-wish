@@ -69,9 +69,9 @@ Object.assign(dictionaries.uz,{"دوستان":"Do‘stlar","دوستان و آش
 // AZi Wish global multilingual engine.
 // UI strings are translated only; user posts, comments, messages and profile content remain in their original language.
 const languageOptions=[
- {code:'fa',name:'فارسی / دری',dir:'rtl'},
  {code:'en',name:'English',dir:'ltr'},
  {code:'ps',name:'پښتو',dir:'rtl'},
+ {code:'fa',name:'فارسی / دری',dir:'rtl'},
  {code:'uz',name:'O‘zbekcha',dir:'ltr'},
  {code:'ur',name:'اردو',dir:'rtl'},
  {code:'tr',name:'Türkçe',dir:'ltr'},
