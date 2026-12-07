@@ -77,6 +77,6 @@ function navigationIcons(root=document){
   el.insertBefore(icon,el.firstChild);
  });
 }
-function init(){addIconStyles();addColorPicker();navigationIcons();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
+function init(){addIconStyles();navigationIcons();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
