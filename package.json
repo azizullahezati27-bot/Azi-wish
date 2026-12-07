@@ -1,6 +1,6 @@
 {
   "name": "azi-wish",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "AZi Wish mobile app wrapper and web application",
   "scripts": {
