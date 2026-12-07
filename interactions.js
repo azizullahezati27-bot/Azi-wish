@@ -59,7 +59,7 @@ function iconActions(root=document){
  });
 }
 
-function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px;color:#d6b56e;font-size:18px;line-height:1}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
+function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px;color:#d6b56e;line-height:1}.azi-nav-icon svg{width:18px;height:18px;display:block}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
 function navigationIcons(root=document){
  const rules=[
   [/خانه|بازگشت/,'⌂'],[/مخاطبین|تماس/,'♙'],[/دوستان|آشنایی/,'♧'],[/پیام‌رسان|پیام خصوصی|گفتگو/,'◌'],
@@ -71,7 +71,24 @@ function navigationIcons(root=document){
   if(el.querySelector('.azi-nav-icon'))return;
   const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   const match=rules.find(([re])=>re.test(label))||[null,'✦'];
-  const icon=document.createElement('span');icon.className='azi-nav-icon';icon.setAttribute('aria-hidden','true');icon.textContent=match[1];
+  const icon=document.createElement('span');icon.className='azi-nav-icon';icon.setAttribute('aria-hidden','true');
+  const paths={
+   '⌂':'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/>',
+   '♙':'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/>',
+   '♧':'<path d="M12 21V9"/><path d="M12 12C4 12 4 3 9 3c2 0 3 2 3 4 0-2 1-4 3-4 5 0 5 9-3 9Z"/>',
+   '◌':'<path d="M20 11.5a8 8 0 0 1-8 8 8 8 0 0 1-4-.9L3 20l1.4-4.4A8 8 0 1 1 20 11.5Z"/>',
+   '▤':'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+   '▧':'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+   '⌑':'<path d="M4 19h16M6 19V8l6-4 6 4v11M9 19v-6h6v6"/>',
+   '◎':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+   '▷':'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/>',
+   '✧':'<path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/>',
+   '♡':'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
+   '☻':'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.3 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+   '▣':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/>',
+   '⚙':'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9L6.7 12l1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.9Z"/>'
+  };
+  icon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(paths[match[1]]||'<circle cx="12" cy="12" r="8"/>')+'</svg>';
   el.insertBefore(icon,el.firstChild);
  });
 }
