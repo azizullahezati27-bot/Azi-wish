@@ -280,3 +280,5 @@ body.azi-no-white-ui button,body.azi-no-white-ui .action{border-radius:12px}
 .azi-icon-action[title]:hover::after{content:attr(title);position:absolute;z-index:100;inset:auto auto calc(100% + 6px) 50%;transform:translateX(-50%);padding:4px 8px;border-radius:7px;background:#17131a;color:#fff;font:11px Tahoma,Arial,sans-serif;white-space:nowrap;pointer-events:none}
 .azi-welcome-overlay{display:none!important}
 @media(max-width:520px){.azi-quickbar{margin:0 0 12px;padding:5px 6px;gap:3px}.azi-quick-link{width:42px;height:40px;min-width:36px}.azi-quick-link svg{width:21px;height:21px}}
+
+button[aria-label][title]:hover::after{content:attr(title);position:absolute;z-index:120;inset:auto auto calc(100% + 6px) 50%;transform:translateX(-50%);padding:4px 8px;border-radius:7px;background:#17131a;color:#fff;font:11px Tahoma,Arial,sans-serif;white-space:nowrap;pointer-events:none}
