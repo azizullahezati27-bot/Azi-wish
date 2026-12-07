@@ -72,7 +72,11 @@
   }
 
   async function resumableUpload(file,path){
-    if(!window.tus?.Upload)throw new Error('ابزار بارگذاری امن ویدئو آماده نیست؛ صفحه را تازه‌سازی کنید.');
+    if(!window.tus?.Upload){
+      const {error}=await db.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+      if(error)throw error;
+      return;
+    }
     return new Promise((resolve,reject)=>{
       const upload=new window.tus.Upload(file,{
         endpoint:'https://vwapnekvffclveogeqkm.storage.supabase.co/storage/v1/upload/resumable',
