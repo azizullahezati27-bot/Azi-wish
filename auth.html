@@ -9,8 +9,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;padding:34px 16px 50px;color:var(--ink);font:15px/2 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#f9e4eb 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#f1e8ed 0,transparent 35%),linear-gradient(180deg,#fff 0%,#fcf7f9 48%,#f5edf1 100%)}
 .page{width:min(100%,620px);margin:0 auto}
-.brand-head{text-align:center;padding:8px 12px 30px}
-.brand-name{font-family:Arial,sans-serif;font-size:clamp(76px,18vw,104px);font-weight:800;letter-spacing:0;line-height:1;color:#8fb9dc;margin:0;text-shadow:0 8px 28px rgba(143,185,220,.18)}
+.brand-head{text-align:center;padding:10px 12px 24px}
+.brand-name{font-family:Arial,sans-serif;font-size:clamp(112px,30vw,156px);font-weight:800;letter-spacing:-5px;line-height:.95;color:#e7f0f8;margin:0 auto;text-shadow:0 10px 34px rgba(143,185,220,.24)}
 .brand-name span{color:var(--rose);font-weight:400}
 .brand-ornament{font-family:Georgia,serif;direction:ltr;letter-spacing:5px;font-size:17px;color:#c78c9f;margin:8px auto 4px}
 .brand-caption{font-size:12px;letter-spacing:2px;color:#88747d;margin:0}
@@ -52,7 +52,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  radial-gradient(ellipse 110% 18% at 50% 62%,transparent 60%,rgba(105,169,211,.25) 61%,transparent 63%),
  linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.18)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.17),transparent 38%)}
-.brand-name{font-family:Arial,sans-serif;color:#8fb9dc;font-weight:800;letter-spacing:0;text-shadow:0 0 24px rgba(130,183,220,.18)}
+.brand-name{font-family:Arial,sans-serif;color:#e7f0f8;font-weight:800;letter-spacing:-5px;text-shadow:0 10px 34px rgba(130,183,220,.24)}
 .brand-name span{color:#c9d9e8}
 .brand-ornament{color:#8fb9dc}
 .brand-caption,.page-kicker{color:#9ebbd3}
@@ -75,7 +75,7 @@ footer{color:#9eacbc}
 <script src="./supabase-config.js"></script>
   <link rel="stylesheet" href="./interactions.css?v=20261206-5">
 </head>
-<body><div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div><div class="page">
+<body><div class="page">
 <header class="brand-head" aria-label="AZi Wish">
   <div class="brand-name" aria-label="AZi Wish">A</div>
 </header>
@@ -213,5 +213,5 @@ $('logoutBtn').addEventListener('click',async()=>{
  $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. حساب و اطلاعات شما حذف نشده است.','success');
 });
 })();
-</script><script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)}window.addEventListener("load",hide,{once:true});setTimeout(hide,3500)})();</script>  <script src="./interactions.js?v=20261206-7"></script>
+</script><script src="./language.js?v=20261205-6"></script><script src="./interactions.js?v=20261206-7"></script>
 </body></html>
