@@ -60,7 +60,7 @@
 <div class="market-field"><label for="listingTitle">نام محصول یا برند</label><input id="listingTitle" maxlength="120" minlength="3" required placeholder="مثلاً: دروازه شیشه‌ای"></div>
 <div class="market-field"><label for="listingPrice">قیمت</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:7px"><input id="listingPrice" type="number" min="0" step="0.01" required placeholder="قیمت"><select id="listingCurrency" aria-label="واحد پول"><option value="AFN">افغانی</option><option value="USD">دالر</option></select></div></div>
 <div class="market-field full"><label for="listingDescription">توضیحات محصول</label><textarea id="listingDescription" maxlength="1500" placeholder="ویژگی‌ها، اندازه، کیفیت و جزئیات محصول…"></textarea></div>
-<div class="market-field"><label for="listingProvince">ولایت</label><input id="listingProvince" maxlength="80" required value="بلخ"></div>
+<div class="market-field"><label for="listingProvince">ولایت</label><input id="listingProvince" maxlength="80" minlength="2" required value="بلخ"></div>
 <div class="market-field"><label for="listingAddress">آدرس یا محل فروش</label><input id="listingAddress" maxlength="180" required placeholder="شهر، ناحیه و نشانی فروشگاه"></div>
 <div class="market-field full"><label for="listingMobile">شماره تماس فروشنده</label><input id="listingMobile" type="tel" inputmode="tel" maxlength="24" minlength="7" required pattern="[+0-9() -]{7,24}" placeholder="+93 یا شماره محلی"></div>
 </div>
@@ -71,7 +71,7 @@
 </section>
 <section class="panel">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">آگهی‌های منتشرشده</h2><button id="refreshListings" type="button" class="outline">تازه‌سازی</button></div>
-<div class="market-search-row"><input id="marketSearch" type="search" placeholder="جستجو در محصول، توضیحات یا ولایت…" aria-label="جستجوی آگهی‌ها"><select id="provinceFilter" aria-label="فیلتر ولایت"><option value="">همه ولایت‌ها</option><option value="بلخ">بلخ</option><option value="کابل">کابل</option><option value="هرات">هرات</option><option value="قندهار">قندهار</option></select></div>
+<div class="market-search-row"><input id="marketSearch" type="search" placeholder="جستجو در محصول، توضیحات یا ولایت…" aria-label="جستجوی آگهی‌ها"><input id="provinceFilter" type="search" placeholder="فیلتر بر اساس ولایت" aria-label="فیلتر ولایت"></div>
 <p id="marketStatus" class="market-status-message" role="status" aria-live="polite">در حال دریافت آگهی‌ها…</p>
 <div id="marketListings" class="market-listings"></div>
 <p id="marketEmpty" class="market-empty" hidden>هنوز آگهی‌ای برای نمایش وجود ندارد. اولین آگهی را ثبت کنید.</p>
@@ -95,15 +95,14 @@ function makeLink(label,href,className){const a=el('a',className,label);a.href=h
 function renderListings(){
  const host=$('marketListings');host.replaceChildren();
  const term=$('marketSearch').value.trim().toLocaleLowerCase('fa');
- const province=$('provinceFilter').value;
+ const province=$('provinceFilter').value.trim().toLocaleLowerCase('fa');
  const filtered=allListings.filter(row=>{
   const text=[row.title,row.description,row.province,row.address].join(' ').toLocaleLowerCase('fa');
-  return (!term||text.includes(term))&&(!province||row.province===province);
+  return (!term||text.includes(term))&&(!province||String(row.province||'').toLocaleLowerCase('fa').includes(province));
  });
  $('marketEmpty').hidden=filtered.length>0;
  if(!filtered.length){message('marketStatus',allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'');return}
  message('marketStatus',filtered.length+' آگهی');
- const sellers=[...new Set(filtered.map(x=>x.seller_id))];
  const profileNames=window.AZI_MARKET_PROFILE_NAMES||{};
  filtered.forEach(row=>{
   const card=el('article','market-listing');
