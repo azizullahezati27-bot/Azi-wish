@@ -304,3 +304,9 @@ button:active,a:active,[role="button"]:active,input[type="button"]:active,input[
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 .azi-quick-link:hover,.azi-drawer-link:hover{transform:none!important;box-shadow:none!important}
 @media(max-width:520px){.azi-quickbar{margin-inline:-4px;width:calc(100% + 8px);border-radius:0}.azi-quick-link{min-width:64px;flex-basis:64px}.azi-quick-label{font-size:9px}}
+
+@media(hover:none){
+ button:hover,a:hover,[role="button"]:hover,.action:hover,.home-action:hover,.azi-quick-link:hover,.azi-drawer-link:hover{
+  box-shadow:none!important;transform:none!important;filter:none!important;
+ }
+}
