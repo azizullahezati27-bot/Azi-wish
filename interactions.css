@@ -101,3 +101,28 @@ body.azi-no-white-ui :is(button,.btn,.action,.back,.outline,a.button){background
 .azi-color-tools{padding:5px 7px!important;gap:5px!important;border-color:rgba(214,181,110,.5)!important;border-radius:12px!important;background:#10263b!important;color:#edf2f8!important}
 .azi-color-tools span{color:#edf2f8!important}
 .azi-color-tools button{width:17px!important;height:17px!important;min-width:17px!important}
+
+/* AZi Wish: six accent palettes and persistent day/night modes */
+.azi-color-dock{inset:auto 12px 12px auto;z-index:1250}
+.azi-color-tools{background:rgba(12,25,39,.96);border-color:rgba(214,181,110,.55);color:#f1f4f8;flex-wrap:wrap;max-width:min(290px,calc(100vw - 24px));justify-content:center}
+.azi-color-tools button{width:24px;height:24px;min-width:24px;border:2px solid rgba(255,255,255,.9)}
+.azi-color-tools button[aria-pressed=true]{outline:2px solid var(--azi-theme-accent,#d6b56e);outline-offset:3px}
+.azi-color-open{width:38px;height:38px;padding:8px!important;border-radius:50%!important;display:grid;place-items:center;font-size:0!important}
+.azi-color-open svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.azi-monogram{left:auto!important;right:12px!important}
+.azi-theme-toggle{position:fixed;top:12px;right:68px;z-index:1204;width:42px;height:42px;border:1px solid rgba(214,181,110,.65);border-radius:14px;background:linear-gradient(145deg,#172b3d,#071321);color:#f1d58d!important;display:grid;place-items:center;box-shadow:0 8px 24px #0003;cursor:pointer}
+.azi-theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-azi-theme="light"]{color-scheme:light;background:#f3f5f8}
+html[data-azi-theme="light"] body{background:linear-gradient(145deg,#f8fafc,#e9eef4 65%,#f5f2ec)!important;color:#263342!important}
+html[data-azi-theme="light"] body :is(h1,h2,h3,h4,p,li,label,strong,small,.muted,.note,.kicker,.poetry-verse,.post-comment,.contact-row small,button,a,input,textarea,select,option){color:var(--azi-user-text,#354252)}
+html[data-azi-theme="light"] body :is(.panel,.card,.tile,.hero,.post,.notification-item,.messenger-panel,.profile-card,.contact-card,.modal,.dialog,.notice,.poetry-card,.student-card,.market-card){background:#ffffff!important;color:#293746!important;border-color:#d7dee7!important;box-shadow:0 5px 22px rgba(37,53,70,.07)}
+html[data-azi-theme="light"] body :is(input,textarea,select,option){background:#fff!important;color:#263342!important;border-color:#cbd5df!important}
+html[data-azi-theme="light"] body :is(button,.button,.outline,.love){background:#f1f4f7!important;color:#263342!important;border-color:#cbd5df!important}
+html[data-azi-theme="light"] body :is(.azi-monogram,.azi-theme-toggle){background:linear-gradient(145deg,#fff,#e8edf3)!important;color:#39495a!important}
+html[data-azi-theme="light"] .azi-drawer{background:linear-gradient(160deg,#fff,#e9eef4 75%)!important;border-color:#d5dce5!important}
+html[data-azi-theme="light"] .azi-drawer-head,html[data-azi-theme="light"] .azi-drawer-head strong,html[data-azi-theme="light"] .azi-drawer-link{color:#263342!important}
+html[data-azi-theme="light"] .azi-drawer-head small{color:#657386!important}
+html[data-azi-theme="light"] .azi-drawer-close{color:#263342!important}
+html[data-azi-theme="light"] .azi-color-tools{background:#fff;color:#263342;border-color:#ccd5df}
+html[data-azi-theme="light"] .azi-color-open{background:#fff!important;color:#263342!important;border-color:#cbd5df}
+@media(max-width:560px){.azi-monogram{top:9px!important;right:8px!important;left:auto!important;width:40px;height:40px}.azi-theme-toggle{top:9px;right:56px;width:38px;height:38px}.azi-color-dock{inset:auto 8px 8px auto}}
