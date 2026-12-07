@@ -239,7 +239,7 @@
  async function toggleRecording(){
   if(!db||!session||!currentId){say('ابتدا یک گفتگوی خصوصی را باز کنید.');return}
   const button=$('dmRecord');
-  if(recorder&&recorder.state==='recording'){recorder.stop();button.textContent='در حال آماده‌سازی صوت…';button.disabled=true;return}
+  if(recorder&&recorder.state==='recording'){recorder.stop();button.setAttribute('aria-label','در حال آماده‌سازی صوت');button.title='در حال آماده‌سازی صوت';button.disabled=true;return}
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('ضبط صوت در این مرورگر پشتیبانی نمی‌شود.');return}
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -252,10 +252,10 @@
     stream.getTracks().forEach(t=>t.stop());
     const blob=new Blob(recordedChunks,{type:recorder.mimeType||'audio/webm'});
     const file=new File([blob],'azi-voice.'+extFor(blob.type),{type:blob.type});
-    button.disabled=false;button.textContent='ضبط پیام صوتی';
+    button.disabled=false;button.setAttribute('aria-label','ضبط پیام صوتی');button.title='ضبط پیام صوتی';
     await uploadMedia(file,'audio');
    };
-   recorder.start();button.textContent='پایان ضبط و ارسال';say('در حال ضبط صوت… برای پایان، دکمه را بزنید.');
+   recorder.start();button.setAttribute('aria-label','پایان ضبط و ارسال');button.title='پایان ضبط و ارسال';say('در حال ضبط صوت…');
   }catch(e){say('اجازه ضبط صوت داده نشد: '+e.message)}
  }
 
