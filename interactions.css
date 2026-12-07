@@ -159,3 +159,41 @@ html[data-azi-theme="light"] .azi-social-link{color:#263342!important;background
 
 @media(max-width:560px){.azi-monogram{width:46px!important;height:46px!important;font-size:28px!important;top:8px!important;right:8px!important}}
 @media(min-width:561px){.azi-monogram{width:50px!important;height:50px!important;font-size:29px!important}}
+
+/* Refined AZi Wish drawer: calm editorial hierarchy and comfortable touch targets */
+.azi-drawer{
+ background:linear-gradient(155deg,#172a3c 0%,#101f30 52%,#0b1725 100%)!important;
+ border-right:1px solid rgba(226,205,166,.22)!important;
+ box-shadow:20px 0 60px rgba(0,0,0,.38)!important;
+ padding:18px 15px 20px!important;gap:14px!important
+}
+.azi-drawer-head{padding:10px 4px 16px!important;border-bottom:1px solid rgba(226,205,166,.18)!important}
+.azi-drawer-logo{border-radius:17px!important;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));border-color:rgba(226,205,166,.45)!important;color:#ead6ad!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 7px 18px #0002}
+.azi-drawer-head strong{font-size:17px;letter-spacing:.3px;color:#f5eee3!important}
+.azi-brand-slogan{color:#b9c4cf!important;font-size:10px!important}
+.azi-drawer-close{width:36px;height:36px;border-radius:11px!important;background:rgba(255,255,255,.06)!important;color:#e9e2d7!important}
+.azi-menu-search-wrap{gap:7px!important;color:#c4cbd2!important;font-size:11px!important}
+.azi-menu-search{border-radius:13px!important;background:rgba(4,13,22,.55)!important;border:1px solid rgba(222,204,171,.23)!important;min-height:46px!important;padding:11px 14px!important}
+.azi-menu-search:focus{outline:2px solid rgba(222,184,130,.25);border-color:#d5b77e!important}
+.azi-drawer-links{gap:6px!important;padding:4px 1px 12px!important}
+.azi-drawer-link{min-height:45px!important;padding:9px 11px!important;border:1px solid rgba(255,255,255,.035)!important;border-radius:13px!important;background:rgba(255,255,255,.025);color:#e6ebef!important;font-size:12px!important;transition:background .18s,border-color .18s,transform .18s}
+.azi-drawer-link:hover,.azi-drawer-link[aria-current=page]{background:linear-gradient(100deg,rgba(214,181,110,.15),rgba(255,255,255,.035))!important;border-color:rgba(214,181,110,.3)!important;transform:translateX(-2px)}
+.azi-drawer-icon{width:29px!important;height:29px!important;border-radius:9px;background:rgba(214,181,110,.09);color:#dfc18a!important}
+.azi-drawer-icon svg{width:17px!important;height:17px!important}
+.azi-menu-social{padding-top:14px!important;border-color:rgba(226,205,166,.18)!important}
+.azi-menu-social>strong{font-size:11px!important;letter-spacing:.2px;color:#d9c8a8!important}
+.azi-menu-social-links{gap:6px!important}
+.azi-social-link{min-height:34px!important;border-radius:10px!important;background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.1)!important;color:#e7edf2!important;font-size:10px!important}
+.azi-social-link:hover{background:rgba(214,181,110,.13)!important;border-color:rgba(214,181,110,.4)!important}
+.azi-theme-toggle{position:fixed!important;top:12px!important;right:68px!important;left:auto!important;z-index:1204!important}
+@media(max-width:560px){.azi-theme-toggle{top:9px!important;right:56px!important;width:38px!important;height:38px!important}}
+html[data-azi-theme="light"] .azi-drawer{background:linear-gradient(155deg,#fff 0%,#f2f4f6 55%,#e9edf1 100%)!important}
+html[data-azi-theme="light"] .azi-drawer-logo{background:linear-gradient(145deg,#fff,#edf0f3);color:#8b6d43!important}
+html[data-azi-theme="light"] .azi-drawer-head strong{color:#293746!important}
+html[data-azi-theme="light"] .azi-drawer-link{color:#354252!important;background:rgba(255,255,255,.65)!important;border-color:#e2e7ec!important}
+html[data-azi-theme="light"] .azi-drawer-link:hover,html[data-azi-theme="light"] .azi-drawer-link[aria-current=page]{background:#f6eee0!important;border-color:#dfc99e!important}
+html[data-azi-theme="light"] .azi-drawer-icon{background:#f3eadb;color:#9c7a43!important}
+html[data-azi-theme="light"] .azi-drawer-close{background:#eef1f4!important;color:#344252!important}
+html[data-azi-theme="light"] .azi-menu-search{background:#fff!important;border-color:#d8dfe6!important;color:#263342!important}
+html[data-azi-theme="light"] .azi-menu-social>strong{color:#687687!important}
+html[data-azi-theme="light"] .azi-social-link{background:#fff!important;color:#405064!important;border-color:#dce2e8!important}
