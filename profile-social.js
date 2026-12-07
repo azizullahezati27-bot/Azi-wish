@@ -78,6 +78,7 @@
   try{await loadSummary();await loadPhotos()}catch(error){say('بارگذاری پروفایل یا گالری ناموفق بود: '+(error.message||'خطای اتصال'))}
  }
  $('refreshMyPhotos').addEventListener('click',()=>loadPhotos().catch(e=>say('تازه‌سازی گالری ناموفق بود: '+e.message)));
+ document.querySelectorAll('.profile-tabs a[href="#myVideos"]').forEach(a=>a.addEventListener('click',()=>{const settings=$('profileSettings');if(settings)settings.open=true;}));
  $('closeMyPhotoViewer').addEventListener('click',()=>$('myPhotoViewer').close());
  $('myPhotoViewer').addEventListener('click',e=>{if(e.target===$('myPhotoViewer'))$('myPhotoViewer').close()});
  init();
