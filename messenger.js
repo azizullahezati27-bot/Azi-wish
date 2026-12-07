@@ -122,40 +122,57 @@
   box.scrollTop=box.scrollHeight;
  }
 
+ async function showContactDetails(conversation,personId,name){
+  const panel=$('dmContactDetails');if(!panel)return;
+  panel.hidden=false;panel.replaceChildren();
+  const heading=document.createElement('strong');heading.textContent='جزئیات مخاطب: '+name;panel.append(heading);
+  const loading=document.createElement('p');loading.textContent='در حال دریافت آمار پیام‌ها…';panel.append(loading);
+  const {data:messages,error}=await db.from('direct_messages').select('sender_id,created_at').eq('conversation_id',conversation.id).order('created_at',{ascending:true}).limit(1000);
+  loading.remove();
+  if(error){const err=document.createElement('p');err.textContent='آمار پیام‌ها دریافت نشد: '+error.message;panel.append(err);return}
+  const rows=messages||[],sent=rows.filter(x=>x.sender_id===session.user.id).length,received=rows.length-sent;
+  const dates=document.createElement('p');dates.textContent='مجموع پیام‌ها: '+rows.length+' · فرستاده‌شده: '+sent+' · دریافت‌شده: '+received;panel.append(dates);
+  const first=document.createElement('p');first.textContent='نخستین پیام: '+(rows[0]?.created_at?new Date(rows[0].created_at).toLocaleString(window.AZI_LOCALE||'fa-AF'):'هنوز پیامی ثبت نشده');panel.append(first);
+  const last=document.createElement('p');last.textContent='آخرین پیام: '+(rows.length?new Date(rows[rows.length-1].created_at).toLocaleString(window.AZI_LOCALE||'fa-AF'):'—');panel.append(last);
+  let logs=[];try{logs=JSON.parse(localStorage.getItem('azi-call-history-'+session.user.id)||'[]')}catch{}
+  const personLogs=logs.filter(x=>x.peerId===personId).slice(0,12);
+  const callTitle=document.createElement('strong');callTitle.textContent='تاریخچه تماس در همین دستگاه';panel.append(callTitle);
+  if(!personLogs.length){const empty=document.createElement('p');empty.textContent='هنوز سابقه تماسی روی این دستگاه ثبت نشده است.';panel.append(empty)}
+  personLogs.forEach(log=>{const item=document.createElement('p');const labels={answered:'پاسخ داده شد',rejected:'تماس رد شد',missed:'پاسخ داده نشد',ended:'تماس پایان یافت',outgoing:'تماس گرفته شد'};item.textContent=(log.type==='video'?'تصویری':'صوتی')+' · '+(labels[log.status]||'تماس')+' · '+new Date(log.at).toLocaleString(window.AZI_LOCALE||'fa-AF');panel.append(item)});
+  const open=document.createElement('button');open.type='button';open.textContent='بازکردن گفتگو';open.onclick=()=>selectConversation(conversation.id,name);panel.append(open);
+ }
  async function refreshInbox(){
   if(!db||!session)return;
   const box=$('dmInbox');box.replaceChildren();
-  const {data,error}=await db.from('direct_conversations').select('id,user_a,user_b,created_at').or('user_a.eq.'+session.user.id+',user_b.eq.'+session.user.id).order('created_at',{ascending:false}).limit(40);
+  const {data,error}=await db.from('direct_conversations').select('id,user_a,user_b,created_at').or('user_a.eq.'+session.user.id+',user_b.eq.'+session.user.id).order('created_at',{ascending:false}).limit(100);
   if(error){say('گرفتن فهرست گفتگوها ممکن نشد: '+error.message);return}
   window.dispatchEvent(new CustomEvent('azi-conversations-loaded',{detail:{ids:(data||[]).map(c=>c.id)}}));
   if(!data?.length){box.textContent='';return}
-  const otherIds=data.map(c=>c.user_a===session.user.id?c.user_b:c.user_a);
+  const latestByPerson=new Map();
+  (data||[]).forEach(c=>{const otherId=c.user_a===session.user.id?c.user_b:c.user_a;if(!latestByPerson.has(otherId))latestByPerson.set(otherId,c)});
+  const unique=[...latestByPerson.entries()];
+  const otherIds=unique.map(([id])=>id);
   const p=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',otherIds);
   const people={};(p.data||[]).forEach(x=>people[x.id]=x);
   const avatarUrls=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,otherIds):{};
-  data.forEach(c=>{
-   const otherId=c.user_a===session.user.id?c.user_b:c.user_a;
+  unique.forEach(([otherId,c])=>{
    const other=people[otherId]||{};
    const name=other.display_name||other.username||'عضو AZi';
    const card=document.createElement('article');card.className='azi-call-contact';
-   const select=document.createElement('button');select.type='button';select.className='azi-contact-profile';select.title='انتخاب مخاطب';
+   const select=document.createElement('button');select.type='button';select.className='azi-contact-profile';select.title='نمایش جزئیات مخاطب';
    const avatar=document.createElement('img');avatar.className='azi-contact-avatar';avatar.alt='';avatar.loading='lazy';
    if(avatarUrls[otherId])avatar.src=avatarUrls[otherId];
    else{avatar.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#233d52"/><circle cx="40" cy="29" r="14" fill="#d6b56e"/><path d="M14 75c2-17 12-26 26-26s24 9 26 26" fill="#d6b56e"/></svg>')}
    const label=document.createElement('span');label.className='azi-contact-name';label.textContent=name;
    const handle=document.createElement('small');handle.textContent=other.username?'@'+other.username:'';
    const identity=document.createElement('span');identity.className='azi-contact-identity';identity.append(label,handle);
-   select.append(avatar,identity);select.onclick=()=>selectConversation(c.id,name);
+   select.append(avatar,identity);select.onclick=()=>showContactDetails(c,otherId,name);
    const actions=document.createElement('div');actions.className='azi-contact-actions';
    const makeAction=(type,title,path)=>{const b=document.createElement('button');b.type='button';b.className='call-icon-button outline';b.title=title;b.setAttribute('aria-label',title);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';b.onclick=async e=>{e.stopPropagation();await selectConversation(c.id,name);window.dispatchEvent(new CustomEvent('azi-call-request',{detail:{type}}))};return b};
-   actions.append(
-    makeAction('audio','تماس صوتی','<path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/>'),
-    makeAction('video','تماس تصویری','<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>')
-   );
+   actions.append(makeAction('audio','تماس صوتی','<path d="M5 3h4l2 5-2.5 1.5a15 15 0 0 0 6 6L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/>'),makeAction('video','تماس تصویری','<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>'));
    card.append(select,actions);box.append(card);
   });
- }
- async function selectConversation(id,name){
+ } async function selectConversation(id,name){
   currentId=id;currentName=name;$('dmTitle').textContent='گفتگو با '+name;
   window.dispatchEvent(new CustomEvent('azi-conversation-selected',{detail:{id}}));
   $('dmComposer').disabled=false;$('dmSend').disabled=false;
