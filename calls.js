@@ -11,6 +11,7 @@
   $('acceptCall').classList.toggle('hidden',!incoming);
   $('declineCall').classList.toggle('hidden',!incoming);
   $('hangupCall').classList.toggle('hidden',!active);
+  document.body.classList.toggle('azi-call-active',incoming||active);
   $('startAudioCall').disabled=s!=='idle'||!conversationId||!session;
   $('startVideoCall').disabled=s!=='idle'||!conversationId||!session;
  };
@@ -155,6 +156,7 @@
   const ctx=current();db=ctx.db;session=ctx.session;
   if(!session){cleanup(false);if(db){for(const ch of channels.values())db.removeChannel(ch);channels.clear()}conversationId=null;setState('idle')}else{setState('idle');if(conversationId)subscribeToConversation(conversationId)}
  });
+ window.addEventListener('azi-call-request',e=>startCall(e.detail?.type==='video'?'video':'audio'));
  $('startAudioCall')?.addEventListener('click',()=>startCall('audio'));
  $('startVideoCall')?.addEventListener('click',()=>startCall('video'));
  $('acceptCall')?.addEventListener('click',acceptCall);
