@@ -51,7 +51,7 @@ function iconActions(root=document){
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.classList.add('azi-action-icon');
   svg.innerHTML=paths[name==='image-plus'?'image':name==='trash-2'?'trash':name]||'';
-  const caption=document.createElement('span');caption.className='azi-action-label';caption.textContent=raw;
+  const caption=document.createElement('span');caption.className='azi-action-text';caption.textContent=raw;
   el.replaceChildren(svg,caption);
   el.classList.add('azi-icon-action');el.dataset.aziIconReady='1';
   el.setAttribute('aria-label',label);el.setAttribute('title',label);
@@ -59,7 +59,23 @@ function iconActions(root=document){
  });
 }
 
-function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:0!important;width:38px;min-width:38px;height:36px;min-height:36px;padding:7px!important;border-radius:11px!important;position:relative}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
-function init(){addIconStyles();addColorPicker();longText();topics();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){longText();topics();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
+function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
+function navigationIcons(root=document){
+ const rules=[
+  [/خانه|بازگشت/,'🏠'],[/مخاطبین|تماس/,'👥'],[/دوستان|آشنایی/,'🤝'],[/پیام‌رسان|پیام خصوصی|گفتگو/,'💬'],
+  [/صفحه مجازی|جامعه|فید|پست/,'▤'],[/فرهنگ|شعر|مولانا|حافظ/,'📜'],[/دانشجو|دانش/,'🎓'],
+  [/پروفایل|حساب کاربری|عکس‌های من/,'👤'],[/ویدئو/,'▶'],[/عکس|گالری/,'▧'],[/عالم خیال|خیال/,'✧'],
+  [/خانواده|مهر/,'♡'],[/طنز|لبخند/,'☻'],[/سینما|Netflix|Bollywood/,'▣'],[/تنظیمات/,'⚙']
+ ];
+ root.querySelectorAll('.section-nav a,.profile-tabs a,nav a,.tile').forEach(el=>{
+  if(el.querySelector('.azi-nav-icon'))return;
+  const label=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+  const match=rules.find(([re])=>re.test(label));
+  if(!match)return;
+  const icon=document.createElement('span');icon.className='azi-nav-icon';icon.setAttribute('aria-hidden','true');icon.textContent=match[1];
+  el.insertBefore(icon,el.firstChild);
+ });
+}
+function init(){addIconStyles();addColorPicker();navigationIcons();iconActions();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
