@@ -101,7 +101,7 @@ function renderListings(){
   return (!term||text.includes(term))&&(!province||String(row.province||'').toLocaleLowerCase('fa').includes(province));
  });
  $('marketEmpty').hidden=filtered.length>0;
- if(!filtered.length){message('marketStatus',allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'');return}
+ if(!filtered.length){$('marketEmpty').textContent=allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'هنوز آگهی‌ای برای نمایش وجود ندارد. اولین آگهی را ثبت کنید.';message('marketStatus',allListings.length?'با این جستجو آگهی‌ای پیدا نشد.':'');return}
  message('marketStatus',filtered.length+' آگهی');
  const profileNames=window.AZI_MARKET_PROFILE_NAMES||{};
  filtered.forEach(row=>{
@@ -159,7 +159,7 @@ $('listingForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!db||!session)return;
  const phone=$('listingMobile').value.trim();
  if(!/^[+0-9() -]{7,24}$/.test(phone)){message('marketFormStatus','شماره تماس را با قالب معتبر وارد کنید.','error');return}
- const payload={seller_id:session.user.id,title:$('listingTitle').value.trim(),description:$('listingDescription').value.trim(),price:Number($('listingPrice').value),currency_code:$('listingCurrency').value,province:$('listingProvince').value.trim(),address:$('listingAddress').value.trim(),mobile_number:phone,delivery_available:$('listingDelivery').checked,status:'published',updated_at:new Date().toISOString()};
+ const payload={seller_id:session.user.id,title:$('listingTitle').value.trim(),description:$('listingDescription').value.trim(),price:Number($('listingPrice').value),currency_code:$('listingCurrency').value,province:$('listingProvince').value.trim(),address:$('listingAddress').value.trim(),mobile_number:phone,delivery_available:$('listingDelivery').checked,status:editingId?(allListings.find(x=>x.id===editingId)?.status||'published'):'published',updated_at:new Date().toISOString()};
  if(payload.title.length<3||!payload.province||!Number.isFinite(payload.price)||payload.price<0){message('marketFormStatus','عنوان، ولایت و قیمت معتبر را وارد کنید.','error');return}
  $('saveListing').disabled=true;message('marketFormStatus',editingId?'در حال ذخیره تغییرات…':'در حال انتشار آگهی…');
  let result;
