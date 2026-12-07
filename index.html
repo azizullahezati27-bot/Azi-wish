@@ -313,7 +313,7 @@ async function loadNotifications(){
   if(avatarUrl){const img=document.createElement('img');img.src=avatarUrl;img.alt='تصویر کاربر';avatar.append(img)}else avatar.textContent='👤';
   const open=async()=>{if(!n.read_at){const {error:updateError}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).eq('recipient_id',session.user.id);if(!updateError)await loadNotifications()}
    if(n.post_id)location.href='./community.html#post-'+encodeURIComponent(n.post_id);
-   else if(n.kind.startsWith('friend_'))location.href='./friends.html#incomingList';
+   else if(n.kind==='friend_request')location.href='./friends.html#incomingList';else if(n.kind==='friend_accepted')location.href='./friends.html#friendList';
   };
   item.addEventListener('click',open);item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
   const copy=document.createElement('div');copy.className='notification-copy';copy.append(heading,body,date);item.append(avatar,copy);list.append(item);
