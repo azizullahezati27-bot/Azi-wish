@@ -38,3 +38,17 @@ body :is(button.primary,.btn-primary,.submit-btn,.feed-compose button,.post-acti
 .azi-action-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}
 .azi-icon-action:disabled{opacity:.48;cursor:not-allowed}
+
+/* Consistent dark surfaces: prevent white cards and merged low-contrast sections. */
+body :is(.wonder-detail,.joy-detail,.wonder-world-content,.wonder-workspace,.wonder-entry,.wonder-experience,.wonder-experience-story,.wonder-video,.wonder-breath,.wonder-experience-gallery figure,.family-person,.family-entry,.joy-card,.joy-form,.joy-user-post,.poetry-card,.personal-details-view,.notification-item){
+ background:linear-gradient(135deg,rgba(23,50,73,.97),rgba(8,25,42,.97))!important;
+ color:var(--azi-user-text,#edf2f8)!important;
+ border-color:var(--azi-line,rgba(204,224,244,.34))!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+body :is(.wonder-detail,.joy-detail,.wonder-world-content p,.wonder-workspace,.wonder-entry p,.wonder-experience-story p,.wonder-note,.family-person p,.family-entry p,.joy-card p,.poetry-verse,.poetry-count,.wonder-breath span){color:#cbd8e4!important}
+body :is(.wonder-workspace textarea,.wonder-workspace select,.wonder-experience-story textarea,.poetry-tools input,.poetry-tools select){background:rgba(5,20,34,.96)!important;color:#edf2f8!important;border:1px solid var(--azi-line)!important}
+.azi-nav-icon{display:inline-grid;place-items:center;vertical-align:middle;width:25px;height:25px;min-width:25px;margin-inline-end:7px;border:1px solid rgba(214,181,110,.34);border-radius:8px;background:rgba(214,181,110,.09);color:var(--azi-gold,#d6b56e);font-size:14px;line-height:1}
+.tile .azi-nav-icon{display:grid;width:34px;height:34px;margin:0 auto 8px;border-radius:11px;font-size:18px}
+.profile-tabs .azi-nav-icon{display:inline-grid}
+.section-nav a,.profile-tabs a{display:inline-flex;align-items:center}
