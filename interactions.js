@@ -163,7 +163,7 @@ function aziReduceRepeatedCopy(){
  document.body.classList.add('azi-copy-cleaned');
  const feed=document.querySelector('#feed,#communityFeed,.feed-compose,[data-feed-page]');
  const isFeed=!!feed||/community\.html$/i.test(location.pathname);
- document.querySelectorAll('.hero>.kicker,.hero>p.muted,.hero>p.note,.market-note,.friend-note,.user-videos-help,p.muted:not([id]):not([role]),p.note:not([id]):not([role])').forEach(el=>{
+ document.querySelectorAll('.hero>.kicker,.hero>p:not([id]):not([role]),.market-note,.friend-note,.user-videos-help,.page-intro:not([data-keep]),.section-intro:not([data-keep]),.feature-description:not([data-keep]),.helper-copy:not([data-keep]),p.muted:not([id]):not([role]),p.note:not([id]):not([role])').forEach(el=>{
   if(el.matches('[role=status],[aria-live]')||el.id||el.closest('.poetry-card,#poetry,#poetryCollection'))return;
   if(isFeed&&el.closest('#communityFeed,.feed-compose'))return;
   el.hidden=true;
