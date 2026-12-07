@@ -270,3 +270,13 @@ body.azi-no-white-ui button,body.azi-no-white-ui .action{border-radius:12px}
 .azi-settings-color[aria-pressed=true] .azi-settings-check{opacity:1}
 .azi-settings-reset{margin-top:18px;background:transparent!important;border:1px solid var(--azi-outline)!important;color:var(--azi-text)!important}
 @media(max-width:560px){.azi-settings-wrap{margin-top:18px}.azi-settings-card{padding:16px}.azi-settings-color-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.azi-settings-color{min-height:64px;padding:8px!important}}
+
+/* AZi Wish: compact icon-only quick access, consistent across every page. */
+.azi-quickbar{display:flex;align-items:center;justify-content:space-around;gap:8px;width:min(100%,760px);margin:0 auto 14px;padding:7px 10px;border:1px solid var(--azi-line,rgba(204,224,244,.34));border-radius:15px;background:var(--azi-panel,rgba(8,25,42,.88));box-shadow:0 8px 24px #0002;position:relative;z-index:20}
+.azi-quick-link{display:grid;place-items:center;width:44px;height:42px;min-width:40px;border:1px solid transparent;border-radius:11px;color:inherit;text-decoration:none;transition:background .18s,border-color .18s}
+.azi-quick-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.azi-quick-link:hover,.azi-quick-link[aria-current=page]{border-color:var(--azi-gold,#d6b56e);background:rgba(214,181,110,.13);color:var(--azi-gold,#d6b56e)}
+.azi-quick-link:focus-visible{outline:2px solid var(--azi-gold,#d6b56e);outline-offset:2px}
+.azi-icon-action[title]:hover::after{content:attr(title);position:absolute;z-index:100;inset:auto auto calc(100% + 6px) 50%;transform:translateX(-50%);padding:4px 8px;border-radius:7px;background:#17131a;color:#fff;font:11px Tahoma,Arial,sans-serif;white-space:nowrap;pointer-events:none}
+.azi-welcome-overlay{display:none!important}
+@media(max-width:520px){.azi-quickbar{margin:0 0 12px;padding:5px 6px;gap:3px}.azi-quick-link{width:42px;height:40px;min-width:36px}.azi-quick-link svg{width:21px;height:21px}}
