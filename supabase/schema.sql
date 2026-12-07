@@ -107,6 +107,12 @@ create table if not exists public.azi_profile_details (
   constraint azi_profile_details_visibility_object check (jsonb_typeof(visibility) = 'object')
 );
 alter table public.azi_profile_details enable row level security;
+grant select, insert, update on public.azi_profile_details to authenticated;
+drop policy if exists "Users manage their own private profile details" on public.azi_profile_details;
+create policy "Users manage their own private profile details" on public.azi_profile_details
+for all to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);
 
 -- Create a profile and its private detail row whenever Supabase Auth creates a user.
 create or replace function public.handle_new_user()
