@@ -285,3 +285,22 @@ button[aria-label][title]:hover::after{content:attr(title);position:absolute;z-i
 
 /* Quiet touch feedback and compact unread counters */
 .azi-count-badge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;display:grid;place-items:center;background:#d6b56e;color:#071321;font:700 10px/1 Tahoma,Arial,sans-serif;border:1px solid #071321;box-shadow:none;pointer-events:none}.azi-count-badge[hidden]{display:none!important}.azi-quick-link{position:relative;-webkit-tap-highlight-color:transparent}.azi-quick-link:active,.azi-drawer-link:active,button:active,.action:active{transform:none!important;box-shadow:none!important;filter:brightness(.96)}
+
+
+/* AZi Wish: clear, named touch controls and no decorative tap shadows. */
+.azi-quickbar{justify-content:space-between;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:none!important}
+.azi-quickbar::-webkit-scrollbar{display:none}
+.azi-quick-link{height:auto;min-height:52px;min-width:62px;width:auto;flex:1 0 62px;gap:4px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.azi-quick-link svg{width:20px;height:20px;flex:0 0 20px}
+.azi-quick-label{display:block;font:10px/1.35 Tahoma,Arial,sans-serif;white-space:nowrap}
+.azi-drawer-link{gap:10px}
+.azi-drawer-link .azi-drawer-icon{flex:0 0 28px}
+.azi-unlabeled-control{outline:1px dashed #c77!important;outline-offset:2px}
+button,a,[role="button"],input[type="button"],input[type="submit"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,a:active,[role="button"]:active,input[type="button"]:active,input[type="submit"]:active,
+.azi-quick-link:active,.azi-drawer-link:active,.azi-icon-action:active{
+ transform:none!important;box-shadow:none!important;filter:none!important;
+}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+.azi-quick-link:hover,.azi-drawer-link:hover{transform:none!important;box-shadow:none!important}
+@media(max-width:520px){.azi-quickbar{margin-inline:-4px;width:calc(100% + 8px);border-radius:0}.azi-quick-link{min-width:64px;flex-basis:64px}.azi-quick-label{font-size:9px}}
