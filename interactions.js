@@ -158,6 +158,6 @@ function aziReduceRepeatedCopy(){
  });
 }
 
-function init(){if(!/\/auth\.html$/i.test(location.pathname))document.body.classList.add('azi-no-white-ui');addIconStyles();if(isAziHome()){addColorPicker();addThemeToggle(document.body)}else{let saved='dark';try{saved=localStorage.getItem('azi-theme')||'dark'}catch{}applyTheme(saved,false)}navigationIcons();iconActions();aziGlobalNavigation();aziReduceRepeatedCopy();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
+function init(){if(!/\/auth\.html$/i.test(location.pathname))document.body.classList.add('azi-no-white-ui');addIconStyles();if(isAziHome()){addColorPicker();addThemeToggle(document.body)}else{let saved='dark',accent=5;try{saved=localStorage.getItem('azi-theme')||'dark';accent=Number(localStorage.getItem('azi-text-color')??5)}catch{}applyTheme(saved,false);setColor(Number.isInteger(accent)&&accent>=0&&accent<palette.length?accent:5,false)}navigationIcons();iconActions();aziGlobalNavigation();aziReduceRepeatedCopy();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
