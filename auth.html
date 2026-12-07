@@ -91,6 +91,7 @@ footer{color:#9eacbc}
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
 <div id="status" class="notice hidden" role="status" aria-live="polite"></div>
+<p id="switchAccountHint" class="muted">برای تغییر حساب، ایمیل و رمز حساب دیگر را وارد کنید؛ نیازی به بستن برنامه نیست.</p>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
 </main>
 
@@ -122,14 +123,17 @@ function setMode(next){
 $('loginTab').addEventListener('click',()=>setMode('login'));
 $('signupTab').addEventListener('click',()=>setMode('signup'));
 setMode('login');
+if(new URLSearchParams(location.search).get('switch')==='1')$('switchAccountHint').classList.remove('hidden');else $('switchAccountHint').classList.add('hidden');
 const cfg=window.AZI_SUPABASE_CONFIG;
 if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
  $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
 }else{
  client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const switching=new URLSearchParams(location.search).get('switch')==='1';
  client.auth.getSession().then(({data,error})=>{
   if(error){message(error.message,'error');return}
-  if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
+  if(data.session&&!switching){$('logoutBtn').classList.remove('hidden');enterApp()}
+  else if(data.session&&switching){message('حساب فعلی فعال می‌ماند تا زمانی که با ایمیل و رمز حساب دیگر وارد شوید. با ورود موفق، حساب فعال در همین برنامه عوض می‌شود.','success')}
   else $('status').classList.add('hidden');
  });
  client.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
