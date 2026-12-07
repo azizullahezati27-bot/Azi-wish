@@ -105,7 +105,7 @@ function aziGlobalNavigation(){
  ];
  const icons={home:'<path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/>',contacts:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m3-14a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1"/>',friends:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0m1-3a5 5 0 0 1 7 3"/>',messages:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.5 8.5 0 0 1-4-.9L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5Z"/>',feed:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',live:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',voice:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/>',location:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',culture:'<path d="M4 5h16M4 10h16M4 15h10M4 20h16"/>',students:'<path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v7"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' ,market:'<path d="M3 9h18l-2-5H5L3 9Z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>'
  };
- const root=document.createElement('div');root.id='aziGlobalNav';root.innerHTML='<button type="button" class="azi-monogram" aria-label="بازکردن فهرست AZi Wish" aria-expanded="false">A</button><div class="azi-quick" aria-label="دسترسی سریع"></div><button class="azi-nav-backdrop" aria-label="بستن فهرست" tabindex="-1"></button><aside class="azi-drawer" aria-label="فهرست AZi Wish" aria-hidden="true"><div class="azi-drawer-head"><span class="azi-drawer-logo">A</span><div><strong>AZi Wish</strong><small>دسترسی به همه بخش‌ها</small></div><button type="button" class="azi-drawer-close" aria-label="بستن">×</button></div><nav class="azi-drawer-links"></nav></aside>';
+ const root=document.createElement('div');root.id='aziGlobalNav';root.innerHTML='<button type="button" class="azi-monogram" aria-label="بازکردن فهرست AZi Wish" aria-expanded="false">A</button><button class="azi-nav-backdrop" aria-label="بستن فهرست" tabindex="-1"></button><aside class="azi-drawer" aria-label="فهرست AZi Wish" aria-hidden="true"><div class="azi-drawer-head"><span class="azi-drawer-logo">A</span><div><strong>AZi Wish</strong><small>دسترسی به همه بخش‌ها</small></div><button type="button" class="azi-drawer-close" aria-label="بستن">×</button></div><nav class="azi-drawer-links"></nav></aside>';
  document.body.append(root);
  const drawer=root.querySelector('.azi-drawer'),toggle=root.querySelector('.azi-monogram'),backdrop=root.querySelector('.azi-nav-backdrop');
  const close=()=>{root.classList.remove('azi-menu-open');toggle.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true')};
@@ -113,14 +113,11 @@ function aziGlobalNavigation(){
  toggle.addEventListener('click',()=>root.classList.contains('azi-menu-open')?close():open());
  backdrop.addEventListener('click',close);root.querySelector('.azi-drawer-close').addEventListener('click',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- const drawerLinks=root.querySelector('.azi-drawer-links'),quick=root.querySelector('.azi-quick');
+ const drawerLinks=root.querySelector('.azi-drawer-links');
  links.forEach(([label,url,key],i)=>{
   const a=document.createElement('a');a.href=url;a.className='azi-drawer-link';a.innerHTML='<span class="azi-drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg></span><span>'+label+'</span>';
   if(location.pathname.endsWith(url.replace('./','/')))a.setAttribute('aria-current','page');
   drawerLinks.append(a);
-  if(['contacts','messages','feed','live'].includes(key)){
-   const q=document.createElement('a');q.href=url;q.className='azi-quick-link';q.setAttribute('aria-label',label);q.title=label;q.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';quick.append(q)
-  }
  });
  const oldNav=document.querySelectorAll('.section-nav');oldNav.forEach(n=>{n.setAttribute('aria-hidden','true');n.classList.add('azi-legacy-nav')});
 }
