@@ -17,7 +17,7 @@ create index if not exists azi_notifications_recipient_created_idx
   on public.azi_notifications(recipient_id, created_at desc);
 create index if not exists azi_notifications_unread_idx
   on public.azi_notifications(recipient_id) where read_at is null;
-do $
+do $$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
      and not exists (
@@ -27,7 +27,7 @@ begin
     execute 'alter publication supabase_realtime add table public.azi_notifications';
   end if;
 end;
-$;
+$$;
 alter table public.azi_notifications enable row level security;
 grant select on public.azi_notifications to authenticated;
 grant update (read_at) on public.azi_notifications to authenticated;
