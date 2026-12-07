@@ -47,11 +47,9 @@
   const {data:messagePhotos,error:messagePhotoError}=await db.from('direct_message_media')
    .select('object_path,original_name,created_at,delete_after,fallback_delete_at')
    .eq('sender_id',session.user.id).eq('media_kind','image')
-   .or('delete_after.is.null,delete_after.gt.'+now)
-   .or('fallback_delete_at.is.null,fallback_delete_at.gt.'+now)
    .order('created_at',{ascending:false}).limit(100);
   if(messagePhotoError)throw messagePhotoError;
-  (messagePhotos||[]).forEach(x=>photos.push({bucket:bucketMessages,path:x.object_path,label:'عکس پیام',date:x.created_at}));
+  (messagePhotos||[]).filter(x=>(!x.delete_after||new Date(x.delete_after)>new Date(now))&&(!x.fallback_delete_at||new Date(x.fallback_delete_at)>new Date(now))).forEach(x=>photos.push({bucket:bucketMessages,path:x.object_path,label:'عکس پیام',date:x.created_at}));
   const {data:avatar,error:avatarError}=await db.from('azi_profile_avatars').select('object_path,updated_at').eq('user_id',session.user.id).maybeSingle();
   if(avatarError)throw avatarError;
   if(avatar?.object_path)photos.push({bucket:bucketAvatar,path:avatar.object_path,label:'عکس پروفایل',date:avatar.updated_at});
