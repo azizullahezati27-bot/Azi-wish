@@ -93,32 +93,68 @@ drop trigger if exists posts_set_updated_at on public.posts;
 create trigger posts_set_updated_at before update on public.posts
 for each row execute function public.set_updated_at();
 
--- Create a profile automatically whenever Supabase Auth creates a user.
+-- Profile details are created automatically alongside the public profile.
+create table if not exists public.azi_profile_details (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  education text not null default '',
+  occupation text not null default '',
+  location text not null default '',
+  family_info text not null default '',
+  marital_status text not null default '',
+  about text not null default '',
+  visibility jsonb not null default '{"about":"private","location":"private","education":"private","occupation":"private","family_info":"private","marital_status":"private"}'::jsonb,
+  updated_at timestamptz not null default now(),
+  constraint azi_profile_details_visibility_object check (jsonb_typeof(visibility) = 'object')
+);
+alter table public.azi_profile_details enable row level security;
+
+-- Create a profile and its private detail row whenever Supabase Auth creates a user.
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $
 declare
   candidate text;
+  fallback_username text;
+  shown_name text;
 begin
-  candidate := lower(coalesce(new.raw_user_meta_data ->> 'username', ''));
+  candidate := lower(coalesce(
+    nullif(trim(new.raw_user_meta_data ->> 'username'), ''),
+    split_part(coalesce(new.email, ''), '@', 1),
+    ''
+  ));
   candidate := regexp_replace(candidate, '[^a-z0-9_]', '', 'g');
   if char_length(candidate) < 3 then
-    candidate := 'user_' || replace(left(new.id::text, 8), '-', '');
+    candidate := 'user_' || left(replace(new.id::text, '-', ''), 12);
   end if;
 
-  insert into public.profiles (id, username, display_name)
-  values (
-    new.id,
-    candidate,
-    coalesce(nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''), candidate)
-  )
-  on conflict (id) do nothing;
+  candidate := left(candidate, 30);
+  fallback_username := left(candidate, 17) || '_' || left(replace(new.id::text, '-', ''), 12);
+  shown_name := coalesce(
+    nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''),
+    nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),
+    candidate
+  );
+
+  begin
+    insert into public.profiles (id, username, display_name)
+    values (new.id, candidate, shown_name)
+    on conflict (id) do nothing;
+  exception when unique_violation then
+    insert into public.profiles (id, username, display_name)
+    values (new.id, fallback_username, shown_name)
+    on conflict (id) do nothing;
+  end;
+
+  insert into public.azi_profile_details (user_id)
+  values (new.id)
+  on conflict (user_id) do nothing;
+
   return new;
 end;
-$$;
+$;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
