@@ -155,7 +155,7 @@ footer{color:#756b72!important}
 <div id="phoneFields" class="hidden">
 <label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" maxlength="16">
 <p class="muted">شماره را با علامت + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX</p>
-<div id="otpFields" class="hidden"><label for="phoneOtp">کد تأیید پیامکی</label><input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" inputmode="numeric"></div>
+<div id="otpFields" class="hidden"><label for="phoneOtp">کد تأیید پیامکی</label><input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
 </div>
 <button id="submitBtn" type="submit">ورود</button>
 </form>
@@ -250,7 +250,7 @@ $('authForm').addEventListener('submit',async e=>{
    if(!/^\+[1-9][0-9]{7,14}$/.test(phone))throw new Error('شماره موبایل را با + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
    if(phoneOtpSent){
     const token=$('phoneOtp').value.trim();
-    if(!/^\d{4,8}$/.test(token))throw new Error('کد پیامکی معتبر را وارد کنید.');
+    if(!/^\d{6}$/.test(token))throw new Error('کد پیامکی باید دقیقاً ۶ رقم باشد.');
     result=await client.auth.verifyOtp({phone,token,type:'sms'});
     if(result.error)throw result.error;
     if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
@@ -258,7 +258,7 @@ $('authForm').addEventListener('submit',async e=>{
    }else{
     result=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:{azi_welcome_pending:true}}});
     if(result.error)throw result.error;
-    phoneOtpSent=true;$('otpFields').classList.remove('hidden');$('submitBtn').textContent='تأیید کد و ورود';
+    phoneOtpSent=true;$('otpFields').classList.remove('hidden');$('submitBtn').textContent=mode==='signup'?'تأیید کد و ایجاد حساب':'تأیید کد و ورود';
     message('درخواست کد پیامکی به Supabase ارسال شد. کد دریافتی را وارد کنید. اگر پیامک نرسید، ارائه‌دهنده SMS و الگوی پیامک را در تنظیمات Supabase بررسی کنید.','success');
    }
    return;
@@ -290,7 +290,12 @@ $('authForm').addEventListener('submit',async e=>{
    'Token has expired or is invalid':'کد تأیید منقضی یا نادرست است؛ کد تازه درخواست کنید.',
    'For security purposes, you can only request this after':'برای امنیت حساب، کمی صبر کنید و دوباره تلاش کنید.'
   };
-  message(friendly[raw]||raw||'عملیات انجام نشد.','error');
+  const lower=raw.toLowerCase();
+  if(lower.includes('phone logins are disabled'))message('ورود با موبایل هنوز در تنظیمات Supabase فعال نشده است. ابتدا Phone provider را فعال کنید.','error');
+  else if(lower.includes('invalid username')||lower.includes('authentication error')||lower.includes('sms_send_failed'))message('ارسال پیامک ناموفق است؛ اطلاعات حساب Twilio در Supabase اشتباه یا ناقص است.','error');
+  else if(lower.includes('smtp')||lower.includes('unexpected_failure'))message('ارسال ایمیل از سرور انجام نشد؛ تنظیمات SMTP در Supabase باید اصلاح شود.','error');
+  else if(lower.includes('email rate limit')||lower.includes('over_email_send_rate_limit'))message('تعداد درخواست ایمیل زیاد شده است؛ دست‌کم ۶۰ ثانیه صبر کنید و دوباره تلاش کنید.','error');
+  else message(friendly[raw]||raw||'عملیات انجام نشد.','error');
  }
  finally{$('submitBtn').disabled=false}
 });
