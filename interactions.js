@@ -138,6 +138,6 @@ function aziReduceRepeatedCopy(){
  });
 }
 
-function init(){addIconStyles();navigationIcons();iconActions();aziGlobalNavigation();aziReduceRepeatedCopy();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
+function init(){if(!/\/auth\.html$/i.test(location.pathname))document.body.classList.add('azi-no-white-ui');addIconStyles();addColorPicker();navigationIcons();iconActions();aziGlobalNavigation();aziReduceRepeatedCopy();const observer=new MutationObserver(rs=>{if(rs.some(r=>r.addedNodes.length)){navigationIcons();iconActions()}});observer.observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
