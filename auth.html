@@ -221,11 +221,11 @@ $('authForm').addEventListener('submit',async e=>{
  try{
   let result;
   if(authMethod==='phone'){
-   const phone=$('phone').value.trim().replace(/[\\s()-]/g,'');
-   if(!/^\\+[1-9][0-9]{7,14}$/.test(phone))throw new Error('شماره موبایل را با + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
+   const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
+   if(!/^\+[1-9][0-9]{7,14}$/.test(phone))throw new Error('شماره موبایل را با + و کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
    if(phoneOtpSent){
     const token=$('phoneOtp').value.trim();
-    if(!/^\\d{4,8}$/.test(token))throw new Error('کد پیامکی معتبر را وارد کنید.');
+    if(!/^\d{4,8}$/.test(token))throw new Error('کد پیامکی معتبر را وارد کنید.');
     result=await client.auth.verifyOtp({phone,token,type:'sms'});
     if(result.error)throw result.error;
     if(result.data.session){$('logoutBtn').classList.remove('hidden');enterApp()}
