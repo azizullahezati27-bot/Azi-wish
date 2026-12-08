@@ -6,16 +6,16 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#071321",
-  "theme_color": "#071321",
+  "background_color": "#101722",
+  "theme_color": "#101722",
   "lang": "fa",
   "dir": "rtl",
   "icons": [
     {
-      "src": "./icon.svg?v=3",
+      "src": "./icon.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
