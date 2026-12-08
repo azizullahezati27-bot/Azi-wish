@@ -393,3 +393,18 @@ html[data-azi-theme="light"] .azi-settings-header a{background:#fff!important;co
  .azi-color-tools .azi-color-swatch{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important}
  .azi-color-title{font-size:9px!important}
 }
+
+
+/* Theme control lives inside the A drawer; menu position follows language direction. */
+#aziGlobalNav .azi-drawer-head .azi-theme-toggle.azi-menu-theme-toggle{
+ position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ z-index:auto!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;
+ margin-inline-start:auto!important;padding:8px!important;border-radius:12px!important;box-shadow:none!important;
+}
+#aziGlobalNav .azi-drawer-head .azi-menu-theme-toggle svg{width:19px;height:19px}
+#aziGlobalNav[data-dir="ltr"] .azi-monogram{left:10px!important;right:auto!important}
+#aziGlobalNav[data-dir="rtl"] .azi-monogram{right:10px!important;left:auto!important}
+@media(max-width:560px){
+ #aziGlobalNav[data-dir="ltr"] .azi-monogram{left:8px!important;right:auto!important}
+ #aziGlobalNav[data-dir="rtl"] .azi-monogram{right:8px!important;left:auto!important}
+}
