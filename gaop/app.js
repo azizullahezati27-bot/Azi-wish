@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const SUPABASE_URL = 'https://vwapnekvffclveogeqkm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UORFUZH0Su-B8Z0ORLAh6g_JJBv4K1Q';
 const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
-const state = { user:null, authMode:'login', pendingPhone:'', conversations:[], activeConversationId:null, activePeer:null, realtime:null, searchTimer:null };
+const state = { user:null, authMode:'login', pendingPhone:'', conversations:[], activeConversationId:null, activePeer:null, realtime:null, searchTimer:null, call:null, callRoom:null, callJoining:false, callMuted:false, callCamera:false };
 const toast = message => { const el=$('toast'); if(!el)return; el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2800); };
 function authMessage(message,isError=false){$('authMessage').textContent=message;$('authMessage').style.color=isError?'#e58d99':'var(--accent2)';}
 function setAuthMode(mode){state.authMode=mode;const signup=mode==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('authNameWrap').hidden=!signup;$('authTitle').textContent=signup?'ساخت حساب AZi Wish':'ورود به Gaop';$('authSubmit').textContent=signup?'ثبت‌نام':'ورود';$('authPassword').autocomplete=signup?'new-password':'current-password';authMessage(signup?'با ایمیل یا شماره تلفن و رمز عبور ثبت‌نام کنید.':'با اطلاعات حساب AZi Wish وارد شوید.');}
@@ -100,7 +100,7 @@ async function startDirectConversation(profile){
  }catch(error){toast('ایجاد گفت‌وگو ناموفق بود: '+error.message);}
 }
 function stopRealtime(){if(state.realtime&&client){client.removeChannel(state.realtime);state.realtime=null;}}
-function startRealtime(){if(!client||!state.user||state.realtime)return;state.realtime=client.channel('gaop-user-inbox').on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_messages'},payload=>{loadConversations();if(payload.new.conversation_id===state.activeConversationId)renderMessage(payload.new);}).on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_message_media'},payload=>{if(payload.new.conversation_id===state.activeConversationId)renderMedia(payload.new);loadConversations();}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')toast('اتصال زنده پیام‌ها قطع شد؛ اینترنت را بررسی کنید.');});}
+function startRealtime(){if(!client||!state.user||state.realtime)return;state.realtime=client.channel('gaop-user-inbox').on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_messages'},payload=>{loadConversations();if(payload.new.conversation_id===state.activeConversationId)renderMessage(payload.new);}).on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_message_media'},payload=>{if(payload.new.conversation_id===state.activeConversationId)renderMedia(payload.new);loadConversations();}).on('postgres_changes',{event:'*',schema:'public',table:'gaop_calls'},payload=>handleCallRealtime(payload)).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')toast('اتصال زنده پیام‌ها قطع شد؛ اینترنت را بررسی کنید.');});}
 function renderMessage(message){
  const area=$('messagesArea');if(area.querySelector('[data-message-id="'+message.id+'"]'))return;
  const node=document.createElement('div');node.className='message-bubble'+(message.sender_id===state.user.id?' mine':'');node.dataset.messageId=message.id;
@@ -177,12 +177,106 @@ async function toggleRecording(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('ضبط صدا در این مرورگر پشتیبانی نمی‌شود.');return;}
  try{recordStream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(recordStream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data);};recorder.onstop=async()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'});recordStream?.getTracks().forEach(t=>t.stop());if(blob.size){const audioFile=new File([blob],'voice-'+Date.now()+'.webm',{type:blob.type||'audio/webm'});await uploadMedia(audioFile,'audio');}};recorder.start();$('recordBtn').classList.add('recording');$('recordBtn').textContent='■';}catch(e){toast('دسترسی به میکروفون داده نشد.');}
 }
+
+function showCallOverlay(title,status,canAnswer=false){
+ $('callTitle').textContent=title;$('callStatus').textContent=status;$('callAccept').hidden=!canAnswer;
+ $('callCamera').hidden=state.call?.call_type!=='video';$('callOverlay').hidden=false;
+}
+function closeCallOverlay(){ $('callOverlay').hidden=true;$('callRemoteStage').innerHTML=''; }
+async function getCallPeerName(call){
+ const peerId=call.caller_id===state.user.id?call.callee_id:call.caller_id;
+ const {data}=await client.from('profiles').select('display_name,username').eq('id',peerId).maybeSingle();
+ return data?.display_name||data?.username||'مخاطب';
+}
+async function startGaopCall(type){
+ if(!state.user||!state.activeConversationId||!state.activePeer){toast('ابتدا یک گفت‌وگو را باز کنید.');return;}
+ if(state.call){toast('یک تماس در حال اجرا است.');return;}
+ const calleeId=state.conversations.find(c=>c.id===state.activeConversationId)?.peer?.id;
+ if(!calleeId){toast('شناسه مخاطب پیدا نشد؛ فهرست را تازه کنید.');return;}
+ try{
+  const {data,error}=await client.from('gaop_calls').insert({conversation_id:state.activeConversationId,caller_id:state.user.id,callee_id:calleeId,call_type:type,status:'ringing'}).select('*').single();
+  if(error)throw error;state.call=data;showCallOverlay(type==='video'?'تماس تصویری':'تماس صوتی','در حال زنگ‌زدن به '+(state.activePeer.display_name||state.activePeer.username)+'…');
+ }catch(error){toast('شروع تماس ناموفق بود: '+(error.message||'خطای نامشخص'));}
+}
+async function handleCallRealtime(payload){
+ const row=payload.new||payload.old;if(!row||!state.user)return;
+ if(row.caller_id!==state.user.id&&row.callee_id!==state.user.id)return;
+ if(payload.eventType==='INSERT'&&row.callee_id===state.user.id&&row.status==='ringing'&&!state.call){
+  state.call=row;const peer=await getCallPeerName(row);
+  showCallOverlay(row.call_type==='video'?'تماس تصویری ورودی':'تماس صوتی ورودی','تماس از '+peer,true);return;
+ }
+ if(!state.call||row.id!==state.call.id)return;
+ state.call={...state.call,...row};
+ if(row.status==='accepted'){ $('callAccept').hidden=true;$('callStatus').textContent='در حال اتصال امن…';await joinGaopCall();}
+ else if(['rejected','cancelled','ended','missed'].includes(row.status)){
+  toast(row.status==='rejected'?'تماس رد شد.':row.status==='missed'?'تماس بی‌پاسخ ماند.':'تماس پایان یافت.');
+  await cleanupGaopCall(false);
+ }
+}
+async function acceptGaopCall(){
+ if(!state.call)return;
+ const {error}=await client.from('gaop_calls').update({status:'accepted',accepted_at:new Date().toISOString()}).eq('id',state.call.id);
+ if(error){toast('پذیرفتن تماس ناموفق بود: '+error.message);return;}
+ state.call.status='accepted';$('callAccept').hidden=true;$('callStatus').textContent='در حال اتصال…';await joinGaopCall();
+}
+async function joinGaopCall(){
+ if(state.callJoining||!state.call||state.callRoom)return;
+ state.callJoining=true;
+ try{
+  if(!window.LivekitClient?.Room)throw new Error('کتابخانه LiveKit بارگذاری نشده است؛ صفحه را تازه کنید.');
+  const {data,error}=await client.functions.invoke('gaop-call-token',{body:{callId:state.call.id}});
+  if(error)throw error;
+  if(!data?.serverUrl||!data?.token)throw new Error(data?.error||'توکن تماس دریافت نشد.');
+  const room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+  state.callRoom=room;
+  room.on(LivekitClient.RoomEvent.TrackSubscribed,(track)=>{
+   const el=track.attach();el.dataset.callTrack='remote';
+   if(track.kind===LivekitClient.Track.Kind.Video){el.className='call-video';$('callRemoteStage').appendChild(el);}
+   else{$('callRemoteStage').appendChild(el);}
+  });
+  room.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
+  await room.connect(data.serverUrl,data.token);
+  if(state.call.call_type==='video'){
+   await room.localParticipant.setCameraEnabled(true);
+   state.callCamera=true;$('callCamera').textContent='دوربین خاموش';
+   const pub=[...room.localParticipant.videoTrackPublications.values()].find(x=>x.track);
+   if(pub?.track){const local=pub.track.attach();local.muted=true;local.className='call-video local';local.dataset.callTrack='local';$('callRemoteStage').appendChild(local);}
+  }
+  await room.localParticipant.setMicrophoneEnabled(true);
+  state.callMuted=false;$('callMute').textContent='بی‌صدا';
+  $('callStatus').textContent='تماس برقرار است';
+ }catch(error){toast('اتصال تماس ناموفق بود: '+(error.message||'خطای نامشخص'));await endGaopCall();}
+ finally{state.callJoining=false;}
+}
+async function toggleCallMute(){
+ if(!state.callRoom)return;
+ state.callMuted=!state.callMuted;await state.callRoom.localParticipant.setMicrophoneEnabled(!state.callMuted);
+ $('callMute').textContent=state.callMuted?'فعال‌سازی صدا':'بی‌صدا';
+}
+async function toggleCallCamera(){
+ if(!state.callRoom)return;
+ state.callCamera=!state.callCamera;await state.callRoom.localParticipant.setCameraEnabled(state.callCamera);
+ $('callCamera').textContent=state.callCamera?'دوربین خاموش':'روشن‌کردن دوربین';
+}
+async function cleanupGaopCall(clearRecord=true){
+ if(state.callRoom){try{await state.callRoom.disconnect();}catch{}state.callRoom=null;}
+ state.callJoining=false;state.callMuted=false;state.callCamera=false;closeCallOverlay();
+ if(clearRecord)state.call=null;
+}
+async function endGaopCall(){
+ const call=state.call;if(!call){await cleanupGaopCall();return;}
+ const nextStatus=call.status==='ringing'?(call.caller_id===state.user.id?'cancelled':'rejected'):'ended';
+ const {error}=await client.from('gaop_calls').update({status:nextStatus,ended_at:new Date().toISOString()}).eq('id',call.id);
+ if(error)toast('پایان تماس روی سرور ثبت نشد: '+error.message);
+ await cleanupGaopCall();
+}
+
 function shareLocation(){if(!navigator.geolocation){toast('موقعیت مکانی پشتیبانی نمی‌شود.');return;}navigator.geolocation.getCurrentPosition(pos=>{const url='https://maps.google.com/?q='+pos.coords.latitude.toFixed(5)+','+pos.coords.longitude.toFixed(5);$('messageInput').value=url;toast('پیوند موقعیت در کادر پیام قرار گرفت؛ برای ارسال دکمه ارسال را بزنید.');},()=>toast('دسترسی موقعیت رد شد یا دریافت موقعیت ممکن نشد.'),{enableHighAccuracy:true,timeout:12000});}
 function loadTheme(){const saved=localStorage.getItem('gaop-theme');document.body.classList.toggle('dark',saved==='dark');}
 $('loginTab').addEventListener('click',()=>setAuthMode('login'));$('signupTab').addEventListener('click',()=>setAuthMode('signup'));$('authSubmit').addEventListener('click',submitAuth);$('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth();});$('verifyOtpBtn').addEventListener('click',verifyPhoneOtp);
 $('accountBtn').addEventListener('click',async()=>{if(!client)return;await client.auth.signOut();showAuth();authMessage('از حساب خارج شدید.');});
 $('newChatBtn').addEventListener('click',openModal);$('startChatBtn').addEventListener('click',openModal);$('createChatBtn').addEventListener('click',searchPeople);$('newContactName').addEventListener('input',()=>{clearTimeout(state.searchTimer);state.searchTimer=setTimeout(searchPeople,450);});$('cancelModal').addEventListener('click',closeModal);$('modalClose').addEventListener('click',closeModal);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
-$('sendBtn').addEventListener('click',sendMessage);$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});$('fileBtn').addEventListener('click',()=>{$('fileInput').accept='image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.txt';$('fileInput').click();});$('imageBtn').addEventListener('click',()=>{$('fileInput').accept='image/*,video/*';$('fileInput').click();});$('fileInput').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';await uploadMedia(file);});$('recordBtn').addEventListener('click',toggleRecording);$('locationBtn').addEventListener('click',shareLocation);$('audioCallBtn').addEventListener('click',()=>toast('تماس صوتی تا اتصال سرور صدور توکن LiveKit فعال نیست.'));$('videoCallBtn').addEventListener('click',()=>toast('تماس تصویری تا اتصال سرور صدور توکن LiveKit فعال نیست.'));$('detailsBtn').addEventListener('click',()=>toast('شناسه مخاطب: @'+(state.activePeer?.username||'')));$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('gaop-theme',document.body.classList.contains('dark')?'dark':'light');});$('searchInput').addEventListener('input',renderContactList);
+$('sendBtn').addEventListener('click',sendMessage);$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});$('fileBtn').addEventListener('click',()=>{$('fileInput').accept='image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.txt';$('fileInput').click();});$('imageBtn').addEventListener('click',()=>{$('fileInput').accept='image/*,video/*';$('fileInput').click();});$('fileInput').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';await uploadMedia(file);});$('recordBtn').addEventListener('click',toggleRecording);$('locationBtn').addEventListener('click',shareLocation);$('audioCallBtn').addEventListener('click',()=>startGaopCall('audio'));$('videoCallBtn').addEventListener('click',()=>startGaopCall('video'));$('callAccept').addEventListener('click',acceptGaopCall);$('callMute').addEventListener('click',toggleCallMute);$('callCamera').addEventListener('click',toggleCallCamera);$('callEnd').addEventListener('click',endGaopCall);$('callClose').addEventListener('click',endGaopCall);$('detailsBtn').addEventListener('click',()=>toast('شناسه مخاطب: @'+(state.activePeer?.username||'')));$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('gaop-theme',document.body.classList.contains('dark')?'dark':'light');});$('searchInput').addEventListener('input',renderContactList);
 async function init(){
  loadTheme();if(!client){authMessage('اتصال Supabase در دسترس نیست.',true);return;}
  const {data:{session},error}=await client.auth.getSession();if(error){authMessage(error.message,true);return;}
