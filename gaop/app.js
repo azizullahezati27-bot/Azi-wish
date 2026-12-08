@@ -66,11 +66,27 @@ async function loadConversations(){
  if(a.error||b.error){toast('خواندن فهرست گفت‌وگوها ناموفق بود: '+(a.error||b.error).message);return;}
  const rows=[...(a.data||[]),...(b.data||[])];rows.sort((x,y)=>new Date(y.created_at)-new Date(x.created_at));
  if(!rows.length){state.conversations=[];renderContactList();return;}
- const peerIds=[...new Set(rows.map(r=>r.user_a===uid?r.user_b:r.user_a))];
+ // فقط گفت‌وگوهایی نمایش داده شوند که در آن‌ها پیام، فایل ارسالی یا تماس ثبت شده باشد.
+ const conversationIds=rows.map(r=>r.id);
+ const [messages,media,calls]=await Promise.all([
+  client.from('direct_messages').select('conversation_id').in('conversation_id',conversationIds).limit(1000),
+  client.from('direct_message_media').select('conversation_id').in('conversation_id',conversationIds).limit(1000),
+  client.from('gaop_calls').select('conversation_id').in('conversation_id',conversationIds).limit(1000)
+ ]);
+ const activityError=messages.error||media.error||calls.error;
+ if(activityError){toast('بررسی سابقه پیام و تماس ناموفق بود: '+activityError.message);return;}
+ const activeIds=new Set([
+  ...(messages.data||[]).map(x=>x.conversation_id),
+  ...(media.data||[]).map(x=>x.conversation_id),
+  ...(calls.data||[]).map(x=>x.conversation_id)
+ ]);
+ const activeRows=rows.filter(r=>activeIds.has(r.id));
+ if(!activeRows.length){state.conversations=[];renderContactList();return;}
+ const peerIds=[...new Set(activeRows.map(r=>r.user_a===uid?r.user_b:r.user_a))];
  const {data:profiles,error}=await client.from('profiles').select('id,username,display_name,avatar_url').in('id',peerIds);
  if(error){toast('دریافت مشخصات مخاطبین ناموفق بود: '+error.message);return;}
  const byId=new Map((profiles||[]).map(p=>[p.id,p]));
- state.conversations=rows.map(r=>({id:r.id,peer:byId.get(r.user_a===uid?r.user_b:r.user_a)})).filter(c=>c.peer);
+ state.conversations=activeRows.map(r=>({id:r.id,peer:byId.get(r.user_a===uid?r.user_b:r.user_a)})).filter(c=>c.peer);
  renderContactList();
 }
 async function searchPeople(){
