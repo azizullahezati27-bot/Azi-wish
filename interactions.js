@@ -32,7 +32,16 @@ function ensureIconButtonNames(root=document){
   const visible=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   let label=el.getAttribute('aria-label')||el.getAttribute('title')||el.dataset.actionLabel||el.dataset.tooltip||names[el.id]||'';
   if(!label&&!visible&&el.id)label=el.id.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').trim();
-  if(!visible&&label){el.setAttribute('aria-label',label);if(!el.getAttribute('title'))el.setAttribute('title',label)}
+  if(!visible&&label){
+   el.setAttribute('aria-label',label);
+   if(!el.getAttribute('title'))el.setAttribute('title',label);
+   if(!el.querySelector('.azi-control-label')){
+    const text=document.createElement('span');
+    text.className='azi-control-label';
+    text.textContent=label;
+    el.append(text);
+   }
+  }
   if(visible&&!el.getAttribute('aria-label')&&el.querySelector('svg,img'))el.setAttribute('aria-label',visible);
   if(el.getAttribute('aria-label')&&!el.getAttribute('title'))el.setAttribute('title',el.getAttribute('aria-label'));
   if(!visible&&!label){el.classList.add('azi-unlabeled-control');el.setAttribute('aria-label','گزینه بدون نام؛ نیازمند بررسی')}
@@ -91,7 +100,7 @@ function iconActions(root=document){
  });
 }
 
-function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px;color:#d6b56e;line-height:1}.azi-nav-icon svg{width:18px;height:18px;display:block}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
+function addIconStyles(){if(document.getElementById('azi-action-icon-styles'))return;const style=document.createElement('style');style.id='azi-action-icon-styles';style.textContent='.azi-icon-action{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 11px!important;border-radius:11px!important;position:relative}.azi-nav-icon{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px;color:#d6b56e;line-height:1}.azi-nav-icon svg{width:18px;height:18px;display:block}.azi-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.azi-action-text{display:inline!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font:inherit!important}.azi-control-label{display:inline-block!important;position:static!important;width:auto!important;height:auto!important;max-width:12em!important;overflow:visible!important;clip:auto!important;white-space:normal!important;font:inherit!important;font-size:.82em!important;line-height:1.25!important;font-weight:600!important}.azi-icon-action:focus-visible{outline:2px solid var(--azi-gold,#d6b56e)!important;outline-offset:3px}.azi-icon-action:disabled{opacity:.48;cursor:not-allowed}';document.head.append(style)}
 function navigationIcons(root=document){
  const rules=[
   [/خانه|بازگشت/,'⌂'],[/مخاطبین|تماس/,'♙'],[/دوستان|آشنایی/,'♧'],[/پیام‌رسان|پیام خصوصی|گفتگو/,'◌'],
