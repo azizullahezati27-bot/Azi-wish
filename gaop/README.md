@@ -23,3 +23,10 @@ AZi Gaop is a focused private-messaging web app. Its visual language is inspired
 
 ## Deployment
 The current app is served from `/Azi-wish/gaop/` in the AZi Wish repository. A successful UI deployment does not by itself verify every permission or cross-device workflow.
+
+
+## تماس صوتی و تصویری LiveKit
+- تماس با جدول `gaop_calls` و Realtime انجام می‌شود.
+- تابع `gaop-call-token` فقط برای اعضای تماس و پس از پذیرش تماس توکن صادر می‌کند.
+- کلیدهای `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` باید فقط در Supabase Edge Function Secrets باشند؛ هرگز در مرورگر یا GitHub قرار نگیرند.
+- تماس واقعی هنوز به آزمایش دو حساب/دو دستگاه و تأیید دسترسی میکروفون/دوربین نیاز دارد.
