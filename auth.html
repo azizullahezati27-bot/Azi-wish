@@ -218,6 +218,35 @@ button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(21
  .azi-auth-page{padding:18px 11px 34px!important}
  .azi-auth-page .brand-name{font-size:clamp(120px,35vw,154px)!important}
 }
+
+/* Gaop-style account card: remove method-choice buttons and use automatic email/phone detection. */
+.azi-auth-page{padding:22px 14px 34px!important;display:grid;place-items:center;min-height:100svh}
+.azi-auth-page .page{width:min(100%,460px);margin:0 auto;padding:24px 22px 20px;border:1px solid rgba(214,181,110,.28);border-radius:24px;background:linear-gradient(150deg,rgba(24,29,42,.97),rgba(16,19,29,.98));box-shadow:0 20px 65px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06)}
+.azi-auth-page .brand-head{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:0 0 20px!important;text-align:right}
+.azi-auth-page .brand-name{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;margin:0!important;border-radius:16px;background:linear-gradient(145deg,#f3dca5,#b78d42);color:#171923!important;-webkit-text-fill-color:#171923!important;font:700 34px/1 Georgia,serif!important;letter-spacing:0!important;text-shadow:0 5px 22px rgba(216,182,109,.2)!important}
+.azi-auth-page .brand-caption{margin:0!important;color:#f0d89e!important;font-size:17px!important;font-weight:700!important;letter-spacing:.5px!important;text-shadow:none!important}
+.azi-auth-page .magazine-page{margin:0!important;padding:20px 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.azi-auth-page .magazine-page:before{display:none!important}
+.azi-auth-page .magazine-page>h1{font-size:24px!important;color:#f5f6fa!important;text-align:right!important;margin:0 0 5px!important}
+.azi-auth-page .magazine-page>.muted{color:#9ba5b7!important;text-align:right!important;margin:4px 0 16px!important}
+.azi-auth-page .auth-mode-tabs{display:flex!important;gap:8px!important;margin:18px 0 16px!important}
+.azi-auth-page .auth-mode-tabs button{flex:1!important;min-height:43px!important;border:1px solid #30394b!important;border-radius:11px!important;background:transparent!important;color:#9ba5b7!important}
+.azi-auth-page .auth-mode-tabs button[aria-pressed=true]{background:#d8b66d18!important;border-color:#d8b66d!important;color:#f0d89e!important}
+.azi-auth-page .auth-method-tabs{display:none!important}
+.azi-auth-page #authForm{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.azi-auth-page #authForm label{display:block!important;margin:12px 0 5px!important;color:#b9c4d3!important;font-size:12px!important}
+.azi-auth-page #authForm input{width:100%!important;min-height:48px!important;margin:0 0 10px!important;padding:12px 13px!important;border:1px solid #30394b!important;border-radius:11px!important;background:#10131d!important;color:#f5f6fa!important;font:14px Tahoma,Arial,sans-serif!important}
+.azi-auth-page #authForm input::placeholder{color:#7f8a9d!important}
+.azi-auth-page #authForm input:focus{border-color:#d8b66d!important;outline:0!important;box-shadow:0 0 0 3px rgba(216,182,109,.12)!important}
+.azi-auth-page #phoneFields .muted{font-size:10px!important;color:#8994a6!important;text-align:right!important;margin:2px 0 10px!important}
+.azi-auth-page #submitBtn{width:100%!important;min-height:48px!important;margin:10px 0 0!important;border:1px solid #e4cb91!important;border-radius:12px!important;background:linear-gradient(110deg,#e9cf91,#c49b52)!important;color:#171923!important;font-weight:700!important}
+.azi-auth-page .auth-secondary-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin:10px 0!important}
+.azi-auth-page .auth-secondary-actions button,.azi-auth-page #logoutBtn{width:100%!important;min-height:42px!important;border:1px solid #30394b!important;background:#202637!important;color:#f5f6fa!important}
+.azi-auth-page #status,.azi-auth-page #configNotice{background:#101722!important;border:1px solid rgba(214,181,110,.24)!important;color:#c9d2df!important}
+.azi-auth-page .error{color:#ff9eae!important}.azi-auth-page .success{color:#b9dfc7!important}
+.azi-auth-page #switchAccountHint{border-color:rgba(214,181,110,.24)!important;color:#9ba5b7!important}
+.azi-auth-page .azi-color-dock{display:none!important}
+@media(max-width:480px){.azi-auth-page{padding:14px 11px!important}.azi-auth-page .page{padding:20px 17px 17px!important;border-radius:20px}.azi-auth-page .brand-head{padding-bottom:16px!important}.azi-auth-page .magazine-page{padding-top:15px!important}}
 </style>
 </head>
 <body class="azi-auth-page"><div class="page">
@@ -233,7 +262,7 @@ button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(21
 <div class="tabs auth-method-tabs" role="group" aria-label="روش ورود یا ثبت‌نام"><button id="emailMethodTab" type="button" aria-pressed="true">ایمیل</button><button id="phoneMethodTab" type="button" class="secondary" aria-pressed="false">شماره موبایل</button></div>
 <form id="authForm">
 <div id="emailFields">
-<div id="emailAddressField"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></div>
+<div id="emailAddressField"><label for="email">ایمیل یا شماره تلفن</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="ایمیل یا شماره با کد کشور +937..." required></div>
 <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ نویسه" minlength="8" required>
 </div>
 <div id="phoneFields" class="hidden">
@@ -420,6 +449,24 @@ $('logoutBtn').addEventListener('click',async()=>{
  if(error){message(error.message,'error');return}
  $('logoutBtn').classList.add('hidden');message('از حساب خارج شدید. حساب و اطلاعات شما حذف نشده است.','success');
 });
+})();
+</script><script>
+/* Hide the email/phone selector: infer the input method from the value prefix. */
+(function(){
+ const email=document.getElementById('email'),phone=document.getElementById('phone');
+ const emailTab=document.getElementById('emailMethodTab'),phoneTab=document.getElementById('phoneMethodTab');
+ if(!email||!phone||!emailTab||!phoneTab)return;
+ email.addEventListener('input',()=>{
+  const value=email.value.trim();
+  if(value.startsWith('+')){
+   phoneTab.click();phone.value=value;phone.focus();
+  }
+ });
+ phone.addEventListener('input',()=>{
+  if(phone.value.includes('@')){
+   const value=phone.value;emailTab.click();email.value=value;email.focus();
+  }
+ });
 })();
 </script><script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-auth-no-drawer-1"></script>
 </body></html>
