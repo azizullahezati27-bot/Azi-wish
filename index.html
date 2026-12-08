@@ -187,7 +187,21 @@ footer{border-color:#30232a18;color:#756b72}footer a{color:#d9365d}
 .notification-item a{color:#d9365d!important}
 @media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none!important}}
 
-</style></head>
+</style><style id="azi-home-brand-consistency">
+/* Keep the home screen aligned with the current silver/navy and pearl brand. */
+html[data-azi-theme="dark"] body:before,html[data-azi-theme="dark"] body:after,
+html[data-azi-theme="light"] body:before,html[data-azi-theme="light"] body:after{opacity:0!important}
+.brand{background:linear-gradient(115deg,#eef2f6 5%,#aeb8c5 48%,#f7f8fa 82%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.brand small{color:#b9c3cf!important}
+html[data-azi-theme="light"] .brand{background:linear-gradient(115deg,#596675 5%,#9aa5b2 48%,#4a5867 82%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html[data-azi-theme="light"] .brand small{color:#697483!important}
+nav{background:rgba(23,34,48,.92)!important;border-color:rgba(174,185,198,.28)!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+nav a{background:rgba(38,51,68,.82)!important;color:#edf1f5!important;border-color:rgba(184,195,207,.3)!important}
+html[data-azi-theme="light"] nav{background:rgba(255,255,255,.92)!important;border-color:rgba(120,133,148,.24)!important}
+html[data-azi-theme="light"] nav a{background:#fff!important;color:#344150!important;border-color:rgba(120,133,148,.28)!important}
+.section h2:before{color:var(--azi-theme-accent,#c5ccd5)!important}
+</style>
+</head>
 <body>
 <div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
 <header><div class="brand" aria-label="Azi Wish">Azi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p></header>
