@@ -52,3 +52,5 @@ body.dark .brand-mark,body.dark .welcome-logo{background:linear-gradient(145deg,
 .call-video.local{width:110px;max-height:145px;align-self:flex-end}
 .call-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
 .call-card>small{display:block;color:var(--muted);text-align:center;font-size:10px}
+
+.contacts-expanded{max-height:none!important}@media(max-width:760px){.sidebar.contacts-expanded{max-height:62dvh!important;min-height:280px}.sidebar.contacts-expanded .contact-list{min-height:130px}.sidebar.contacts-expanded .empty-contacts{min-height:130px}.sidebar.contacts-expanded .empty-contacts small{display:block}}
