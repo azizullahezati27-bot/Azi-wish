@@ -16,8 +16,8 @@ AZi Gaop is a focused private-messaging web app. Its visual language is inspired
 
 ## Not yet live / limitations
 - Audio/video calls: controls are placeholders until a secure LiveKit token endpoint and call signaling are deployed.
-- Audio playback-count deletion after three listens is not implemented.
-- Automatic deletion of expired Storage objects requires a scheduled cleanup process; metadata expiry alone does not remove the binary object.
+- Voice-message playback is counted by the server; after the third play, the metadata schedules expiry in two minutes.
+- Automatic deletion of expired Storage objects still requires a scheduled cleanup process; metadata expiry alone does not remove the binary object.
 - End-to-end encryption and push notifications are not implemented.
 - Test with two separate accounts before treating the app as production-ready.
 
