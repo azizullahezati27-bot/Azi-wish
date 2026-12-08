@@ -42,7 +42,7 @@ body.dark .brand-mark,body.dark .welcome-logo{background:linear-gradient(145deg,
 .media-download{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;background:var(--panel2);color:var(--accent);text-decoration:none;border:1px solid var(--line)}
 .media-bubble small{color:var(--muted)}
 
-.call-overlay{position:fixed;inset:0;z-index:30;background:#080d17c9;display:grid;place-items:center;padding:18px}
+.call-overlay[hidden]{display:none}.call-overlay{position:fixed;inset:0;z-index:30;background:#080d17c9;display:grid;place-items:center;padding:18px}
 .call-card{width:min(100%,560px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
 .call-card header{display:flex;align-items:center;justify-content:space-between}
 .call-card header button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:22px}
