@@ -372,3 +372,24 @@ html[data-azi-theme="light"] .azi-color-tools,html[data-azi-theme="light"] .azi-
 html[data-azi-theme="light"] .azi-settings-header p{color:#697483!important}
 html[data-azi-theme="dark"] .azi-settings-header a{background:#1b2837!important;color:#edf1f5!important;border-color:var(--azi-silver-line)!important}
 html[data-azi-theme="light"] .azi-settings-header a{background:#fff!important;color:#344150!important;border-color:#cbd2da!important}
+
+
+/* Six always-visible, independent brand-color swatches. */
+.azi-color-dock{position:fixed!important;z-index:1400!important;inset:auto 12px 12px auto!important;display:block!important;pointer-events:auto}
+.azi-color-tools{display:flex!important;align-items:center;justify-content:center;gap:7px!important;padding:7px 9px!important;border:1px solid var(--azi-outline,rgba(150,165,180,.35))!important;border-radius:14px!important;background:var(--azi-surface,rgba(25,37,52,.96))!important;color:var(--azi-text,#edf1f5)!important;box-shadow:0 5px 18px rgba(0,0,0,.12)!important}
+.azi-color-title{font:10px/1.2 Tahoma,Arial,sans-serif!important;white-space:nowrap!important;color:var(--azi-muted,#aebdcb)!important}
+.azi-color-tools .azi-color-swatch{display:block!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;padding:0!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.88)!important;outline:1px solid rgba(75,88,103,.48)!important;background:var(--swatch-color)!important;box-shadow:none!important;cursor:pointer}
+.azi-color-tools .azi-color-swatch[aria-pressed="true"]{outline:2px solid var(--azi-text,#edf1f5)!important;outline-offset:3px!important;transform:scale(1.04)}
+.azi-color-tools .azi-color-swatch:focus-visible,.azi-settings-color:focus-visible{outline:3px solid var(--azi-theme-accent,#c5ccd5)!important;outline-offset:4px!important}
+.azi-settings-color-compact{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:10px!important}
+.azi-settings-color-compact .azi-settings-color{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;min-width:64px!important;min-height:72px!important;padding:8px!important;background:var(--azi-surface-raised)!important;border:1px solid var(--azi-outline)!important;border-radius:12px!important}
+.azi-settings-color-compact .azi-settings-swatch{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;border-radius:50%!important;background:var(--swatch)!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 0 0 1px rgba(50,60,70,.28)!important}
+.azi-settings-color-compact .azi-settings-color-name{font:10px/1.3 Tahoma,Arial,sans-serif!important;white-space:nowrap!important;color:var(--azi-text)!important}
+.azi-settings-color-compact .azi-settings-check{position:absolute!important;inset:4px 4px auto auto!important;margin:0!important;font-size:11px!important}
+.azi-settings-color-compact .azi-settings-color[aria-pressed="true"]{border:2px solid var(--azi-theme-accent)!important}
+@media(max-width:560px){
+ .azi-color-dock{inset:auto 7px 7px auto!important}
+ .azi-color-tools{gap:6px!important;padding:6px 7px!important}
+ .azi-color-tools .azi-color-swatch{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important}
+ .azi-color-title{font-size:9px!important}
+}
