@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='aziwish-shell-20261208-7';
+const CACHE_NAME='aziwish-shell-20261208-8';
 const SHELL_ASSETS=[
  './','./index.html','./about.html','./notifications.html','./notification-badges.js','./auth.html','./contacts.html','./friends.html','./messages.html',
  './community.html','./culture.html','./market.html','./profile.html','./settings.html',
