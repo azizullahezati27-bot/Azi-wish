@@ -2,13 +2,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const SUPABASE_URL = 'https://vwapnekvffclveogeqkm.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UORFUZH0Su-B8Z0ORLAh6g_JJBv4K1Q';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_lrsWM95rZcWpuq1hN7a_wQ_pcQIObTV';
 const SHARED_AUTH_STORAGE_KEY = 'sb-vwapnekvffclveogeqkm-auth-token';
 const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { storageKey: SHARED_AUTH_STORAGE_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 const state = { user:null, authMode:'login', pendingPhone:'', conversations:[], activeConversationId:null, activePeer:null, realtime:null, searchTimer:null, call:null, callRoom:null, callJoining:false, callMuted:false, callCamera:false };
 const toast = message => { const el=$('toast'); if(!el)return; el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2800); };
 function authMessage(message,isError=false){$('authMessage').textContent=message;$('authMessage').style.color=isError?'#e58d99':'var(--accent2)';}
-function setAuthMode(mode){state.authMode=mode;const signup=mode==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('authNameWrap').hidden=!signup;$('authTitle').textContent=signup?'ساخت حساب AZi Wish':'ورود به Gaop';$('authSubmit').textContent=signup?'ثبت‌نام':'ورود';$('authPassword').autocomplete=signup?'new-password':'current-password';authMessage(signup?'با ایمیل یا شماره تلفن و رمز عبور ثبت‌نام کنید.':'با اطلاعات حساب AZi Wish وارد شوید.');}
+function setAuthMode(mode){state.authMode=mode;const signup=mode==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('authNameWrap').hidden=!signup;$('authTitle').textContent=signup?'ثبت‌نام فقط در برنامهٔ اصلی AZi انجام می‌شود':'ورود به AZi Messenger';$('authSubmit').textContent=signup?'ثبت‌نام':'ورود';$('authPassword').autocomplete=signup?'new-password':'current-password';authMessage(signup?'با ایمیل یا شماره تلفن و رمز عبور ثبت‌نام کنید.':'با ایمیل یا شماره و رمز عبور حساب اصلی AZi وارد شوید.');}
 function showApp(user){state.user=user;$('authScreen').hidden=true;document.querySelector('.app-shell').classList.remove('hidden');$('accountBtn').textContent=(user.user_metadata?.display_name||user.email||user.phone||'A').trim()[0].toUpperCase();loadTheme();startRealtime();}
 function showAuth(){state.user=null;state.activeConversationId=null;state.activePeer=null;stopRealtime();document.querySelector('.app-shell').classList.add('hidden');$('authScreen').hidden=false;}
 async function submitAuth(){
