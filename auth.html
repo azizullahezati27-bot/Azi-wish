@@ -209,7 +209,7 @@ button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(21
 <div class="tabs auth-method-tabs" role="group" aria-label="روش ورود یا ثبت‌نام"><button id="emailMethodTab" type="button" aria-pressed="true">ایمیل</button><button id="phoneMethodTab" type="button" class="secondary" aria-pressed="false">شماره موبایل</button></div>
 <form id="authForm">
 <div id="emailFields">
-<label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+<div id="emailAddressField"><label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></div>
 <label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ نویسه" minlength="8" required>
 </div>
 <div id="phoneFields" class="hidden">
@@ -270,7 +270,8 @@ function setMode(next){
  $('resendCountdown').classList.toggle('hidden',next!=='signup'||authMethod!=='email');
  $('emailFields').classList.toggle('hidden',authMethod!=='email');
  $('phoneFields').classList.toggle('hidden',authMethod!=='phone');
- $('email').required=authMethod==='email';
+ $('email').required=authMethod==='email'&&next!=='reset';
+ $('emailAddressField').classList.toggle('hidden',next==='reset');
  $('password').required=authMethod==='email';
  $('phone').required=authMethod==='phone';
  $('otpFields').classList.toggle('hidden',!phoneOtpSent);
