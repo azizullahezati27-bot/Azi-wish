@@ -133,6 +133,7 @@ function navigationIcons(root=document){
 }
 
 function aziGlobalNavigation(){
+ if(/\/auth\.html$/i.test(location.pathname))return;
  if(document.getElementById('aziGlobalNav'))return;
  const links=[
   ['خانه','./index.html','home'],['مخاطبین','./contacts.html','contacts'],['دوستان من و درخواست‌ها','./friends.html','friends'],['مخاطبین مسدودشده','./friends.html#blockedList','blocked'],['اطلاعات و حریم خصوصی دوستان','./friends.html#privacyFields','privacy'],['اعلان‌ها','./notifications.html','notifications'],['اشتراک‌گذاری AZi','./index.html#share','share'],
