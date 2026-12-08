@@ -1,20 +1,22 @@
-# AZi Wish Gaop
+# AZi Gaop
 
-Standalone communication app shell within the AZi Wish repository. It has its own entry point, styles, script, PWA manifest, icon and service worker.
+AZi Gaop is a focused private-messaging web app. Its visual language is inspired by the AZi virtual project: pearl-grey daylight surfaces, smoky-navy night mode, restrained steel-blue accents, soft borders and compact controls. It is a separate communication experience, not a copy of the AZi social feed.
 
-## Current state
+## Included in the current web build
 - Responsive RTL messaging interface.
-- Local draft bubbles; messages are not delivered or persisted remotely yet.
-- Browser microphone recording and local audio preview.
-- File selection and optional geolocation link generation.
-- Light/dark appearance preference.
-- Audio/video call controls are placeholders pending a secure LiveKit token endpoint.
+- Shared Supabase email/phone authentication flow (phone verification depends on SMS provider configuration).
+- Direct conversation lookup and creation through the configured Supabase RPC.
+- Conversation and message reads, text-message inserts, and realtime message notifications through Supabase.
+- Browser microphone recording with local audio preview only.
+- File/photo/video selection UI; remote upload is not implemented yet.
+- Location-link preparation through browser geolocation; the user must send the generated link.
+- AZi-inspired pearl light theme by default and smoky-navy dark theme.
 
-## Next integration work
-1. Confirm the intended Supabase Auth sharing model and approved account/session handoff.
-2. Define and apply database schema + Row Level Security for conversations, memberships, messages, attachments and call signaling.
-3. Add private Storage buckets and signed upload/download URLs.
-4. Deploy a server-side LiveKit token endpoint; never expose LiveKit API secret in browser code.
-5. Add push notifications, abuse reporting, blocking, retention controls and end-to-end security review.
+## Not yet live
+- Audio/video calls: controls are placeholders until a secure LiveKit token endpoint and call signaling are deployed.
+- File and media delivery: private Storage upload/download and access rules are still required.
+- Recorded audio is not uploaded or delivered to the other participant.
+- Push notifications and end-to-end encryption are not implemented.
 
-The app is served at /Azi-wish/gaop/ while the separate GitHub repository creation capability is unavailable in the connected GitHub actions. Move this folder into a dedicated AZi-Wish-Gaop repository when repository creation is available.
+## Deployment
+The current app is served from `/Azi-wish/gaop/` in the AZi Wish repository. A successful UI deployment does not by itself verify Supabase permissions, messaging delivery, calls, or media upload. Test with two separate accounts before treating it as production-ready.
