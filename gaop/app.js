@@ -210,7 +210,7 @@ async function handleCallRealtime(payload){
  if(row.status==='accepted'){ $('callAccept').hidden=true;$('callStatus').textContent='در حال اتصال امن…';await joinGaopCall();}
  else if(['rejected','cancelled','ended','missed'].includes(row.status)){
   toast(row.status==='rejected'?'تماس رد شد.':row.status==='missed'?'تماس بی‌پاسخ ماند.':'تماس پایان یافت.');
-  await cleanupGaopCall(false);
+  await cleanupGaopCall(true);
  }
 }
 async function acceptGaopCall(){
