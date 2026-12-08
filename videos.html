@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<meta name="description" content="AZi Wish؛ پلتفرم انتشار، تماشا و مدیریت ویدئوهای کاربران">
+<title>AZi Wish — ویدئو</title>
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#141d29;--panel2:#1a2635;--ink:#f3f5f8;--muted:#aab5c2;--line:#344253;--accent:#d7bd86;--accent2:#b18e54}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#26364b 0,transparent 48%),var(--bg);color:var(--ink);font:15px/1.8 Tahoma,Arial,sans-serif}
+a{color:var(--accent)}header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,calc((100% - 1080px)/2));background:#0b1018ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{font-size:26px;font-weight:800;letter-spacing:1px}.brand span{display:block;font-size:9px;letter-spacing:5px;color:var(--accent);line-height:1}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.nav-btn{border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:12px;background:var(--panel)}
+main{max-width:1080px;margin:auto;padding:18px 14px 60px}.hero,.panel{background:linear-gradient(145deg,#192536,#111a26);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 35px #0003}
+.hero h1{font-size:clamp(24px,5vw,38px);margin:4px 0;color:var(--accent)}.hero p,.muted,.help{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--accent)}
+h2{font-size:20px;margin:0 0 12px;color:var(--accent)}h3{margin:4px 0 8px}label{display:block;margin:10px 0 4px;color:#dbe2ea}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b1420;color:var(--ink);font:inherit}textarea{min-height:84px;resize:vertical}
+button,.action{border:1px solid #e1ca99;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#101722;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.action.secondary{background:#152235;border-color:var(--line);color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}
+#communityVideos,.user-videos-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.community-video-card,.user-video-card{min-width:0;background:#0c1622;border:1px solid var(--line);border-radius:15px;padding:12px;overflow:hidden}
+.community-video-player,.user-video-player{display:block;width:100%;max-height:70vh;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:11px}
+.community-video-meta,.user-video-meta,.community-video-counts{font-size:12px;color:var(--muted)}.community-video-description,.user-video-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.community-video-actions,.user-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.community-video-actions button,.user-video-actions button{flex:1}
+#userVideosStatus{min-height:26px;margin:10px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.empty-note{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(min-width:850px){.community-video-player,.user-video-player{max-height:650px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth-guard.js"></script>
+</head>
+<body>
+<header><div class="brand">AZi<span>VIDEO PLATFORM</span></div><nav aria-label="ناوبری"><a href="#feed">تماشای ویدئو</a><a href="#publish">انتشار ویدئو</a><a href="#my-library">ویدئوهای من</a><a href="./live.html">پخش زنده</a><a href="./profile.html">حساب من</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">AZi WISH · VIDEO FIRST</div><h1>ویدئوهای جهان شما</h1><p>ویدئو بسازید، منتشر کنید، تماشا شوید و مخاطبان خود را توسعه دهید. AZi Wish اکنون با تمرکز بر ویدئو طراحی شده است.</p><a class="action" href="#publish">＋ انتشار ویدئوی جدید</a></section>
+<section class="panel" id="feed"><div class="section-head"><h2>ویدئوهای تازه</h2><button class="secondary" id="refreshVideos" type="button">تازه‌سازی</button></div><p class="help">ویدئوهای عمومی کاربران واردشده در این بخش نمایش داده می‌شود.</p><div id="communityVideos" aria-live="polite"><div class="empty-note">در حال بارگذاری ویدئوها…</div></div></section>
+<section class="panel" id="publish"><h2>انتشار ویدئوی شما</h2><p class="help">قالب‌های MP4، WebM و MOV؛ حداکثر حجم فعلی هر فایل ۵۰ مگابایت. برای فایل بزرگ‌تر باید محدودیت Storage و آپلود مرحله‌ای سرور افزایش یابد.</p>
+<label for="userVideoFile">انتخاب فایل ویدئویی</label><input id="userVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<label for="userVideoTitle">عنوان ویدئو</label><input id="userVideoTitle" type="text" maxlength="120" placeholder="عنوان ویدئو">
+<label for="userVideoDescription">توضیح ویدئو (اختیاری)</label><textarea id="userVideoDescription" maxlength="1000" placeholder="درباره ویدئو بنویسید…"></textarea>
+<label for="userVideoVisibility">نحوه انتشار</label><select id="userVideoVisibility"><option value="public">عمومی برای اعضای واردشده</option><option value="private">خصوصی — فقط خودم</option></select>
+<button id="publishUserVideo" type="button">بارگذاری و نشر ویدئو</button><p id="userVideosStatus" class="help" role="status" aria-live="polite">ویدئوی خود را انتخاب کنید تا منتشر یا خصوصی ذخیره شود.</p>
+</section>
+<section class="panel" id="my-library"><h2>کتابخانه ویدئوهای من</h2><p class="help">ویدئوهای خود را پخش، دانلود، اشتراک‌گذاری یا حذف کنید.</p><div id="userVideosList" class="user-videos-list" aria-live="polite"><div class="empty-note">در حال بارگذاری کتابخانه…</div></div></section>
+<section class="panel"><h2>پخش زنده</h2><p class="help">استودیوی پخش زندهٔ AZi Wish از مسیر جداگانه در دسترس است.</p><a class="action secondary" href="./live.html">رفتن به استودیوی پخش زنده</a></section>
+</main><footer>AZi Wish · پلتفرم ویدئویی کاربران</footer>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
+<script src="./community-videos.js?v=20261209-video-platform-1"></script>
+<script src="./profile-videos.js?v=20261209-video-platform-1"></script>
+<script>
+document.getElementById('refreshVideos').addEventListener('click',()=>location.reload());
+</script>
+</body></html>
