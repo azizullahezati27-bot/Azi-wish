@@ -153,22 +153,64 @@ button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(21
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
-  <link rel="stylesheet" href="./interactions.css?v=20261207-10">
+  <link rel="stylesheet" href="./interactions.css?v=20261208-auth-layout-1">
+<style id="azi-auth-layout">
+.azi-auth-page{padding:76px 16px 42px!important}
+.azi-auth-page .page{width:min(100%,560px);margin:0 auto}
+.azi-auth-page .brand-head{padding:4px 12px 16px;text-align:center}
+.azi-auth-page .brand-name{font-size:clamp(84px,23vw,118px)!important;line-height:.88!important;letter-spacing:-4px!important;margin:0 auto 4px}
+.azi-auth-page .brand-caption{margin:2px 0 0;font-size:12px;letter-spacing:2px}
+.azi-auth-page .magazine-page{padding:24px clamp(16px,4vw,26px);border-radius:20px}
+.azi-auth-page .magazine-page>h1{font-size:23px;margin-bottom:4px}
+.azi-auth-page .magazine-page>.muted{margin:4px 0 18px}
+.azi-auth-page .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.azi-auth-page .tabs button{width:100%;min-width:0;min-height:48px;margin:0;padding:9px 8px;font-size:13px;line-height:1.5;white-space:normal}
+.azi-auth-page .tabs button[aria-pressed=true]{background:linear-gradient(135deg,#d6b56e,#9d7941)!important;color:#101b27!important;border-color:#e4cb91!important}
+.azi-auth-page .auth-method-tabs{margin-top:8px;padding:10px;border:1px solid rgba(214,181,110,.22);border-radius:15px;background:rgba(5,20,34,.25)}
+.azi-auth-page #authForm{margin-top:14px;padding:16px;border:1px solid rgba(204,224,244,.24);border-radius:15px;background:rgba(4,17,29,.24)}
+.azi-auth-page #authForm label{display:block;margin:7px 0 3px;font-size:13px;font-weight:600}
+.azi-auth-page #authForm input{margin:5px 0 13px;min-height:49px}
+.azi-auth-page #submitBtn{width:100%;min-height:50px;margin:8px 0 0;font-size:15px}
+.azi-auth-page .auth-secondary-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:11px 0}
+.azi-auth-page .auth-secondary-actions button,.azi-auth-page #logoutBtn{width:100%;min-height:43px;margin:0}
+.azi-auth-page #status{margin:12px 0;line-height:1.9}
+.azi-auth-page #switchAccountHint{padding:9px 11px;border:1px dashed rgba(214,181,110,.28);border-radius:11px;text-align:right;font-size:12px}
+.azi-auth-page .azi-monogram{top:12px!important;right:12px!important;left:auto!important;width:44px!important;height:44px!important;z-index:1204}
+.azi-auth-page .azi-drawer{left:auto!important;right:0!important;transform:translateX(105%)!important;border-right:0!important;border-left:1px solid rgba(214,181,110,.38)!important}
+.azi-auth-page.azi-menu-open .azi-drawer{transform:translateX(0)!important}
+.azi-auth-page .azi-nav-backdrop{z-index:1201}
+.azi-auth-page .azi-color-dock{inset:auto 10px 10px auto!important;z-index:1190}
+.azi-auth-page .azi-theme-toggle{position:fixed;top:12px;left:12px;z-index:1100}
+.azi-auth-page :is(button,a,input):focus-visible{outline:3px solid rgba(214,181,110,.7)!important;outline-offset:3px}
+.azi-auth-page button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:480px){
+ .azi-auth-page{padding:64px 11px 34px!important}
+ .azi-auth-page .brand-head{padding-bottom:12px}
+ .azi-auth-page .brand-name{font-size:clamp(78px,22vw,104px)!important}
+ .azi-auth-page .magazine-page{padding:19px 13px}
+ .azi-auth-page #authForm{padding:12px}
+ .azi-auth-page .tabs{gap:7px}
+ .azi-auth-page .tabs button{font-size:12px}
+ .azi-auth-page .azi-monogram{top:9px!important;right:9px!important}
+ .azi-auth-page .azi-theme-toggle{top:9px!important;left:9px!important}
+}
+</style>
 </head>
-<body><div class="page">
+<body class="azi-auth-page"><div class="page">
 <header class="brand-head" aria-label="AZi Wish">
-  <div class="brand-name" aria-label="AZi Wish">A</div>
+  <div class="brand-name" aria-label="لوگوی AZi Wish">A</div>
+  <p class="brand-caption">AZi Wish</p>
 </header>
 <main class="magazine-page">
 <h1>صفحه شخصی شما</h1>
 <p class="muted">به فضای شخصی AZi Wish وارد شوید یا حساب تازه بسازید.</p>
 <div id="configNotice" class="notice hidden">اتصال سرویس هنوز تنظیم نشده است. فایل supabase-config.js را با Project URL و کلید عمومی anon/publishable پروژهٔ Supabase تکمیل کنید. هرگز کلید service_role را در مرورگر قرار ندهید.</div>
-<div class="tabs"><button id="loginTab" type="button">ورود</button><button id="signupTab" type="button" class="secondary">ثبت‌نام</button></div>
-<div class="tabs" aria-label="روش ورود"><button id="emailMethodTab" type="button">ورود با ایمیل</button><button id="phoneMethodTab" type="button" class="secondary">ورود با موبایل</button></div>
+<div class="tabs auth-mode-tabs" role="group" aria-label="نوع عملیات حساب"><button id="loginTab" type="button" aria-pressed="true">ورود به حساب</button><button id="signupTab" type="button" class="secondary" aria-pressed="false">ساخت حساب جدید</button></div>
+<div class="tabs auth-method-tabs" role="group" aria-label="روش ورود یا ثبت‌نام"><button id="emailMethodTab" type="button" aria-pressed="true">ایمیل</button><button id="phoneMethodTab" type="button" class="secondary" aria-pressed="false">شماره موبایل</button></div>
 <form id="authForm">
 <div id="emailFields">
-<label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254" required>
-<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+<label for="email">آدرس ایمیل</label><input id="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="حداقل ۸ نویسه" minlength="8" required>
 </div>
 <div id="phoneFields" class="hidden">
 <label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" maxlength="16">
@@ -177,11 +219,13 @@ button.secondary{background:rgba(10,28,46,.9);color:#edf2f8;border-color:rgba(21
 </div>
 <button id="submitBtn" type="submit">ورود</button>
 </form>
-<button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
+<div class="auth-secondary-actions" aria-label="عملیات کمکی حساب">
+<button id="resetBtn" type="button" class="secondary">بازیابی رمز عبور</button>
 <button id="resendConfirmBtn" type="button" class="secondary hidden" disabled>ارسال دوباره ایمیل تأیید</button>
+</div>
 <p id="resendCountdown" class="muted hidden" aria-live="polite"></p>
 <div id="status" class="notice hidden" role="status" aria-live="polite"></div>
-<p id="switchAccountHint" class="muted">برای تغییر حساب، ایمیل و رمز حساب دیگر را وارد کنید؛ نیازی به بستن برنامه نیست.</p>
+<p id="switchAccountHint" class="muted">برای تغییر حساب، مشخصات حساب دیگر را وارد کنید.</p>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
 </main>
 
@@ -218,6 +262,8 @@ function setMode(next){
  $('submitBtn').textContent=authMethod==='phone'?(phoneOtpSent?'تأیید کد و ورود':'ارسال کد پیامکی'):next==='signup'?'ثبت‌نام و ارسال پیوند تأیید ایمیل':next==='reset'?'ثبت رمز جدید':'ورود';
  $('loginTab').className=next==='login'?'':'secondary';
  $('signupTab').className=next==='signup'?'':'secondary';
+ $('loginTab').setAttribute('aria-pressed',String(next==='login'));
+ $('signupTab').setAttribute('aria-pressed',String(next==='signup'));
  $('password').autocomplete=next==='login'?'current-password':'new-password';
  $('resetBtn').classList.toggle('hidden',next!=='login'||authMethod!=='email');
  $('resendConfirmBtn').classList.toggle('hidden',next!=='signup'||authMethod!=='email');
@@ -230,6 +276,8 @@ function setMode(next){
  $('otpFields').classList.toggle('hidden',!phoneOtpSent);
  $('emailMethodTab').className=authMethod==='email'?'':'secondary';
  $('phoneMethodTab').className=authMethod==='phone'?'':'secondary';
+ $('emailMethodTab').setAttribute('aria-pressed',String(authMethod==='email'));
+ $('phoneMethodTab').setAttribute('aria-pressed',String(authMethod==='phone'));
  $('password').value='';
  renderCooldown();
 }
