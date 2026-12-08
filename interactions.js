@@ -148,7 +148,16 @@ function aziGlobalNavigation(){
  const quickItems=[['خانه','./index.html','home'],['مخاطبین','./contacts.html','contacts'],['دوستان','./friends.html','friends'],['اعلان‌ها','./notifications.html','notifications'],['پیام و تماس','./communication.html','calls'],['صفحه شخصی من','./profile.html','profile'],['اشتراک‌گذاری','./index.html#share','share'],['درباره','./about.html','help']];
  quickItems.forEach(([label,url,key])=>{const a=document.createElement('a');a.href=url;a.className='azi-quick-link';a.setAttribute('aria-label',label);a.title=label;a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[key]||icons.help)+'</svg><span class="azi-quick-label">'+label+'</span>'; if(location.pathname.endsWith(url.replace('./','/')))a.setAttribute('aria-current','page');quick.append(a)});
  const pageHeader=document.querySelector('header.top,body>header,main>header');if(pageHeader)pageHeader.insertAdjacentElement('afterend',quick);else document.body.insertBefore(quick,document.body.firstChild);
- document.body.append(root);const drawer=root.querySelector('.azi-drawer');const sloganList=['یک جهان، هزاران امکان','دوستی، فرهنگ و دانایی؛ فراتر از مرزها','با هم می‌سازیم، با هم می‌درخشیم','جایی برای اندیشه، مهر و همدلی','پیوند دل‌ها، گسترش رویاها','AZi Wish؛ صدای همبستگی شما','هر نگاه، یک داستان؛ هر دوستی، یک جهان','با احترام، با خلاقیت، با هم'];let sloganIndex=-1;const slogan=drawer.querySelector('.azi-brand-slogan');const search=root.querySelector('.azi-menu-search');
+ document.body.append(root);
+ const themeToggle=document.querySelector('.azi-theme-toggle');
+ const drawerHead=root.querySelector('.azi-drawer-head');
+ if(themeToggle&&drawerHead){themeToggle.classList.add('azi-menu-theme-toggle');drawerHead.insertBefore(themeToggle,drawerHead.querySelector('.azi-drawer-close'));}
+ const syncMenuDirection=()=>{const dir=document.documentElement.dir||(/^en|^uz|^tr|^ru|^fr|^es|^pt|^de|^it|^ja|^ko|^id|^sw|^zh/i.test(document.documentElement.lang)?'ltr':'rtl');root.dataset.dir=dir==='ltr'?'ltr':'rtl';};
+ syncMenuDirection();
+ const menuDirectionObserver=new MutationObserver(syncMenuDirection);
+ menuDirectionObserver.observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
+ window.addEventListener('azi-language-changed',syncMenuDirection);
+ const drawer=root.querySelector('.azi-drawer');const sloganList=['یک جهان، هزاران امکان','دوستی، فرهنگ و دانایی؛ فراتر از مرزها','با هم می‌سازیم، با هم می‌درخشیم','جایی برای اندیشه، مهر و همدلی','پیوند دل‌ها، گسترش رویاها','AZi Wish؛ صدای همبستگی شما','هر نگاه، یک داستان؛ هر دوستی، یک جهان','با احترام، با خلاقیت، با هم'];let sloganIndex=-1;const slogan=drawer.querySelector('.azi-brand-slogan');const search=root.querySelector('.azi-menu-search');
  const toggle=root.querySelector('.azi-monogram'),backdrop=root.querySelector('.azi-nav-backdrop');
  const close=()=>{root.classList.remove('azi-menu-open');toggle.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true')};
  const open=()=>{root.classList.add('azi-menu-open');toggle.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false');sloganIndex=(sloganIndex+1)%sloganList.length;slogan.textContent=sloganList[sloganIndex];search.value='';filterMenu('');};
