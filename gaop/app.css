@@ -7,3 +7,29 @@
 body.light .auth-screen{background:radial-gradient(ellipse at 15% 0,#f5e8ce 0,transparent 42%),var(--bg)}body.light .auth-card{background:linear-gradient(150deg,#fff,#f7f8fb)}body.light .auth-label input{background:#f5f6f9;color:var(--text)}
 
 .contact-results{max-height:230px;overflow:auto;margin-top:8px;color:var(--muted);font-size:12px}.contact-results:empty{display:none}.contact-result.active{background:#d8b66d18!important;color:var(--accent2)!important}.contact-result:hover{background:#d8b66d12!important}.contact-results button{font:12px Tahoma}
+
+/* AZi Virtual visual identity: pearl daylight + smoky navy night */
+:root{color-scheme:light;--bg:#f3f5f7;--panel:#ffffff;--panel2:#edf1f5;--line:#e4e9ee;--text:#202b38;--muted:#778493;--accent:#536b83;--accent2:#344b62;--bubble:#edf1f5;--shadow:0 12px 34px #1d30400b}
+body{background:var(--bg);color:var(--text)}
+.sidebar, .chat-panel{background:var(--panel);border-color:var(--line)}
+.brand-mark,.welcome-logo{background:linear-gradient(145deg,#cbd5df,#8498ad);color:#fff;box-shadow:0 5px 22px #536b8322}
+.primary-btn{background:#344b62;color:#fff}.secondary-btn{background:var(--soft,var(--panel2));color:var(--text);border-color:var(--line)}
+.icon-btn,.tool-btn,.avatar{background:var(--panel2);color:var(--text);border-color:var(--line)}
+.avatar{background:linear-gradient(135deg,#cbd5df,#8498ad);color:#fff}
+.search,.composer,.modal input,.auth-label input{background:var(--panel2);color:var(--text)}
+.filter.active{background:#536b8314;color:var(--accent);border-color:#93a7ba}
+.message-bubble.mine{background:#d7e0e8;border-color:#c3d0dc;color:#202b38}
+.notice{background:#536b830d;border-color:#cbd5df;color:#657486}
+.welcome-logo{border-radius:50%;font-family:Tahoma,Arial,sans-serif}
+.auth-card{background:linear-gradient(150deg,#fff,#f7f8fb)}
+.auth-screen{background:radial-gradient(ellipse at 15% 0,#e7edf2 0,transparent 42%),var(--bg)}
+.auth-label input:focus,.search:focus-within{border-color:#93a7ba}
+body.dark{color-scheme:dark;--bg:#111923;--panel:#1a2633;--panel2:#253342;--line:#2c3947;--text:#edf2f7;--muted:#a0adba;--accent:#a9bacb;--accent2:#34485c;--bubble:#253342;--shadow:0 12px 34px #0003;background:radial-gradient(ellipse at 12% 0,#243446 0,transparent 38%),var(--bg)}
+body.dark .sidebar,body.dark .chat-panel{background:linear-gradient(150deg,#1a2633,#17222e)}
+body.dark .auth-screen{background:radial-gradient(ellipse at 15% 0,#243446 0,transparent 42%),var(--bg)}
+body.dark .auth-card{background:linear-gradient(150deg,#1a2633,#202f3d)}
+body.dark .search,body.dark .composer,body.dark .modal input,body.dark .auth-label input{background:#111923;color:var(--text)}
+body.dark .message-bubble.mine{background:#34485c;border-color:#52687e;color:#edf2f7}
+body.dark .notice{background:#a9bacb12;border-color:#52687e;color:#c2cfda}
+body.dark .primary-btn{background:#a9bacb;color:#111923}
+body.dark .brand-mark,body.dark .welcome-logo{background:linear-gradient(145deg,#dbe4ec,#879caf);color:#17222e}
