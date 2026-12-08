@@ -111,7 +111,7 @@ async function loadMessages(conversationId){
  const area=$('messagesArea');area.innerHTML='<div class="date-pill">گفت‌وگو</div>';
  const [messages,media]=await Promise.all([
   client.from('direct_messages').select('id,conversation_id,sender_id,body,created_at,deleted_for_everyone_at').eq('conversation_id',conversationId).order('created_at',{ascending:false}).limit(200),
-  client.from('direct_message_media').select('id,conversation_id,sender_id,media_kind,object_path,original_name,content_type,byte_size,created_at,delete_after').eq('conversation_id',conversationId).order('created_at',{ascending:false}).limit(100)
+  client.from('direct_message_media').select('id,conversation_id,sender_id,media_kind,object_path,original_name,content_type,byte_size,play_count,created_at,delete_after').eq('conversation_id',conversationId).order('created_at',{ascending:false}).limit(100)
  ]);
  if(messages.error){toast('دریافت پیام‌ها ناموفق بود: '+messages.error.message);return;}
  if(media.error){toast('دریافت پیوست‌ها ناموفق بود: '+media.error.message);}
@@ -166,7 +166,7 @@ async function renderMedia(row){
  const url=data.signedUrl;
  if(row.media_kind==='image'){const img=document.createElement('img');img.src=url;img.alt=row.original_name||'تصویر';img.loading='lazy';img.className='chat-media';node.appendChild(img);}
  else if(row.media_kind==='video'){const video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.className='chat-media';node.appendChild(video);}
- else if(row.media_kind==='audio'){const audio=document.createElement('audio');audio.src=url;audio.controls=true;audio.preload='metadata';node.appendChild(audio);}
+ else if(row.media_kind==='audio'){const audio=document.createElement('audio');audio.src=url;audio.controls=true;audio.preload='metadata';let counted=false;audio.addEventListener('play',async()=>{if(counted)return;counted=true;audio.pause();try{const {data,error}=await client.rpc('register_direct_media_play',{target_media:row.id});if(error)throw error;const result=Array.isArray(data)?data[0]:data;meta.textContent='پخش '+result.plays+' از ۳'+(result.plays>=3?' · این صوت پس از دو دقیقه منقضی می‌شود':'');audio.play().catch(()=>{});}catch(error){counted=false;audio.pause();toast(error.message||'ثبت پخش صوت ناموفق بود.');}}, {once:false});node.appendChild(audio);}
  else{const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='دریافت سند';link.className='media-download';node.appendChild(link);}
  const meta=document.createElement('small');meta.textContent=(row.byte_size/1024/1024).toFixed(2)+' MB'+(row.delete_after?' · حذف خودکار پس از ۱۲ ساعت':'');node.appendChild(meta);
  area.appendChild(node);area.scrollTop=area.scrollHeight;
