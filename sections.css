@@ -35,3 +35,7 @@ footer{color:var(--azi-muted)!important}
 hr{border:0;border-top:1px solid var(--azi-line)}
 :focus-visible{outline:2px solid #91a0ff!important;outline-offset:3px}
 @media(max-width:680px){.shell,main{padding:10px 11px 46px}.brand{font-size:22px!important}.brand:before{width:32px;height:32px;font-size:22px}header,.top{padding:10px 12px!important;flex-wrap:wrap}.section-nav,nav{overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;scrollbar-width:none}.section-nav a,nav a{flex:0 0 auto}.hero,.panel,.tile{border-radius:17px!important}.hero{min-height:150px}}
+
+/* Minimal primary navigation: keep the creator platform focused */
+.brand small{display:none!important}
+.section-nav a[href*="contacts.html"],.section-nav a[href*="friends.html"],.section-nav a[href*="messages.html"],.section-nav a[href*="communication.html"],.section-nav a[href*="culture.html"],.section-nav a[href*="students.html"],.section-nav a[href*="market.html"],.section-nav a[href*="voice-rooms.html"],.section-nav a[href*="notifications.html"],.section-nav a[href*="settings.html"],.section-nav a[href*="about.html"],.section-nav a[href*="help.html"],.section-nav a[href*="location.html"],.section-nav a[href*="privacy.html"],.section-nav a[href*="terms.html"]{display:none!important}
