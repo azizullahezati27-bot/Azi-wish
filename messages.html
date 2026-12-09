@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071321">
-<meta name="description" content="پیام‌رسان خصوصی AZi Wish">
-<title>پیام‌رسان | AZi Wish</title>
-<link rel="stylesheet" href="./sections.css">
+<meta name="description" content="پیام‌رسان خصوصی AZi">
+<title>پیام‌رسان | AZi</title>
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 <style>
 :root{--ink:#edf2f8;--muted:#aab8c8;--line:rgba(205,224,242,.28)}
 body{color:var(--ink)}
@@ -37,7 +37,7 @@ video{background:#000}
 <script src="./supabase-config.js"></script>
 <script src="./auth-guard.js"></script>
 <link rel="stylesheet" href="./interactions.css?v=20261207-10">
-<link rel="stylesheet" href="./sections.css?v=20261209">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 </head>
 <body>
 <div class="shell">
@@ -47,20 +47,20 @@ video{background:#000}
 <a href="./profile.html#myPhotos">عکس‌های من</a><a href="./live.html">پخش زنده</a></nav>
 <section class="hero">
 <div class="kicker">PRIVATE MESSENGER</div>
-<h1>پیام‌رسان خصوصی AZi Wish</h1>
+<h1>پیام‌رسان خصوصی AZi</h1>
 
 <p id="connectionStatus" class="note" aria-live="polite">در حال اتصال به حساب…</p>
 <p id="dmStatus" class="note" aria-live="polite">برای استفاده از پیام‌رسان وارد حساب شوید.</p>
 </section>
 <section class="panel messenger-panel" id="textSharePanel">
  <h2>اشتراک نوشته، جمله و کلمه</h2>
- <p class="notice">از حساب خودتان برای یک مخاطب، چند مخاطب انتخابی یا همهٔ کاربران AZi Wish بفرستید. این اشتراک فقط داخل برنامه نمایش داده می‌شود.</p>
+ <p class="notice">از حساب خودتان برای یک مخاطب، چند مخاطب انتخابی یا همهٔ کاربران AZi بفرستید. این اشتراک فقط داخل برنامه نمایش داده می‌شود.</p>
  <label for="shareTitle">عنوان (اختیاری)</label>
  <input id="shareTitle" maxlength="120" placeholder="عنوان نوشته">
  <label for="shareBody">متن، جمله یا کلمه</label>
  <textarea id="shareBody" maxlength="3000" placeholder="متن مورد نظر خود را بنویسید…" rows="4"></textarea>
  <label for="shareScope">مخاطبان</label>
- <select id="shareScope"><option value="selected">یک نفر یا چند مخاطب انتخابی</option><option value="all">همهٔ کاربران AZi Wish</option></select>
+ <select id="shareScope"><option value="selected">یک نفر یا چند مخاطب انتخابی</option><option value="all">همهٔ کاربران AZi</option></select>
  <div id="shareRecipientWrap"><label for="shareRecipients">انتخاب مخاطبان (برای چند نفر، چند مورد را انتخاب کنید)</label><select id="shareRecipients" multiple size="5" aria-describedby="shareRecipientHelp"></select></div>
  <button id="sendTextShare" type="button">اشتراک‌گذاری از حساب من</button>
  <p id="shareStatus" class="notice" aria-live="polite">برای اشتراک‌گذاری وارد حساب شوید.</p>
@@ -95,7 +95,7 @@ video{background:#000}
  </div></div>
 <a class="outline" href="./settings.html" aria-label="تنظیمات پیام و صدا" title="تنظیمات پیام و صدا">⚙</a><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
 
-<footer class="note">AZi Wish © 2026 · <a href="./privacy.html">حریم خصوصی</a> · <a href="./terms.html">شرایط استفاده</a></footer>
+<footer class="note">AZi © 2026 · <a href="./privacy.html">حریم خصوصی</a> · <a href="./terms.html">شرایط استفاده</a></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
