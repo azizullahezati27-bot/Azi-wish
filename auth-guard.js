@@ -2,7 +2,10 @@
   'use strict';
 
   var current = location.pathname + location.search + location.hash;
-  var target = './auth.html?next=' + encodeURIComponent(current);
+  var parts = location.pathname.split('/').filter(Boolean);
+  var marker = parts.indexOf('Azi-wish');
+  var appBase = marker >= 0 ? '/' + parts.slice(0, marker + 1).join('/') + '/' : location.pathname.replace(/[^/]*$/, '');
+  var target = appBase + 'auth.html?next=' + encodeURIComponent(current);
 
   function deny() {
     // Always release the startup screen before redirecting. If navigation is slow,
