@@ -33,5 +33,5 @@ card.addEventListener('click',async()=>{if(!item.read_at)await db.from('azi_noti
 async function init(){if(!window.supabase||!cfg?.url||!cfg?.anonKey){$('status').textContent='اتصال برنامه تنظیم نشده است.';return}db=window.AZI_SUPABASE_CLIENT||window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.AZI_SUPABASE_CLIENT=db;const {data,error}=await db.auth.getUser();if(error||!data.user){$('status').textContent='برای دیدن اعلان‌ها وارد حساب شوید.';return}uid=data.user.id;await load();channel=db.channel('azi-notifications-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'azi_notifications',filter:'recipient_id=eq.'+uid},load).subscribe()}
 $('refresh').addEventListener('click',()=>{if(db)load()});$('markAll').addEventListener('click',async()=>{const {error}=await db.from('azi_notifications').update({read_at:new Date().toISOString()}).eq('recipient_id',uid).is('read_at',null);if(error)$('status').textContent='به‌روزرسانی انجام نشد.';else load()});window.addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel)});init();
 })();
-</script><script src="./interactions.js?v=20261208-activity"></script>
+</script><script src="./interactions.js?v=20261209-3"></script>
 </body></html>
