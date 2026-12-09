@@ -57,3 +57,14 @@ body.azi-auth-page,body:has(.auth-layout){background:#090b14;color:#f3f5ff;font-
 @media(max-width:950px){.auth-layout{grid-template-columns:minmax(0,.85fr) minmax(390px,1.15fr);padding:14px;gap:14px}.brand-panel{padding:32px}.visual-orbit{right:-13%;top:26%;width:55vw}.brand-copy h1{font-size:clamp(48px,7vw,72px)}}
 @media(max-width:700px){.auth-layout{display:block;padding:0;min-height:100svh}.brand-panel{display:none}.form-panel{min-height:100svh;padding:24px 16px 18px;justify-content:center;background:radial-gradient(ellipse at 50% 0,#6a71ff29,transparent 42%),#090b14}.mobile-brand{display:flex;align-items:center;gap:10px;width:min(100%,470px);margin:0 auto 17px;font:800 22px Manrope,sans-serif}.mobile-brand .brand-mark{width:40px;height:40px;border-radius:13px;font-size:23px}.form-card{padding:26px 21px;border-radius:23px}.step-label{margin-top:27px}.form-bottom{padding:0 4px}.form-bottom span:last-child{max-width:58%;text-align:right}}
 @media(max-width:380px){.form-panel{padding-inline:11px}.form-card{padding:23px 16px}.form-bottom{font-size:7px}}
+
+/* Aurora navigation overrides */
+.azi-monogram{border:1px solid rgba(157,164,255,.55)!important;background:linear-gradient(145deg,#1b2140,#0b1422)!important;color:#aeb4ff!important;box-shadow:0 10px 28px #0006,0 0 24px #777eff20!important}
+.azi-drawer{direction:ltr!important;background:linear-gradient(155deg,#151b32,#090e1a 72%,#0b2028)!important;border-color:rgba(153,164,255,.25)!important}
+.azi-drawer-head{border-color:var(--azi-line)!important;color:#f2f4ff!important}.azi-drawer-logo{background:linear-gradient(145deg,#a9adff,#777ef4 58%,#51d9cf)!important;border:0!important;color:#0a1020!important;border-radius:14px!important}
+.azi-drawer-head strong{color:#f3f5ff!important}.azi-drawer-head small{color:#a5b0c8!important}.azi-drawer-close{background:rgba(255,255,255,.06)!important;color:#f3f5ff!important}
+.azi-drawer-link{direction:ltr!important;color:#e4e8fa!important;text-align:left!important}.azi-drawer-link:hover,.azi-drawer-link[aria-current=page]{background:rgba(132,139,255,.13)!important;border-color:rgba(143,151,255,.35)!important}
+.azi-drawer-icon{background:rgba(132,139,255,.12)!important;color:#aeb4ff!important}.azi-menu-social{border-color:var(--azi-line)!important}.azi-menu-social>strong{color:#dce0ff!important}
+.azi-menu-social-links{grid-template-columns:1fr 1fr!important}.azi-social-link{min-height:38px;border:1px solid var(--azi-line)!important;border-radius:11px!important;background:rgba(255,255,255,.04)!important;color:#e7eaff!important;font-size:11px!important}
+.azi-menu-social-links small{grid-column:1/-1;color:#8fe3d9;font-size:10px}.azi-quickbar{background:rgba(14,20,36,.9)!important;border-color:var(--azi-line)!important;backdrop-filter:blur(18px)}
+.azi-quick-link{color:#dce1f3!important}.azi-quick-link[aria-current=page]{color:#aeb4ff!important;background:rgba(132,139,255,.12)!important}.azi-nav-icon{color:#aeb4ff!important}
