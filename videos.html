@@ -24,7 +24,7 @@ button.secondary,.action.secondary{background:#152235;border-color:var(--line);c
 .community-video-meta,.user-video-meta,.community-video-counts{font-size:12px;color:var(--muted)}.community-video-description,.user-video-description{white-space:pre-wrap;overflow-wrap:anywhere}
 .community-video-actions,.user-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.community-video-actions button,.user-video-actions button{flex:1}
 #userVideosStatus{min-height:26px;margin:10px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.empty-note{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.creator-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}.creator-metric,.creator-form,.creator-state{background:#0c1622;border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.creator-metric-label,.creator-metric-note{display:block;color:var(--muted);font-size:12px}.creator-metric-value{display:block;font-size:24px;color:var(--accent);direction:ltr;text-align:right}.creator-history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}.creator-list-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.creator-list-row strong{direction:ltr;white-space:nowrap}.creator-note{color:var(--muted);font-size:13px}.creator-form[hidden]{display:none}.empty-note{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media(min-width:850px){.community-video-player,.user-video-player{max-height:650px}}
 </style>
@@ -45,11 +45,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <button id="publishUserVideo" type="button">بارگذاری و نشر ویدئو</button><p id="userVideosStatus" class="help" role="status" aria-live="polite">ویدئوی خود را انتخاب کنید تا منتشر یا خصوصی ذخیره شود.</p>
 </section>
 <section class="panel" id="my-library"><h2>کتابخانه ویدئوهای من</h2><p class="help">ویدئوهای خود را پخش، دانلود، اشتراک‌گذاری یا حذف کنید.</p><div id="userVideosList" class="user-videos-list" aria-live="polite"><div class="empty-note">در حال بارگذاری کتابخانه…</div></div></section>
+
+<section class="panel" id="creatorMonetization">
+<div class="section-head"><h2>درآمد تولیدکننده محتوا</h2><button class="secondary" id="creatorRefresh" type="button">تازه‌سازی حساب</button></div>
+<p class="help">درآمد فقط پس از ثبت درآمد واقعی تبلیغات یا حمایت مالی و تأیید حسابداری نمایش داده می‌شود. تعداد بازدید به‌تنهایی پول تولید نمی‌کند.</p>
+<div id="creatorStatus" class="help" role="status" aria-live="polite">در حال بارگذاری اطلاعات درآمد…</div>
+<div id="creatorEarningsSummary" class="creator-summary"></div>
+<div id="creatorApplicationState" class="creator-state"></div>
+<form id="creatorApplyForm" class="creator-form" hidden>
+<h3>درخواست پیوستن به برنامه درآمدزایی</h3>
+<label for="creatorCountry">کد دوحرفی کشور (مثلاً افغانستان: AF)</label><input id="creatorCountry" required maxlength="2" minlength="2" pattern="[A-Za-z]{2}" value="AF">
+<label for="creatorPreferredMethod">روش پرداخت ترجیحی</label><select id="creatorPreferredMethod"><option value="mobile_money">پول موبایلی</option><option value="bank_transfer">حواله بانکی</option><option value="paypal">PayPal</option><option value="wise">Wise</option><option value="other">سایر</option></select>
+<p class="help">این درخواست فقط برای بررسی است؛ هنوز پرداخت خودکار فعال نیست و اطلاعات حساب بانکی یا رمز خود را اینجا وارد نکنید.</p>
+<button id="creatorApplyButton" type="submit">ثبت درخواست درآمدزایی</button>
+</form>
+<form id="creatorPayoutForm" class="creator-form" hidden>
+<h3>درخواست برداشت</h3>
+<label for="creatorPayoutAmount">مبلغ برداشت (حداقل ۱۰)</label><input id="creatorPayoutAmount" type="number" min="10" step="0.01" required placeholder="10.00">
+<label for="creatorPayoutCurrency">واحد پول</label><select id="creatorPayoutCurrency"><option value="USD">دالر آمریکا (USD)</option><option value="AFN">افغانی (AFN)</option></select>
+<label for="creatorPayoutMethod">روش پرداخت</label><select id="creatorPayoutMethod"><option value="mobile_money">پول موبایلی</option><option value="bank_transfer">حواله بانکی</option><option value="paypal">PayPal</option><option value="wise">Wise</option><option value="other">سایر</option></select>
+<button id="creatorPayoutButton" type="submit">ثبت درخواست برداشت</button>
+</form>
+<div class="creator-history-grid"><div><h3>دفتر درآمد</h3><div id="creatorLedger"></div></div><div><h3>درخواست‌های برداشت</h3><div id="creatorPayoutHistory"></div></div></div>
+</section>
 <section class="panel"><h2>پخش زنده</h2><p class="help">استودیوی پخش زندهٔ AZi Wish از مسیر جداگانه در دسترس است.</p><a class="action secondary" href="./live.html">رفتن به استودیوی پخش زنده</a></section>
 </main><footer>AZi Wish · پلتفرم ویدئویی کاربران</footer>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script src="./community-videos.js?v=20261209-video-platform-1"></script>
-<script src="./profile-videos.js?v=20261209-video-platform-1"></script>
+<script src="./profile-videos.js?v=20261209-video-platform-1"></script>\n<script src="./creator-dashboard.js?v=20261209-1"></script>
 <script>
 document.getElementById('refreshVideos').addEventListener('click',()=>location.reload());
 </script>
