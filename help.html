@@ -2,8 +2,8 @@
 <html lang="fa" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071321"><meta name="description" content="مرکز درخواست یاری و پشتیبانی AZi Wish">
-<title>درخواست یاری | AZi Wish</title>
+<meta name="theme-color" content="#071321"><meta name="description" content="مرکز درخواست یاری و پشتیبانی AZi">
+<title>درخواست یاری | AZi</title>
 <link rel="stylesheet" href="./interactions.css?v=20261207-18">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="./supabase-config.js"></script><script defer src="./auth-guard.js"></script>
@@ -29,11 +29,11 @@ html[data-azi-theme="light"] .help-head p,html[data-azi-theme="light"] .help-car
 html[data-azi-theme="light"] .help-card input,html[data-azi-theme="light"] .help-card select,html[data-azi-theme="light"] .help-card textarea{background:#fff;color:#263342;border-color:#cbd5df}
 html[data-azi-theme="light"] .help-shortcuts a{color:#263342;border-color:#d4dce5}
 </style>
-<link rel="stylesheet" href="./sections.css?v=20261209">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 </head>
 <body>
 <main class="help-shell">
-<header class="help-head"><h1>مرکز درخواست یاری AZi Wish</h1><p>درخواست خود را روشن و با جزئیات بنویسید. اطلاعات حساس مانند رمز عبور و کد تأیید را در این فرم وارد نکنید.</p></header>
+<header class="help-head"><h1>مرکز درخواست یاری AZi</h1><p>درخواست خود را روشن و با جزئیات بنویسید. اطلاعات حساس مانند رمز عبور و کد تأیید را در این فرم وارد نکنید.</p></header>
 <section class="help-card">
 <h2>ثبت درخواست یاری</h2>
 <form id="helpForm">
@@ -53,8 +53,8 @@ document.getElementById('helpForm').addEventListener('submit',function(e){
  e.preventDefault();
  const type=document.getElementById('helpType').value,contact=document.getElementById('helpContact').value.trim(),subject=document.getElementById('helpSubject').value.trim(),details=document.getElementById('helpDetails').value.trim();
  if(!type||!subject||!details){document.getElementById('helpStatus').textContent='لطفاً نوع درخواست، عنوان و شرح آن را تکمیل کنید.';return}
- const body='نوع درخواست: '+type+'\nراه تماس: '+(contact||'ارائه نشده')+'\n\nشرح درخواست:\n'+details+'\n\nارسال‌شده از AZi Wish';
- const url='mailto:azizullahezati27@gmail.com?subject='+encodeURIComponent('AZi Wish | '+subject)+'&body='+encodeURIComponent(body);
+ const body='نوع درخواست: '+type+'\nراه تماس: '+(contact||'ارائه نشده')+'\n\nشرح درخواست:\n'+details+'\n\nارسال‌شده از AZi';
+ const url='mailto:azizullahezati27@gmail.com?subject='+encodeURIComponent('AZi | '+subject)+'&body='+encodeURIComponent(body);
  document.getElementById('helpStatus').textContent='در حال بازکردن برنامه ایمیل. درخواست تا زمانی که در ایمیل خود دکمه ارسال را نزنید، ارسال نمی‌شود.';
  location.href=url;
 });
