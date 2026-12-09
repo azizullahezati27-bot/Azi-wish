@@ -1,12 +1,12 @@
 'use strict';
-const CACHE_NAME='aziwish-shell-20261209-12';
+const CACHE_NAME='aziwish-shell-20261209-13';
 const SHELL_ASSETS=[
- './','./index.html','./about.html','./notifications.html','./notification-badges.js','./auth.html','./contacts.html','./friends.html','./messages.html',
+ './','./index.html','./videos.html','./about.html','./notifications.html','./notification-badges.js','./auth.html','./contacts.html','./friends.html','./messages.html',
  './community.html','./culture.html','./market.html','./profile.html','./settings.html',
  './students.html','./communication.html','./live.html','./location.html','./voice-rooms.html',
  './help.html','./privacy.html','./terms.html','./manifest.json','./icon.svg',
  './interactions.css','./sections.css','./interactions.js','./app-preferences.js','./language.js',
- './auth-guard.js','./supabase-config.js','./messenger.js','./calls.js','./poetry.js'
+ './auth-guard.js','./supabase-config.js','./community-videos.js','./creator-dashboard.js','./shorts-feed.js','./profile-videos.js','./messenger.js','./calls.js','./poetry.js'
 ];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL_ASSETS)).catch(()=>{}).then(()=>self.skipWaiting()));
