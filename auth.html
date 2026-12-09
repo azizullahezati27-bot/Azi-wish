@@ -123,7 +123,18 @@
   }
   $('signupTab').addEventListener('click',()=>setMode('signup'));
   $('loginTab').addEventListener('click',()=>setMode('login'));
-  $('resetBtn').addEventListener('click',()=>setMode('reset'));
+  $('resetBtn').addEventListener('click',async()=>{
+    if(!client){showMessage('AZi account service is not connected yet.','is-error');return}
+    const email=$('email').value.trim().toLowerCase();
+    if(!email||!$('email').checkValidity()){showMessage('Enter a valid email address first.','is-error');return}
+    $('resetBtn').disabled=true;
+    try{
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
+      if(error)throw error;
+      showMessage('If this email is registered, a secure password-reset link has been sent. Check your inbox and spam folder.','is-success');
+    }catch(error){showMessage(error.message||'Password recovery could not be requested.','is-error')}
+    finally{$('resetBtn').disabled=false}
+  });
   $('email').addEventListener('input',()=>{if(mode==='signup')renderCooldown()});
   $('revealPassword').addEventListener('click',()=>{
     const field=$('password'),show=field.type==='password';field.type=show?'text':'password';
@@ -152,7 +163,7 @@
     if(!client){showMessage('AZi account service is not connected yet.','is-error');return}
     const email=$('email').value.trim().toLowerCase();
     const password=$('password').value;
-    if(!email){showMessage('Enter your email address.','is-error');return}
+    if(!email||!$('email').checkValidity()){showMessage('Enter a valid email address.','is-error');return}
     if(mode!=='reset'&&password.length<8){showMessage('Your password must contain at least 8 characters.','is-error');return}
     if(mode==='reset'&&password.length<8){showMessage('Choose a password with at least 8 characters.','is-error');return}
     $('submitBtn').disabled=true;
