@@ -1,28 +1,21 @@
-<!DOCTYPE html>
-<html lang="fa" dir="ltr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1724"><title>تنظیمات | AZi</title>
-<link rel="stylesheet" href="./interactions.css">
-<style>
-html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}
-body{background:#0b1724;color:#edf2f8}
-.azi-settings-header{width:min(760px,calc(100% - 28px));margin:34px auto 18px;padding-inline:4px}
-.azi-settings-header a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid rgba(200,215,230,.22);border-radius:12px;color:inherit;text-decoration:none}
-.azi-settings-header h1{font-size:25px;margin:16px 0 5px}.azi-settings-header p{font-size:13px;color:#aebdcb;margin:0}
-.azi-settings-card{color:var(--azi-text,#edf2f8)}
-</style>
-<link rel="stylesheet" href="./sections.css?v=20261209-2"><link rel="stylesheet" href="./sections.css?v=20261209-2">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script>
-</head>
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b14"><title>Settings | AZi</title><link rel="stylesheet" href="./interactions.css?v=20261209-2"><link rel="stylesheet" href="./sections.css?v=20261209-2"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script></head>
 <body class="azi-no-white-ui">
-<header class="azi-settings-header">
-<a href="./index.html" aria-label="بازگشت به صفحه نخست"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6M9 12h12"/></svg></a>
-<h1>تنظیمات AZi</h1><p>پس‌زمینهٔ یکپارچه، روشنایی و رنگ اصلی در تمام صفحه‌های برنامه</p>
-</header>
+<header class="azi-settings-header"><a href="./videos.html" aria-label="Back to AZi">←</a><h1>Settings</h1><p>Your AZi experience, kept simple and consistent.</p></header>
 <main class="azi-settings-wrap">
-<section class="azi-settings-card"><h2>حالت نمایش</h2><p>حالت شب با پس‌زمینهٔ سرمه‌ای دودی و حالت روز با سفید مرواریدی نمایش داده می‌شود. انتخاب شما در همهٔ صفحه‌های برنامه ذخیره می‌ماند.</p><div id="azi-settings-theme-controls"></div></section>
-<section class="azi-settings-card"><h2>رنگ اصلی برنامه</h2><p>رنگ دلخواه خود را انتخاب کنید.</p><div id="azi-settings-color-controls"></div></section><section class="azi-settings-card"><h2>جهت صفحه و پیمایش</h2><p>حالت عمودی، افقی یا خودکار را انتخاب کنید.</p><div id="azi-settings-orientation-controls"></div></section><section class="azi-settings-card"><h2>راهنما و جزئیات امکانات</h2><div id="azi-settings-feature-details"></div></section>
+<section class="azi-settings-card"><h2>Appearance</h2><p>AZi uses one unified Aurora theme across every page. Colors, icons and layout stay consistent throughout the app.</p><div class="settings-preview"><span class="settings-swatch"></span><span><strong>Aurora / Midnight</strong><small>Violet light · aqua accents · graphite surfaces</small></span></div></section>
+<section class="azi-settings-card"><h2>Account</h2><p>Your account is linked to your email address. You can switch accounts without creating a second profile.</p><a class="action secondary" href="./auth.html?switch=1">Switch account</a></section>
+<section class="azi-settings-card"><h2>Screen layout</h2><p>Choose how AZi should orient itself on this device.</p><div id="azi-settings-orientation-controls"></div></section>
+<section class="azi-settings-card"><h2>Privacy and help</h2><p>Review how your information is handled or get help using AZi.</p><div class="settings-links"><a href="./privacy.html">Privacy</a><a href="./help.html">Help center</a><a href="./terms.html">Terms</a></div></section>
 </main>
-<script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261208-global-controls-3"></script>
-</body></html>
+<script src="./language.js?v=20261209-2"></script><script src="./interactions.js?v=20261209-2"></script>
+<style>
+.azi-settings-header{width:min(900px,calc(100% - 28px));margin:30px auto 18px;padding:20px 22px;border:1px solid var(--azi-line);border-radius:20px;background:linear-gradient(145deg,rgba(24,31,53,.94),rgba(13,18,32,.96))}
+.azi-settings-header a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid var(--azi-line);border-radius:12px;color:var(--azi-text);text-decoration:none}
+.azi-settings-header h1{font-size:27px;margin:16px 0 5px}.azi-settings-header p{font-size:13px;color:var(--azi-muted);margin:0}
+.azi-settings-wrap{width:min(900px,100%);margin:auto;padding:10px 14px 55px}
+.azi-settings-card{margin:14px 0;padding:20px;border:1px solid var(--azi-line);border-radius:19px;background:linear-gradient(145deg,rgba(24,31,53,.94),rgba(13,18,32,.96));color:var(--azi-text)}
+.azi-settings-card h2{margin:0 0 7px}.azi-settings-card p{color:var(--azi-muted);font-size:13px}
+.settings-preview{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;border:1px solid var(--azi-line);border-radius:14px;background:#090e1a}.settings-swatch{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#a9adff,#777ef4 58%,#51d9cf)}.settings-preview strong,.settings-preview small{display:block}.settings-preview small{color:var(--azi-muted);font-size:11px}
+.settings-links{display:flex;gap:9px;flex-wrap:wrap}.settings-links a{padding:8px 13px;border:1px solid var(--azi-line);border-radius:999px;color:#dce1f3}
+</style></body></html>
