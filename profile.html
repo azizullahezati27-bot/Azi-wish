@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروفایل | AZi Wish</title><link rel="stylesheet" href="./sections.css"><style id="azi-auth-gate">html{visibility:hidden}</style>
+<!doctype html><html lang="fa" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروفایل | AZi</title><link rel="stylesheet" href="./sections.css?v=20261209-2"><style id="azi-auth-gate">html{visibility:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script><link rel="stylesheet" href="./interactions.css?v=20261207-10"><style>
 .avatar-settings{margin:18px 0;padding:18px;border:1px solid rgba(205,224,242,.28);border-radius:16px;background:rgba(8,24,41,.5)}
 .avatar-settings h2{margin-top:0}.avatar-settings .muted{font-size:13px;line-height:1.9}
@@ -46,14 +46,14 @@
 @media(max-width:520px){.profile-identity{padding:0 14px;gap:10px}.profile-main-avatar{width:80px;height:80px;flex-basis:80px}.profile-cover{height:100px}.profile-bio{margin-inline:14px}.profile-gallery{padding:14px}.my-photos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
 
 </style>
-<link rel="stylesheet" href="./sections.css?v=20261209">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 </head><body><main class="shell"><header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header><nav class="section-nav" aria-label="ناوبری اصلی"><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./profile.html">پروفایل</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./students.html">دانشجویان</a><a href="./live.html">پخش زنده</a></nav><section class="hero"><div class="kicker">YOUR ACCOUNT</div><h1>صفحه شخصی و حساب کاربری</h1><p class="muted">عکس پروفایل خود را بارگذاری کنید و تعیین کنید چه کسانی آن را ببینند.</p></section>
 <section class="profile-overview" id="profileOverview">
  <div class="profile-cover"></div><div class="profile-identity">
   <div class="profile-main-avatar" id="profileMainAvatar">👤</div>
   <div class="profile-identity-copy"><h2 id="profileDisplayName">پروفایل من</h2><p id="profileUsername">@کاربر</p></div>
  </div>
- <p class="profile-bio" id="profileBio">به AZi Wish خوش آمدید.</p>
+ <p class="profile-bio" id="profileBio">به AZi خوش آمدید.</p>
  <div class="profile-stats"><div><strong id="profilePostCount">۰</strong><span>پست</span></div><div><strong id="profilePhotoCount">۰</strong><span>عکس</span></div><div><strong id="profileVideoCount">۰</strong><span>ویدئو</span></div></div>
  <nav class="profile-tabs" aria-label="بخش‌های پروفایل"><a href="#myPhotos">▧ عکس‌های من</a><a href="#myVideos">▶ ویدئوهای من</a><a href="#profileSettings">⚙ تنظیمات پروفایل</a></nav>
 </section>
@@ -65,7 +65,7 @@
 <details class="profile-settings" id="profileSettings"><summary>تنظیمات پروفایل، اطلاعات شخصی و رسانه‌ها</summary><section class="panel personal-details"><h2>مشخصات اصلی کاربر</h2><p class="muted">نام، نام پدر و تخلص خود را وارد کنید. نام پدر فقط برای خود شما قابل مشاهده است.</p><div class="personal-details-view" id="personalDetailsView" hidden><p><strong>نام:</strong> <span id="savedFirstName"></span></p><p><strong>نام پدر:</strong> <span id="savedFatherName"></span></p><p><strong>تخلص:</strong> <span id="savedLastName"></span></p></div><label for="profileFirstName">نام</label><input id="profileFirstName" maxlength="40" autocomplete="given-name" placeholder="نام"><label for="profileFatherName">نام پدر</label><input id="profileFatherName" maxlength="40" placeholder="نام پدر"><label for="profileLastName">تخلص</label><input id="profileLastName" maxlength="40" autocomplete="family-name" placeholder="تخلص"><button id="savePersonalDetails" type="button">ذخیره مشخصات اصلی</button><p id="personalDetailsStatus" class="muted" aria-live="polite"></p></section><section class="panel avatar-settings"><h2>عکس پروفایل</h2><div id="avatarPreview" class="avatar-preview">👤</div><p class="muted">عکس JPG، PNG یا WebP با حجم حداکثر ۲ مگابایت. هر زمان بخواهید می‌توانید عکس را تغییر دهید یا حذف کنید.</p><label for="avatarFile">انتخاب یا تغییر عکس</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><label for="avatarVisibility">چه کسانی عکس شما را ببینند؟</label><select id="avatarVisibility"><option value="friends">فقط دوستان من</option><option value="selected">فقط افراد انتخاب‌شده</option><option value="public">همه کاربران واردشده</option><option value="private">فقط خودم</option></select><div id="avatarFriendPicker" hidden><p class="muted">دوستانی را که اجازه دیدن عکس دارند انتخاب کنید.</p><div id="avatarFriendChoices" class="azi-avatar-friends"></div></div><button id="saveAvatar" type="button">ذخیره عکس و حریم خصوصی</button> <button id="removeAvatar" class="outline" type="button" hidden>حذف عکس</button><p id="avatarStatus" class="muted" aria-live="polite"></p></section>
 <section class="panel user-videos-panel" id="myVideos">
 <h2>ویدئوهای من</h2>
-<p class="user-videos-help">ویدئو را از تلفن انتخاب کنید تا در حساب شما ذخیره شود. می‌توانید آن را خصوصی نگه دارید یا برای اعضای واردشده AZi Wish نشر کنید. حداکثر حجم هر ویدئو ۵۰ مگابایت است؛ قالب‌های MP4، WebM و MOV پذیرفته می‌شوند.</p>
+<p class="user-videos-help">ویدئو را از تلفن انتخاب کنید تا در حساب شما ذخیره شود. می‌توانید آن را خصوصی نگه دارید یا برای اعضای واردشده AZi نشر کنید. حداکثر حجم هر ویدئو ۵۰ مگابایت است؛ قالب‌های MP4، WebM و MOV پذیرفته می‌شوند.</p>
 <label for="userVideoFile">انتخاب ویدئو</label>
 <input id="userVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
 <label for="userVideoTitle">عنوان ویدئو</label>
