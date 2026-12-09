@@ -9,6 +9,7 @@
 
   function status(message){const el=$('userVideosStatus');if(el)el.textContent=message}
   function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
+  function addIcon(button,path){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon');svg.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',path);svg.append(p);button.prepend(svg)}
   function sizeLabel(bytes){return (bytes/1024/1024).toFixed(1)+' MB'}
   function dateLabel(value){try{return new Date(value).toLocaleString()}catch{return ''}}
   function setBusy(value){busy=value;['userVideoFile','userVideoTitle','userVideoDescription','userVideoVisibility','publishUserVideo'].forEach(id=>{const el=$(id);if(el)el.disabled=value});$('publishUserVideo').textContent=value?'در حال بارگذاری…':'بارگذاری و نشر ویدئو'}
@@ -62,10 +63,10 @@
       const actions=node('div','user-video-actions');
       if(item.user_id===session.user.id){
         if(item.visibility==='public'){
-          const share=node('button','outline','اشتراک‌گذاری پیوند');share.type='button';share.addEventListener('click',()=>shareVideo(item));actions.append(share);
+          const share=node('button','outline','اشتراک‌گذاری پیوند');addIcon(share,'M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7');share.type='button';share.addEventListener('click',()=>shareVideo(item));actions.append(share);
         }
-        const download=node('button','outline','دانلود ویدئو');download.type='button';download.addEventListener('click',async()=>{download.disabled=true;download.textContent='در حال آماده‌سازی…';try{const {data:blob,error}=await db.storage.from(bucket).download(item.object_path);if(error)throw error;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;const ext=({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'}[item.mime_type]||'mp4');a.download=(item.title||'aziwish-video').replaceAll('/','-').replaceAll('\\','-')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('دانلود ویدئو آغاز شد.')}catch(e){status('دانلود ویدئو ناموفق بود: '+e.message)}finally{download.disabled=false;download.textContent='دانلود ویدئو'}});actions.append(download);
-        const del=node('button','outline','حذف ویدئو');del.type='button';del.addEventListener('click',()=>removeVideo(item));actions.append(del);
+        const download=node('button','outline','دانلود ویدئو');addIcon(download,'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4');download.type='button';download.addEventListener('click',async()=>{download.disabled=true;download.textContent='در حال آماده‌سازی…';try{const {data:blob,error}=await db.storage.from(bucket).download(item.object_path);if(error)throw error;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;const ext=({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'}[item.mime_type]||'mp4');a.download=(item.title||'aziwish-video').replaceAll('/','-').replaceAll('\\','-')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('دانلود ویدئو آغاز شد.')}catch(e){status('دانلود ویدئو ناموفق بود: '+e.message)}finally{download.disabled=false;download.textContent='دانلود ویدئو'}});actions.append(download);
+        const del=node('button','outline','حذف ویدئو');addIcon(del,'M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3');del.type='button';del.addEventListener('click',()=>removeVideo(item));actions.append(del);
       }
       card.append(actions);host.append(card);
     }
