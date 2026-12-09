@@ -2,8 +2,8 @@
 <html lang="fa" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071321"><title>دوستان و آشنایی | AZi Wish</title>
-<link rel="stylesheet" href="./sections.css">
+<meta name="theme-color" content="#071321"><title>دوستان و آشنایی | AZi</title>
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 <style>
 :root{--friend-ink:#10243a;--friend-line:rgba(16,36,58,.16);--friend-soft:#f5f8fb}
 .friends-shell{max-width:980px;margin:auto;padding:18px}
@@ -36,7 +36,7 @@
 <script src="./supabase-config.js"></script><script src="./auth-guard.js"></script>
   <link rel="stylesheet" href="./interactions.css?v=20261207-10">
 <script src="./avatar-client.js?v=20261206-1"></script>
-<link rel="stylesheet" href="./sections.css?v=20261209">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 </head>
 <body><main class="friends-shell">
 <header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
@@ -74,7 +74,7 @@ const say=(id,msg)=>$(id).textContent=msg;
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function profileMap(rows){const map={};(rows||[]).forEach(p=>map[p.id]=p);return map}
 async function getProfiles(ids){if(!ids.length)return{};const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(ids)]);if(error)throw error;const avatars=window.aziLoadAvatarUrls?await window.aziLoadAvatarUrls(db,ids):{};(data||[]).forEach(p=>p.avatar_url=avatars[p.id]||null);return profileMap(data)}
-function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),avatar=node('span','friend-avatar'),name=node('strong','',(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','','@'+(person.username||''));if(person.avatar_url){const img=node('img');img.src=person.avatar_url;img.alt='عکس پروفایل';avatar.append(img)}else avatar.textContent='👤';info.append(avatar,name,username);row.append(info,actions);return row}
+function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),avatar=node('span','friend-avatar'),name=node('strong','',(person.display_name||person.username||'کاربر AZi')),username=node('small','','@'+(person.username||''));if(person.avatar_url){const img=node('img');img.src=person.avatar_url;img.alt='عکس پروفایل';avatar.append(img)}else avatar.textContent='👤';info.append(avatar,name,username);row.append(info,actions);return row}
 function button(label,fn,secondary=false){const b=node('button',secondary?'friend-secondary':'',label);b.type='button';b.addEventListener('click',fn);return b}
 async function searchPeople(){
  const term=$('personSearch').value.trim();$('searchResults').replaceChildren();if(term.length<3){say('searchStatus','حداقل سه نویسه وارد کنید.');return}
