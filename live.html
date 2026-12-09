@@ -65,7 +65,7 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
    if (!config.url || !config.anonKey || !window.supabase?.createClient) throw new Error("تنظیمات عمومی Supabase کامل نیست.");
    const client = window.supabase.createClient(config.url, config.anonKey, {auth:{persistSession:true,autoRefreshToken:true}});
    const {data:{session},error} = await client.auth.getSession();
-   if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi Wish وارد حساب شوید.");
+   if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi وارد حساب شوید.");
    const response = await fetch(config.url + "/functions/v1/azi-live-token", {
      method:"POST",
      headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
