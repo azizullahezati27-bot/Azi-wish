@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".38" stop-color="#dce3eb"/>
-      <stop offset=".72" stop-color="#9eacbd"/>
-      <stop offset="1" stop-color="#f5f7fa"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#77869a" stop-opacity=".24"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="#101722"/>
-  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="url(#edge)" stroke-width="3"/>
-  <path d="M256 91 91 421h91l31-68h86l31 68h91L256 91Zm0 151 31 67h-62l31-67Z" fill="url(#metal)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9b4ff"/><stop offset=".55" stop-color="#6878f4"/><stop offset="1" stop-color="#42d6c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="#080b12"/><rect x="18" y="18" width="476" height="476" rx="100" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="3"/><path d="M256 102c-92 0-154 61-154 154s62 154 154 154c42 0 79-15 106-42l-54-55c-13 14-31 22-52 22-45 0-77-33-77-79s32-79 77-79c21 0 39 8 52 22l54-55c-27-27-64-42-106-42Z" fill="url(#g)"/><path d="m248 205 100 51-100 51z" fill="#080b12"/></svg>
