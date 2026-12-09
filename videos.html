@@ -67,6 +67,29 @@ label{color:var(--muted)}
 footer{color:var(--muted);border-top:1px solid var(--line)}
 @media(max-width:720px){header{align-items:flex-start;flex-direction:column;padding:10px 14px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 6px}nav a{white-space:nowrap;font-size:11px}.feed-tabs{top:116px}.hero{min-height:190px}main{padding:12px 10px 60px}.panel{border-radius:17px}.community-video-actions,.user-video-actions{display:grid;grid-template-columns:1fr 1fr}}
 
+
+/* Full-screen Shorts feed */
+#feed{padding:clamp(12px,2vw,22px)}
+#communityVideos{display:flex;flex-direction:column;gap:22px;align-items:center;scroll-snap-type:y mandatory;scroll-padding-top:90px}
+.community-video-card.short-feed-card{width:min(100%,680px);min-height:calc(100svh - 135px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:14px;border-radius:22px;position:relative}
+.short-video-stage{position:relative;width:100%;height:min(72svh,760px);min-height:380px;background:#050608;border-radius:17px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.short-video-stage video.community-video-player{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:0;background:#050608;cursor:pointer}
+.short-video-controls{position:absolute;right:12px;top:12px;display:flex;gap:8px;z-index:2}
+.short-control{width:42px;height:42px;padding:10px;border-radius:50%;background:#10151dcc;border:1px solid #ffffff50;color:#fff;backdrop-filter:blur(12px);box-shadow:none}
+.short-control svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.short-control.selected{background:#e5eaf0;color:#111820}
+.short-feed-card h3{font-size:18px;margin:2px 0}.short-feed-card .community-video-meta{margin:0}
+.short-feed-card .community-video-description{margin:0;color:var(--ink);font-size:14px}
+.short-feed-card .community-video-actions{width:100%;margin-top:auto}
+.short-feed-card .community-video-actions button{min-height:44px}
+@media(max-width:720px){
+ #feed{margin:10px 0;padding:10px}
+ #communityVideos{gap:14px;scroll-snap-type:y mandatory}
+ .community-video-card.short-feed-card{width:100%;min-height:calc(100svh - 145px);padding:10px;border-radius:17px}
+ .short-video-stage{height: min(66svh,680px);min-height:320px;border-radius:13px}
+ .short-feed-card h3{font-size:16px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -113,6 +136,7 @@ footer{color:var(--muted);border-top:1px solid var(--line)}
 </main><footer>AZi · A world of video</footer>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script src="./community-videos.js?v=20261209-video-platform-1"></script>
+<script src="./shorts-feed.js?v=1"></script>
 <script src="./profile-videos.js?v=20261209-video-platform-1"></script>\n<script src="./creator-dashboard.js?v=20261209-1"></script>
 <script>
 (function(){const root=document.documentElement,button=document.getElementById("themeToggle");const saved=localStorage.getItem("azi-video-theme");if(saved==="light")root.dataset.theme="light";button?.addEventListener("click",()=>{const next=root.dataset.theme==="light"?"dark":"light";if(next==="dark")delete root.dataset.theme;else root.dataset.theme=next;localStorage.setItem("azi-video-theme",next);button.setAttribute("aria-label",next==="dark"?"Switch to light mode":"Switch to dark mode");});})();
