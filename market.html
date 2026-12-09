@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071321">
-<meta name="description" content="بازار برند و کسب‌وکار AZi Wish؛ معرفی مستقیم محصولات و ارتباط خریدار و فروشنده بدون کمیسیون.">
-<title>بازار برند و کسب‌وکار | AZi Wish</title>
+<meta name="description" content="بازار برند و کسب‌وکار AZi؛ معرفی مستقیم محصولات و ارتباط خریدار و فروشنده بدون کمیسیون.">
+<title>بازار برند و کسب‌وکار | AZi</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="./sections.css">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 <link rel="stylesheet" href="./interactions.css?v=20261208-market">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -40,7 +40,7 @@
 .market-status-message[data-kind="success"]{color:#78d6a4}
 @media(max-width:620px){.market-form-grid,.market-listings{grid-template-columns:1fr}.market-field.full{grid-column:auto}.market-search-row{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="./sections.css?v=20261209">
+<link rel="stylesheet" href="./sections.css?v=20261209-2">
 </head>
 <body>
 <main class="shell market-shell">
@@ -52,7 +52,7 @@
 <div class="kicker">AZI WISH MARKETPLACE</div>
 <h1>بازار برند و کسب‌وکار</h1>
 <p class="muted">محصول و برند خود را معرفی کنید و مستقیم با خریداران در ارتباط شوید.</p>
-<p class="market-note">در بازار AZi Wish از فروشندگان هیچ کمیسیونی گرفته نمی‌شود. تماس، توافق، پرداخت و تحویل مستقیماً میان خریدار و فروشنده انجام می‌شود. شماره‌ای که ثبت می‌کنید در آگهی عمومی نمایش داده خواهد شد.</p>
+<p class="market-note">در بازار AZi از فروشندگان هیچ کمیسیونی گرفته نمی‌شود. تماس، توافق، پرداخت و تحویل مستقیماً میان خریدار و فروشنده انجام می‌شود. شماره‌ای که ثبت می‌کنید در آگهی عمومی نمایش داده خواهد شد.</p>
 </section>
 <section class="panel" id="sellerPanel">
 <h2 id="formHeading">ثبت آگهی جدید</h2>
@@ -115,7 +115,7 @@ function renderListings(){
   meta.append(el('span','', 'ولایت: '+row.province));
   if(row.address)meta.append(el('span','','آدرس: '+row.address));
   meta.append(el('span','',row.delivery_available?'ارسال به محل: دارد':'ارسال به محل: ندارد'));
-  meta.append(el('span','market-seller','فروشنده: '+(profileNames[row.seller_id]||'عضو AZi Wish')));
+  meta.append(el('span','market-seller','فروشنده: '+(profileNames[row.seller_id]||'عضو AZi')));
   card.append(meta);
   const actions=el('div','market-listing-actions');
   const tel=makeLink('تماس با فروشنده','tel:'+row.mobile_number,'action');
@@ -137,7 +137,7 @@ async function loadListings(){
  allListings=data||[];
  const ids=[...new Set(allListings.map(x=>x.seller_id))];
  window.AZI_MARKET_PROFILE_NAMES={};
- if(ids.length){const result=await db.from('profiles').select('id,username,display_name').in('id',ids);(result.data||[]).forEach(p=>window.AZI_MARKET_PROFILE_NAMES[p.id]=p.display_name||p.username||'عضو AZi Wish')}
+ if(ids.length){const result=await db.from('profiles').select('id,username,display_name').in('id',ids);(result.data||[]).forEach(p=>window.AZI_MARKET_PROFILE_NAMES[p.id]=p.display_name||p.username||'عضو AZi')}
  renderListings();
 }
 function startEdit(row){
