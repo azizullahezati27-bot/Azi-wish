@@ -2,7 +2,7 @@
 <html lang="fa" dir="ltr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071321"><title>موقعیت و نقشه | AZi Wish</title>
+<meta name="theme-color" content="#071321"><title>موقعیت و نقشه | AZi</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:dark;--ink:#edf2f8;--muted:#b5c2d0;--line:rgba(205,224,242,.28);--gold:#d9b875}
@@ -20,7 +20,7 @@ button.secondary,a.secondary{background:#0a1c2e;color:#f1e7d3;border-color:var(-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-guard.js"></script>
 </head>
 <body><main>
-<section class="panel"><h1>موقعیت و نقشه AZi Wish</h1><p>مکان‌یابی فقط پس از انتخاب شما و اجازه مرورگر انجام می‌شود. برنامه موقعیت شما را در پس‌زمینه دنبال نمی‌کند.</p>
+<section class="panel"><h1>موقعیت و نقشه AZi</h1><p>مکان‌یابی فقط پس از انتخاب شما و اجازه مرورگر انجام می‌شود. برنامه موقعیت شما را در پس‌زمینه دنبال نمی‌کند.</p>
 <div class="actions"><button id="locate">نمایش موقعیت فعلی من</button><button id="share" class="secondary" disabled>اشتراک‌گذاری موقعیت</button><button id="shareFamily" class="secondary" disabled>ارسال موقعیت برای خانواده</button><a class="btn secondary" href="./index.html">بازگشت به خانه</a></div>
 <p id="status" role="status" aria-live="polite">برای شروع، «نمایش موقعیت فعلی من» را انتخاب کنید.</p><p class="hint">برای ارسال به خانواده، دکمهٔ مخصوص را بزنید و اعضای خانواده را در برنامهٔ اشتراک‌گذاری تلفن انتخاب کنید. هیچ موقعیتی بدون اقدام شما ارسال نمی‌شود.</p></section>
 <section class="panel"><div class="actions" style="margin-bottom:12px"><button id="street" class="secondary" aria-pressed="true">نقشه معمولی</button><button id="satellite" class="secondary" aria-pressed="false">نقشه ماهواره‌ای (Satellite)</button></div>
@@ -59,7 +59,7 @@ document.getElementById('shareFamily').addEventListener('click',async()=>{
  const text='موقعیت فعلی من؛ این پیوند را فقط با اعضای خانواده‌ای که انتخاب می‌کنم به اشتراک می‌گذارم: '+url;
  try{
   if(navigator.share){
-   await navigator.share({title:'موقعیت من برای خانواده | AZi Wish',text});
+   await navigator.share({title:'موقعیت من برای خانواده | AZi',text});
    status.textContent='پنجرهٔ اشتراک‌گذاری باز شد؛ گیرندگان خانوادگی را خودتان انتخاب کنید.';
   }else if(navigator.clipboard?.writeText){
    await navigator.clipboard.writeText(text);
@@ -73,7 +73,7 @@ document.getElementById('share').addEventListener('click',async()=>{
  if(!coords)return;
  const url='https://www.google.com/maps?q='+coords.lat+','+coords.lon;
  try{
-  if(navigator.share)await navigator.share({title:'موقعیت من در AZi Wish',text:'موقعیت انتخابی من',url});
+  if(navigator.share)await navigator.share({title:'موقعیت من در AZi',text:'موقعیت انتخابی من',url});
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);status.textContent='پیوند موقعیت کپی شد؛ اکنون می‌توانید آن را برای دوست خود بفرستید.'}
   else{window.prompt('پیوند موقعیت را کپی کنید:',url)}
  }catch(e){if(e.name!=='AbortError')status.textContent='اشتراک‌گذاری انجام نشد.'}
