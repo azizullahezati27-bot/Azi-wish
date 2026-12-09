@@ -1,62 +1,45 @@
 <!doctype html>
-<html lang="fa" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071321"><meta name="description" content="استودیوی پخش زندهٔ AZi Wish با اتصال امن LiveKit">
-<title>پخش زنده | AZi Wish</title>
+<meta name="theme-color" content="#080b10"><meta name="description" content="AZi Live creator studio">
+<title>AZi Live</title>
 <link rel="stylesheet" href="./sections.css">
 <link rel="stylesheet" href="./interactions.css?v=20261207-10">
-<style>
-:root{color-scheme:dark;--gold:#d6b56e;--line:rgba(204,224,244,.28)}
-body{background:radial-gradient(ellipse at 50% 0%,#1d3c55 0,transparent 45%),linear-gradient(160deg,#071321,#10263b 58%,#081827)!important;color:#edf2f8}
-.shell{max-width:1040px;margin:auto;padding:18px}
-.top,.hero,.panel,.live-stage{background:linear-gradient(145deg,rgba(23,50,73,.97),rgba(8,25,42,.98));border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 16px 38px #0004}
-.brand{font-size:30px;color:#f0d69b}.brand small{display:block;font-size:10px;letter-spacing:5px}
-h1,h2{color:#f0d69b}.muted{color:#b9c9d8;line-height:1.9}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6b56e66;border-radius:30px;padding:6px 12px;color:#f0d69b;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.grid article{padding:14px;border:1px solid var(--line);border-radius:14px;background:#071a2b}
-a{color:#f0d69b}
-input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#071a2b;color:#edf2f8;font:inherit;margin:8px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-button{border:1px solid #e4cb91;border-radius:12px;padding:10px 15px;background:linear-gradient(135deg,#d6b56e,#9d7941);color:#101b27;font:inherit;font-weight:700;cursor:pointer}
-button.secondary{background:#10263b;color:#edf2f8;border-color:#d6b56e66}
-button:disabled{opacity:.5;cursor:not-allowed}
-#videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
-#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:cover;background:#02070d;border-radius:14px;border:1px solid var(--line)}
-#videoGrid audio{display:none}
-#status{min-height:28px;margin-top:12px}
-.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:#f0d69b}
-.hidden{display:none!important}
-@media(max-width:520px){.shell{padding:10px}.top,.hero,.panel,.live-stage{padding:15px}.actions button{flex:1}}
-</style>
+<style>:root{color-scheme:dark;--gold:#e4c98e;--line:rgba(214,224,236,.17);--ink:#f5f6f8;--muted:#aeb8c5}
+body{margin:0!important;background:radial-gradient(ellipse at 78% 5%,rgba(115,135,158,.17),transparent 32%),radial-gradient(ellipse at 12% 28%,rgba(177,142,84,.10),transparent 30%),#080b10!important;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.shell{max-width:1180px;margin:auto;padding:22px clamp(12px,3vw,32px) 48px}
+.top,.hero,.panel,.live-stage{background:linear-gradient(145deg,rgba(22,30,41,.96),rgba(9,14,22,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:16px 0;box-shadow:0 18px 48px #0003}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0d121ad9;backdrop-filter:blur(16px)}
+.brand{font-size:29px;font-weight:800;letter-spacing:-1.5px;color:#f3f4f6}.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);margin-top:3px}
+a{color:var(--gold);text-decoration:none}.section-nav{display:flex;gap:9px;flex-wrap:wrap;padding:4px 0 12px}.section-nav a{padding:9px 14px;border:1px solid var(--line);border-radius:30px;color:#c5ced8;font-size:13px}
+.hero{min-height:310px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:22px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#161e29f7,#090e16eb)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,#e4c98e0f),radial-gradient(ellipse at 78% 50%,#e4c98e1a,transparent 38%)}
+.hero h1{font-size:clamp(36px,5.8vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:16px 0;color:#f3f4f6}.hero .muted{max-width:600px;font-size:15px;line-height:1.9;color:#b5bfca}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:700}
+.hero-art{height:250px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;width:min(27vw,250px);aspect-ratio:1;border:1px solid #e4c98e52;border-radius:50%;transform:rotate(-28deg) scaleY(.58)}.orbit-two{width:min(34vw,320px);border-color:#d6e0ec2b;transform:rotate(36deg) scaleY(.58)}
+.art-core{width:135px;height:135px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f0dfb8,#b18e54 55%,#38414c);box-shadow:0 25px 70px #0007,inset 0 1px #ffffffb3;transform:rotate(-9deg);color:#111820}.art-core span{font:800 52px/1 Arial,sans-serif;letter-spacing:-5px}.art-core small{font:8px Arial,sans-serif;letter-spacing:3px;margin-top:8px}
+.art-chip{position:absolute;padding:10px 13px;border:1px solid #e4c98e47;border-radius:12px;background:#090e16c9;backdrop-filter:blur(12px);font:9px/1.5 Arial,sans-serif;letter-spacing:1.8px;color:#e8d7b4}.chip-top{top:10px;right:0}.chip-bottom{bottom:8px;left:0}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #e4c98e55;border-radius:30px;padding:7px 13px;color:var(--gold);font-size:12px;background:#e4c98e0b}
+h1,h2,h3{color:#f3f4f6}h2{font-size:23px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.grid article{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1e2835cc,#0c121be6)}
+input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#090e16;color:var(--ink);font:inherit;margin:8px 0}label{font-size:13px;color:#d4dbe3}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:1px solid #e4c98e;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#e4c98e,#a98a55);color:#10151d;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#ffffff08;color:#e7ebf0;border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.live-stage{min-height:180px}.live-stage #videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:cover;background:#02070d;border-radius:16px;border:1px solid var(--line)}#videoGrid audio{display:none}
+#status{min-height:28px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}#stageHint{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px}.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:var(--gold);overflow-wrap:anywhere;margin-top:12px}.hidden{display:none!important}
+@media(max-width:700px){.shell{padding:10px 10px 32px}.top,.hero,.panel,.live-stage{padding:17px}.hero{grid-template-columns:1fr;gap:0}.hero-art{height:180px;order:-1}.art-core{width:105px;height:105px;border-radius:28px}.art-core span{font-size:41px}.art-orbit{width:175px}.orbit-two{width:220px}.chip-top{top:0;right:3%}.chip-bottom{bottom:0;left:3%}.hero h1{font-size:39px;letter-spacing:-1px}.actions button{flex:1}.section-nav{gap:6px}.section-nav a{font-size:12px;padding:8px 11px}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
 <script src="./supabase-config.js"></script>
 </head>
 <body><main class="shell">
-<header class="top"><div class="brand">AZi<small>W I S H</small></div><a href="./index.html">⌂ خانه</a></header>
-<nav class="section-nav" aria-label="ناوبری اصلی">
-<a href="./index.html">خانه</a><a href="./community.html">جامعه و ویدئوها</a><a href="./profile.html">پروفایل سازنده</a><a href="./messages.html">پیام‌رسان</a><a href="./culture.html">فرهنگ</a>
-</nav>
-<section class="hero"><span class="status" id="serviceStatus">اتصال امن LiveKit آمادهٔ پیکربندی</span><h1>استودیوی پخش زندهٔ AZi Wish</h1><p class="muted">برای شروع، میزبان باید مجوز پخش داشته باشد و بینندگان با کد اتاق وارد شوند. دسترسی هر شرکت‌کننده از سرور صادر می‌شود.</p></section>
-<section class="panel">
-<h2>شروع پخش یا پیوستن</h2>
-<p class="muted">برای میزبانی، یک اتاق تازه بسازید. کد اتاق را فقط با مخاطبان موردنظر به اشتراک بگذارید. برای تماشا، کد میزبان را وارد کنید.</p>
-<div class="grid">
-<article><h3>میزبان</h3><p class="muted">شروع پخش دوربین و میکروفون. مجوز میزبان باید از طرف مدیریت AZi Wish برای حساب شما فعال شده باشد.</p><div class="actions"><button id="createRoom">ساخت کد اتاق</button><button id="startHost" disabled>شروع پخش زنده</button></div><div id="hostCode" class="code" aria-live="polite"></div></article>
-<article><h3>بیننده</h3><p class="muted">با کد اتاقی که میزبان فرستاده است وارد شوید. بیننده به‌صورت پیش‌فرض اجازهٔ ارسال صدا و تصویر ندارد.</p><label for="roomCode">کد اتاق</label><input id="roomCode" maxlength="32" autocomplete="off" placeholder="کد اتاق را وارد کنید"><div class="actions"><button id="joinRoom">پیوستن به پخش</button></div></article>
-</div>
-<div class="actions"><button id="leaveRoom" class="secondary" disabled>خروج و قطع اتصال</button></div>
-<div id="status" class="muted" role="status" aria-live="polite">برای استفاده، ابتدا وارد حساب AZi Wish شوید.</div>
-</section>
-<section class="live-stage panel"><h2>تصویر زنده</h2><p class="muted" id="stageHint">پس از اتصال، تصویر میزبان در این بخش نمایش داده می‌شود.</p><div id="videoGrid"></div></section>
-<section class="panel"><h2>امنیت و وضعیت اجرا</h2><div class="grid">
-<article><h3>توکن کوتاه‌عمر</h3><p class="muted">توکن اتصال فقط ۵ دقیقه اعتبار اولیه دارد و از Edge Function امن صادر می‌شود.</p></article>
-<article><h3>تفکیک دسترسی</h3><p class="muted">مجوز میزبانی از app_metadata قابل اعتماد خوانده می‌شود؛ کاربر نمی‌تواند با تغییر فرم خود را میزبان کند.</p></article>
-<article><h3>کلیدهای محرمانه</h3><p class="muted">کلید API و Secret در مرورگر یا مخزن GitHub قرار نمی‌گیرند و باید فقط در Secrets سمت سرور ثبت شوند.</p></article>
-</div></section>
-<section class="panel"><h2>قابلیت‌های بعدی</h2><p class="muted">مدیریت ناظر، گزارش تخلف، مسدودسازی، ضبط اختیاری، فهرست پخش‌های عمومی و ابزارهای درآمد سازندگان باید جداگانه پیاده‌سازی و آزمایش شوند.</p><a href="./community.html">رفتن به فید ویدئوها ←</a></section>
+<header class="top"><div class="brand">AZi<small>LIVE · CREATOR STUDIO</small></div><a href="./videos.html">← Back to AZi</a></header>
+<nav class="section-nav" aria-label="Main navigation"><a href="./videos.html">Discover</a><a href="./videos.html#publish">Create</a><a href="./videos.html#my-library">My videos</a><a href="./live.html">Live</a><a href="./profile.html">Profile</a></nav>
+<section class="hero"><div><div class="eyebrow">AZI / REAL-TIME BROADCAST</div><h1>Your moment.<br>Live to the world.</h1><p class="muted">Go live with your audience, share a private room code, or join a creator’s broadcast. A focused studio built for real-time connection.</p><span class="status" id="serviceStatus">LIVEKIT · READY TO CONNECT</span></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-orbit orbit-two"></div><div class="art-core"><span>AZ</span><small>ON AIR</small></div><div class="art-chip chip-top">GO LIVE</div><div class="art-chip chip-bottom">CONNECT IN REAL TIME</div></div></section>
+<section class="panel"><h2>Start or join a live room</h2><p class="muted">Create a room as an approved host, or enter the private room code shared by a host.</p><div class="grid">
+<article><div class="eyebrow">01 / BROADCAST</div><h3>Host a live</h3><p class="muted">Create your private room code, then start your camera and microphone when host access is enabled on your account.</p><div class="actions"><button id="createRoom">Create room code</button><button id="startHost" disabled>Go live</button></div><div id="hostCode" class="code" aria-live="polite"></div></article>
+<article><div class="eyebrow">02 / WATCH</div><h3>Join a stream</h3><p class="muted">Enter the room code from your host. Viewer mode connects you without publishing your camera or microphone.</p><label for="roomCode">Live room code</label><input id="roomCode" maxlength="32" autocomplete="off" placeholder="Enter room code"><div class="actions"><button id="joinRoom">Join live</button></div></article>
+</div><div class="actions"><button id="leaveRoom" class="secondary" disabled>Leave room</button></div><div id="status" class="muted" role="status" aria-live="polite">Sign in to your AZi account to start or join a live room.</div></section>
+<section class="live-stage panel"><div class="eyebrow">LIVE PLAYER</div><h2>Broadcast window</h2><p class="muted" id="stageHint">The live video will appear here after you connect.</p><div id="videoGrid"></div></section>
 </main>
 <script>
 (() => {
