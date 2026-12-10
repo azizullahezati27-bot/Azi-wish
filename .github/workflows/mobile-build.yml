@@ -67,6 +67,19 @@ jobs:
           cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Give debug build a separate package ID
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s2, n = re.subn(r'(?m)^(\\s*applicationId\\s*=?\\s*)["\\']com\\.aziwish\\.app["\\']', r'\\1"com.aziwish.app.debug"', s, count=1)
+          if n != 1:
+              raise SystemExit("Could not safely locate the Android applicationId")
+          p.write_text(s2)
+          print("Debug applicationId set to com.aziwish.app.debug")
+          PY
       - name: Build debug APK
         working-directory: android
         run: |
