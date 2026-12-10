@@ -35,14 +35,21 @@ AZi Platform is the central product and technical coordination layer for the AZi
 - Test destructive media cleanup with non-production fixtures before enabling or changing schedules.
 
 ## Immediate work queue
-- [ ] Inventory root files, build scripts, Capacitor configuration, and GitHub Actions.
+- [x] Inventory root files, build scripts, Capacitor configuration, and GitHub Actions. Confirmed `package.json`, `capacitor.config.ts`, `scripts/build-web.mjs`, and `.github/workflows/mobile-build.yml`.
 - [ ] Add a reproducible Supabase CLI configuration and migration workflow without exposing secrets.
 - [ ] Review all SECURITY DEFINER functions and their authorization checks.
 - [ ] Review tables flagged by Supabase advisors and write least-privilege RLS policies.
 - [ ] Enable leaked-password protection after confirming the Auth configuration and compatibility.
 - [ ] Trace `azi-live-token` 403 responses and verify the intended caller/authentication flow.
 - [ ] Run two-account end-to-end tests for login, posts, messages, groups, and calls.
-- [ ] Produce Android debug build and installation test; then plan signed AAB and iOS archive.
+- [ ] Produce Android debug build and installation test; then plan signed AAB and iOS archive. A GitHub Actions run on `feature/azi-wish-android-wrapper` completed the Android debug APK job successfully on 2026-12-10 and uploaded artifact `azi-wish-android-debug`; the iOS simulator job was cancelled, so iOS is not verified.
+
+## Repository and build findings (2026-12-10)
+- The repository has a Supabase migrations directory with 13 SQL migrations and a `supabase/SETUP.md` guide, but no `supabase/config.toml` was found on `main`.
+- The mobile workflow builds an Android debug APK and an unsigned iOS simulator app. It currently uses `npm install` and runs `npx cap add android` / `npx cap add ios` during CI.
+- A recent Android job succeeded and uploaded a debug APK artifact; this proves CI packaging, not installation on a physical device or production readiness.
+- The corresponding iOS simulator job was cancelled. No signed iOS archive or App Store package has been verified.
+- `logo.png` and `logo (1).png` are each 1 byte in the repository listing; verify whether these are placeholders before relying on them.
 
 ## Change control
 Changes to production data access, authentication settings, billing, storage deletion, or secrets require a backup/recovery plan and a focused test. Prefer a feature branch and pull request for application code. No release is considered complete until the deployed build and its core user journeys are tested.
