@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { access, cp, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,13 +36,10 @@ async function copyAssets(source, destination) {
 
 await copyAssets(repoRoot, output);
 
-const required = ['index.html'];
-for (const file of required) {
-  try {
-    await cp(path.join(output, file), path.join(output, file));
-  } catch {
-    throw new Error(`Required AZi Wish web entry point is missing: ${file}`);
-  }
+try {
+  await access(path.join(output, 'index.html'));
+} catch {
+  throw new Error('Required AZi Wish web entry point is missing: index.html');
 }
 
 console.log('AZi Wish web assets copied into the mobile bundle.');
