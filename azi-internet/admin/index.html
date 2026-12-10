@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>AZi Internet | Admin</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#26364d;--text:#eef4fb;--muted:#9aabc0;--accent:#d7b66d;--good:#62c59a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-weight:750;letter-spacing:.08em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px}
+    main{max-width:1120px;margin:32px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+    h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.muted{color:var(--muted)}
+    .notice{border:1px solid #806b3e;background:#2a2418;color:#f0dfb5;padding:12px 14px;border-radius:12px;margin:22px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .metric{font-size:28px;font-weight:700;margin-top:8px}.section{margin-top:30px}.section h2{font-size:19px}
+    table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+    .table-wrap{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .status{color:var(--accent)}footer{padding:30px 5vw;color:var(--muted);font-size:12px}
+    @media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{margin-top:22px}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">AZi <span>INTERNET</span></div><div class="tag">ADMIN CONSOLE · PROTOTYPE</div></header>
+  <main>
+    <div class="intro"><div><h1>Operations overview</h1><div class="muted">Manage partner networks, bundles, and customer orders.</div></div><div class="tag">Demo data only · No live systems connected</div></div>
+    <div class="notice">Prototype only. This dashboard is not connected to telecom operators, payments, or customer accounts. Do not enter real personal or payment information.</div>
+    <div class="grid">
+      <section class="card"><div class="muted">Partner networks</div><div class="metric">0</div><div class="tag">No signed integrations yet</div></section>
+      <section class="card"><div class="muted">Available bundles</div><div class="metric">0</div><div class="tag">Awaiting verified provider catalogue</div></section>
+      <section class="card"><div class="muted">Orders today</div><div class="metric">0</div><div class="tag">No live transactions</div></section>
+      <section class="card"><div class="muted">Provider status</div><div class="metric status">Not connected</div><div class="tag">Sandbox credentials not configured</div></section>
+    </div>
+    <section class="section"><h2>Partner onboarding</h2><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Agreement</th><th>API</th><th>Status</th></tr></thead><tbody><tr><td>Operator / aggregator 1</td><td>Pending</td><td>Not received</td><td class="status">Not started</td></tr><tr><td>Operator / aggregator 2</td><td>Pending</td><td>Not received</td><td class="status">Not started</td></tr></tbody></table></div></section>
+    <section class="section"><h2>Next operational steps</h2><div class="card"><ol><li>Verify partner authorization and contract.</li><li>Receive API documentation and sandbox access.</li><li>Test bundle lookup, purchase, activation, and reversal.</li><li>Configure role-based admin access and audit logging.</li><li>Complete legal, privacy, security, and payment reviews.</li></ol></div></section>
+  </main>
+  <footer>AZi Wish · AZi Internet · Internal planning prototype</footer>
+</body>
+</html>
