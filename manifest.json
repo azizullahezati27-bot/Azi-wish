@@ -1,14 +1,21 @@
 {
-  "name":"AZi",
-  "short_name":"AZi",
-  "description":"AZi — your world, in motion.",
-  "start_url":"./index.html",
-  "scope":"./",
-  "display":"standalone",
-  "orientation":"portrait",
-  "background_color":"#090b14",
-  "theme_color":"#090b14",
-  "lang":"en",
-  "dir":"ltr",
-  "icons":[{"src":"./icon.svg?v=20261209","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "name": "AZi",
+  "short_name": "AZi",
+  "description": "AZi — video, creators and live broadcasts.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icon.svg?v=20261210-A",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
