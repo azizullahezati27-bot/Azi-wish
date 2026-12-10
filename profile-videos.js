@@ -47,7 +47,7 @@
       .select('id,user_id,object_path,title,description,visibility,mime_type,file_size,created_at,views_count,downloads_count')
       .order('created_at',{ascending:false});
     if(error){host.append(node('p','user-videos-muted','Could not load videos: '+error.message));return}
-    if(!data?.length){host.append(node('p','user-videos-muted','You have not saved or published any videos yet.'));return}
+    if(!data?.length){host.append(node('p','user-videos-muted','هنوز ویدئو نیست'));return}
     for(const item of data){
       const card=node('article','user-video-card');
       const heading=node('h3','',item.title||'Untitled video');
