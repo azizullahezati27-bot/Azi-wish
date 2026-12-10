@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0f">
+<meta name="description" content="Explore AZi global membership plans.">
+<title>AZi Membership</title>
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#090b0f;--panel:#171b22;--ink:#f4f6f8;--muted:#a5adb8;--line:rgba(205,214,225,.16);--accent:#dbe1e8}
+:root[data-theme="light"]{color-scheme:light;--bg:#eef1f4;--panel:#fff;--ink:#171b21;--muted:#66717e;--line:rgba(48,58,70,.15);--accent:#303945}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29313c,transparent 55%),var(--bg);color:var(--ink);font:15px/1.7 Inter,"Segoe UI",Arial,sans-serif}
+header{padding:15px max(18px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#090b0fe8;position:sticky;top:0;backdrop-filter:blur(16px);z-index:3}
+.brand{font-weight:800;font-size:24px;letter-spacing:.5px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
+a{color:inherit;text-decoration:none}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a,.theme{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--panel);font:inherit}
+main{max-width:1080px;margin:auto;padding:30px 16px 70px}.intro{text-align:center;padding:35px 10px 25px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--muted)}h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:12px 0}p{color:var(--muted)}.intro p{max-width:650px;margin:0 auto}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:28px 0}
+.plan{border:1px solid var(--line);border-radius:22px;padding:23px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 95%,transparent),color-mix(in srgb,var(--panel) 75%,transparent));box-shadow:0 16px 45px #0002;display:flex;flex-direction:column;min-height:330px}
+.plan h2{margin:0;font-size:22px}.price{font-size:29px;font-weight:750;margin:12px 0 2px}.period{font-size:12px;color:var(--muted)}.features{padding-left:20px;color:var(--muted);flex:1}.features li{margin:8px 0}.state{font-size:11px;letter-spacing:.6px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;display:inline-block;width:max-content;color:var(--muted)}.plan.current{border-color:#b7c2d0}.notice,.account{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);margin:18px 0}.notice strong{color:var(--ink)}#status{min-height:25px;color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.intro{padding-top:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./videos.html">AZi<small>GLOBAL MEMBERSHIP</small></a><nav class="nav"><a href="./videos.html">Watch</a><a href="./profile.html">Profile</a><button class="theme" id="themeToggle" type="button">Theme</button></nav></header>
+<main>
+<section class="intro"><div class="eyebrow">AZI · MEMBERSHIP</div><h1>Choose your place in AZi.</h1><p>One global platform for viewers and creators. Membership options are shown transparently; paid plans will remain unavailable until pricing, payment and regional requirements are ready.</p></section>
+<section class="plans" id="plans" aria-live="polite"><article class="plan"><span class="state">LOADING</span><h2>Membership plans</h2><p>Loading the current catalog…</p></article></section>
+<section class="account"><h2>Your membership</h2><p id="accountStatus">Checking your account…</p><div id="subscriptionInfo"></div></section>
+<section class="notice"><strong>Payments are not enabled.</strong><p>AZi Plus and AZi Creator are catalog entries only. No purchase, billing or payout is available from this page. Prices and paid features must be confirmed before launch.</p></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main><footer>AZi · A world of video</footer>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),cfg=window.AZI_SUPABASE_CONFIG;
+ const theme=localStorage.getItem('azi-theme');if(theme==='light')document.documentElement.dataset.theme='light';
+ $('themeToggle').addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';localStorage.setItem('azi-theme',light?'light':'dark')});
+ const labels={free:'Free access for viewers',plus:'Additional member features are planned',creator:'Creator tools and monetization application access'};
+ const featureLabel=s=>String(s).replace(' (planned)',' · planned');
+ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+ function renderPlans(rows){
+  const host=$('plans');host.replaceChildren();
+  if(!rows.length){host.append(node('p','notice','No membership plans are currently available.'));return}
+  rows.forEach(plan=>{
+   const card=node('article','plan'+(plan.plan_code==='free'?' current':''));
+   card.append(node('span','state',plan.plan_code==='free'?'AVAILABLE':'COMING SOON'),node('h2','',plan.display_name));
+   card.append(node('div','price',plan.monthly_price_usd===null?'Price to be announced':plan.monthly_price_usd===0?'Free':'$'+Number(plan.monthly_price_usd).toFixed(2)));
+   card.append(node('div','period',plan.monthly_price_usd===0?'No subscription fee':'USD · monthly price not finalized'));
+   card.append(node('p','',labels[plan.plan_code]||'Membership plan'));
+   const ul=node('ul','features');(Array.isArray(plan.features)?plan.features:[]).forEach(item=>ul.append(node('li','',featureLabel(item))));
+   card.append(ul);host.append(card);
+  });
+ }
+ async function init(){
+  if(!window.supabase||!cfg?.url||!cfg?.anonKey){$('status').textContent='AZi database configuration is missing.';return}
+  const db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const plans=await db.from('azi_membership_plans').select('plan_code,display_name,monthly_price_usd,features,is_available').eq('is_available',true).order('monthly_price_usd',{ascending:true,nullsFirst:false});
+  if(plans.error){$('plans').textContent='Could not load membership plans. Please refresh later.';$('status').textContent=plans.error.message;return}
+  renderPlans(plans.data||[]);
+  const sessionResult=await db.auth.getSession();
+  if(sessionResult.error){$('accountStatus').textContent='Could not check your sign-in status.';return}
+  const session=sessionResult.data.session;
+  if(!session){$('accountStatus').textContent='Sign in to see your membership status.';return}
+  $('accountStatus').textContent='Signed in. Your subscription records are private to your account.';
+  const sub=await db.from('azi_user_subscriptions').select('plan_code,status,current_period_end,created_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if(sub.error){$('subscriptionInfo').textContent='Membership status is temporarily unavailable.';return}
+  if(!sub.data){$('subscriptionInfo').textContent='No subscription is active on this account. AZi Free remains available.';return}
+  const d=sub.data;$('subscriptionInfo').textContent='Plan: '+d.plan_code.toUpperCase()+' · Status: '+d.status+(d.current_period_end?' · Ends: '+new Date(d.current_period_end).toLocaleDateString():'');
+ }
+ init().catch(e=>{$('status').textContent='Unable to load membership: '+e.message});
+})();
+</script>
+</body></html>
