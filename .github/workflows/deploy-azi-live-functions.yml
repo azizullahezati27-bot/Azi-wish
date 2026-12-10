@@ -1,4 +1,4 @@
-name: Deploy AZi live Edge Functions
+name: Deploy AZi live and call Edge Functions
 
 on:
   workflow_dispatch:
@@ -32,3 +32,8 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy azi-live-discovery --project-ref vwapnekvffclveogeqkm
+
+      - name: Deploy secure call ICE configuration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy azi-call-ice-config --project-ref vwapnekvffclveogeqkm
