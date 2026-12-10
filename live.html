@@ -66,11 +66,22 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
    const client = window.supabase.createClient(config.url, config.anonKey, {auth:{persistSession:true,autoRefreshToken:true}});
    const {data:{session},error} = await client.auth.getSession();
    if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi وارد حساب شوید.");
-   const controller = new AbortController();\n   const timeoutId = setTimeout(() => controller.abort(), 15000);\n   let response;\n   try { response = await fetch(config.url + "/functions/v1/azi-live-token", {
-     method:"POST",
-     headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
-     body:JSON.stringify({roomCode,role})
-   });
+   const controller = new AbortController();
+   const timeoutId = setTimeout(() => controller.abort(), 15000);
+   let response;
+   try {
+     response = await fetch(config.url + "/functions/v1/azi-live-token", {
+       method:"POST",
+       headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
+       body:JSON.stringify({roomCode,role}),
+       signal:controller.signal
+     });
+   } catch (error) {
+     if (error.name === "AbortError") throw new Error("اتصال به سرور بیش از ۱۵ ثانیه طول کشید. اینترنت را بررسی و دوباره تلاش کنید.");
+     throw new Error("ارتباط با سرور برقرار نشد. اینترنت یا VPN را بررسی کنید و دوباره تلاش کنید.");
+   } finally {
+     clearTimeout(timeoutId);
+   }
    const result = await response.json().catch(()=>({}));
    if (!response.ok) throw new Error(result.error || "گرفتن مجوز پخش ناموفق شد.");
    return result;
