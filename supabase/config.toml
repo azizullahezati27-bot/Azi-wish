@@ -1,3 +1,6 @@
 # Supabase CLI project configuration for AZi Wish.
 # Link this project with `supabase link` before running remote migrations.
 project_id = "vwapnekvffclveogeqkm"
+
+[functions.azi-call-ice-config]
+verify_jwt = true
