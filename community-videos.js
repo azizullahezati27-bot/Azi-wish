@@ -33,15 +33,15 @@
  }
  async function shareVideo(item,button){const original=button.textContent;button.disabled=true;button.textContent='Preparing…';try{const {data,error}=await db.storage.from(bucket).createSignedUrl(item.object_path,7*24*60*60);if(error||!data?.signedUrl)throw error||new Error('پیوند ساخته نشد');const payload={title:item.title||'ویدئوی AZi Wish',text:item.description||'ویدئو در AZi Wish',url:data.signedUrl};if(navigator.share)await navigator.share(payload);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.signedUrl);button.textContent='Link copied'}else{const field=el('input','community-video-share-link');field.type='text';field.readOnly=true;field.value=data.signedUrl;field.setAttribute('aria-label','پیوند Share ویدئو');button.parentElement.append(field);field.focus();field.select();button.textContent='Link ready'}}catch(e){if(e?.name!=='AbortError'){button.title=e.message||'خطا در Share';button.textContent='Try again'}}finally{button.disabled=false;setTimeout(()=>{if(button.isConnected)button.textContent=original},2500)}}
  async function init(){
-  if(!window.supabase||!cfg?.url||!cfg?.anonKey){host.textContent='Community videos are unavailable.';return}
+  if(!window.supabase||!cfg?.url||!cfg?.anonKey){host.textContent='ویدئوهای جامعه در دسترس نیستند.';return}
   db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data:auth,error:authError}=await db.auth.getSession();
-  if(authError||!auth.session){host.textContent='Sign in to view community videos.';return}
+  if(authError||!auth.session){host.textContent='برای دیدن ویدئوها وارد حساب شوید.';return}
   const {data:videos,error}=await db.from('azi_user_videos')
    .select('id,user_id,object_path,title,description,mime_type,file_size,created_at,views_count,downloads_count')
    .eq('visibility','public').order('created_at',{ascending:false}).limit(40);
-  if(error){host.textContent='Could not load published videos: '+error.message;return}
-  if(!videos?.length){host.textContent='No public videos have been published yet.';return}
+  if(error){host.textContent='بارگذاری ویدئوها ممکن نشد: '+error.message;return}
+  if(!videos?.length){host.textContent='هنوز ویدئو نیست';return}
   const ids=[...new Set(videos.map(v=>v.user_id))];
   const {data:profiles}=await db.from('profiles').select('id,display_name,username').in('id',ids);
   const people=new Map((profiles||[]).map(p=>[p.id,p.display_name||p.username||'AZi creator']));
