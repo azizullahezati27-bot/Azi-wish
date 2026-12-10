@@ -2,199 +2,90 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b10"><meta name="description" content="AZi Live creator studio">
-<title>AZi Live</title>
-<link rel="stylesheet" href="./sections.css?v=20261209-3">
-<link rel="stylesheet" href="./interactions.css?v=20261207-10">
-<style>:root{color-scheme:dark;--gold:#d6ad55;--violet:#a7adff;--line:rgba(214,224,236,.17);--ink:#f5f6f8;--muted:#aeb8c5}
-body{margin:0!important;background:radial-gradient(ellipse at 78% 5%,rgba(115,135,158,.17),transparent 32%),radial-gradient(ellipse at 12% 28%,rgba(177,142,84,.10),transparent 30%),#080b10!important;color:var(--ink);font-family:Inter,system-ui,sans-serif}
-.shell{max-width:1180px;margin:auto;padding:22px clamp(12px,3vw,32px) 48px}
-.top,.hero,.panel,.live-stage{background:linear-gradient(145deg,rgba(22,30,41,.96),rgba(9,14,22,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:16px 0;box-shadow:0 18px 48px #0003}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0d121ad9;backdrop-filter:blur(16px)}
-.brand{font-size:29px;font-weight:800;letter-spacing:-1.5px;color:#f3f4f6}.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);margin-top:3px}
-a{color:var(--gold);text-decoration:none}.section-nav{display:flex;gap:9px;flex-wrap:wrap;padding:4px 0 12px}.section-nav a{padding:9px 14px;border:1px solid var(--line);border-radius:30px;color:#c5ced8;font-size:13px}
-.hero{min-height:310px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:22px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#161e29f7,#090e16eb)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,#a7adff0f),radial-gradient(ellipse at 78% 50%,#a7adff1a,transparent 38%)}
-.hero h1{font-size:clamp(36px,5.8vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:16px 0;color:#f3f4f6}.hero .muted{max-width:600px;font-size:15px;line-height:1.9;color:#b5bfca}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:700}
-.hero-art{height:250px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;width:min(27vw,250px);aspect-ratio:1;border:1px solid #a7adff52;border-radius:50%;transform:rotate(-28deg) scaleY(.58)}.orbit-two{width:min(34vw,320px);border-color:#d6e0ec2b;transform:rotate(36deg) scaleY(.58)}
-.art-core{width:135px;height:135px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#f0dfb8,#6e77e9 55%,#38414c);box-shadow:0 25px 70px #0007,inset 0 1px #ffffffb3;transform:rotate(-9deg);color:#111820}.art-core span{font:800 52px/1 Arial,sans-serif;letter-spacing:-5px}.art-core small{font:8px Arial,sans-serif;letter-spacing:3px;margin-top:8px}
-.art-chip{position:absolute;padding:10px 13px;border:1px solid #a7adff47;border-radius:12px;background:#090e16c9;backdrop-filter:blur(12px);font:9px/1.5 Arial,sans-serif;letter-spacing:1.8px;color:#e8d7b4}.chip-top{top:10px;right:0}.chip-bottom{bottom:8px;left:0}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #a7adff55;border-radius:30px;padding:7px 13px;color:var(--gold);font-size:12px;background:#a7adff0b}
-h1,h2,h3{color:#f3f4f6}h2{font-size:23px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.grid article{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1e2835cc,#0c121be6)}
-input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#090e16;color:var(--ink);font:inherit;margin:8px 0}label{font-size:13px;color:#d4dbe3}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:1px solid #a7adff;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#a7adff,#a98a55);color:#10151d;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#ffffff08;color:#e7ebf0;border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-.live-stage{min-height:180px}.live-stage #videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:cover;background:#02070d;border-radius:16px;border:1px solid var(--line)}#videoGrid audio{display:none}
-#status{min-height:28px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;overflow-wrap:anywhere}#status[data-state="error"]{border-color:#d97777;color:#ffd0d0;background:#7f1d1d22}#status[data-state="success"]{border-color:#5ca987;color:#b9f4d7;background:#14532d22}#status[data-state="loading"]{border-color:#a7adff88;color:#dce0ff} [dir="rtl"] .shell{text-align:right}[dir="rtl"] .code{direction:ltr;text-align:left}[dir="rtl"] .section-nav{justify-content:flex-start}[dir="rtl"] .hero-art{direction:ltr}#stageHint{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px}.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:var(--gold);overflow-wrap:anywhere;margin-top:12px}.hidden{display:none!important}
-@media(max-width:700px){.shell{padding:10px 10px 32px}.top,.hero,.panel,.live-stage{padding:17px}.hero{grid-template-columns:1fr;gap:0}.hero-art{height:180px;order:-1}.art-core{width:105px;height:105px;border-radius:28px}.art-core span{font-size:41px}.art-orbit{width:175px}.orbit-two{width:220px}.chip-top{top:0;right:3%}.chip-bottom{bottom:0;left:3%}.hero h1{font-size:39px;letter-spacing:-1px}.actions button{flex:1}.section-nav{gap:6px}.section-nav a{font-size:12px;padding:8px 11px}}</style>
+<meta name="theme-color" content="#090b0f"><title>AZi Live</title>
+<link rel="stylesheet" href="./sections.css?v=20261211-17">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
-<script src="./supabase-config.js"></script>
-<link rel="stylesheet" href="./sections.css?v=20261209-3">
-<script src="./auth-guard.js"></script>
+<script src="./supabase-config.js"></script><script src="./auth-guard.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b0f;color:#f4f6f8;font:15px/1.7 Inter,Arial,sans-serif}.shell{max-width:900px;margin:auto;padding:18px}.top,.panel{background:#121821;border:1px solid #ffffff20;border-radius:16px;padding:18px;margin:14px 0}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:800}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#c4a66f}a{color:#d6bd8a}h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:0 0 8px}.muted{color:#aeb8c5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}button{border:1px solid #d6bd8a;border-radius:10px;padding:11px 16px;background:#d6bd8a;color:#111820;font:inherit;font-weight:700}button.secondary{background:#171f2a;color:#f4f6f8;border-color:#ffffff30}button:disabled{opacity:.45}#status{padding:12px;border:1px solid #ffffff20;border-radius:10px;overflow-wrap:anywhere}#status[data-state=error]{color:#ffcaca;border-color:#b66}#status[data-state=success]{color:#b9f4d7;border-color:#5ca987}#liveRooms{display:grid;gap:10px}.room-card{padding:14px;border:1px solid #ffffff20;border-radius:12px;background:#0c121a}.room-card button{margin-top:8px}#videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}#videoGrid audio{display:none}.invite{display:block;margin:8px 0;overflow-wrap:anywhere}@media(max-width:600px){.shell{padding:10px}.top,.panel{padding:14px}h1{font-size:25px}}
+</style>
 </head>
 <body><main class="shell">
-<header class="top"><div class="brand">AZi<small>LIVE · CREATOR STUDIO</small></div><a href="./videos.html">← Back to AZi</a></header>
-<nav class="section-nav" aria-label="Main navigation"><a href="./videos.html">Discover</a><a href="./videos.html#publish">Create</a><a href="./videos.html#my-library">My videos</a><a href="./live.html">Live</a><a href="./profile.html">Profile</a></nav>
-<section class="hero"><div><div class="eyebrow">AZI / REAL-TIME BROADCAST</div><h1>Your moment.<br>Live to the world.</h1><p class="muted">Go live with your audience, share a private room code, or join a creator’s broadcast. A focused studio built for real-time connection.</p><span class="status" id="serviceStatus">LIVEKIT · READY TO CONNECT</span></div><div class="hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-orbit orbit-two"></div><div class="art-core"><span>AZ</span><small>ON AIR</small></div><div class="art-chip chip-top">GO LIVE</div><div class="art-chip chip-bottom">CONNECT IN REAL TIME</div></div></section>
-<section class="panel"><h2>Start or join a live room</h2><p class="muted">Create a room as an approved host, or enter the private room code shared by a host.</p><div class="grid">
-<article><div class="eyebrow">01 / BROADCAST</div><h3>Host a live</h3><p class="muted">Create your private room code, then start your camera and microphone when host access is enabled on your account.</p><div class="actions"><button id="createRoom">Create room code</button><button id="startHost" disabled>Go live</button></div><div id="hostCode" class="code" aria-live="polite"></div></article>
-<article><div class="eyebrow">02 / WATCH</div><h3>Join a stream</h3><p class="muted">Enter the room code from your host. Viewer mode connects you without publishing your camera or microphone.</p><label for="roomCode">Live room code</label><input id="roomCode" maxlength="32" autocomplete="off" placeholder="Enter room code"><div class="actions"><button id="joinRoom">Join live</button></div></article>
-</div><div class="actions"><button id="leaveRoom" class="secondary" disabled>Leave room</button></div><div id="status" class="muted" role="status" aria-live="polite">Sign in to your AZi account to start or join a live room.</div></section>
-<section class="panel" id="liveDirectory"><div class="section-head"><div><h2>Live now</h2><p class="muted">Discover broadcasts that are currently online.</p></div><button class="secondary" id="refreshLive" type="button">Refresh</button></div><div id="liveRooms" class="grid" aria-live="polite"><p class="muted">Loading live broadcasts…</p></div></section>
-<section class="live-stage panel"><div class="eyebrow">LIVE PLAYER</div><h2>Broadcast window</h2><p class="muted" id="stageHint">The live video will appear here after you connect.</p><div id="videoGrid"></div></section>
+<header class="top"><div class="brand">AZi<small>LIVE</small></div><a href="./videos.html">Back to AZi</a></header>
+<section class="panel"><h1>Live broadcast</h1><p class="muted">Start with one tap. AZi creates the room and invitation link automatically. Viewers can join from the live list or invitation link.</p><div class="actions"><button id="startLive">Start live</button><button id="leaveLive" class="secondary" disabled>Leave</button></div><div id="invite"></div><p id="status" role="status" aria-live="polite">Sign in to start or watch a broadcast.</p></section>
+<section class="panel"><div class="actions" style="justify-content:space-between"><h2>Live now</h2><button id="refreshLive" class="secondary">Refresh</button></div><div id="liveRooms" class="muted">Loading live broadcasts…</div></section>
+<section class="panel"><h2>Broadcast player</h2><p id="stageHint" class="muted">Video appears here after connection.</p><div id="videoGrid"></div></section>
 </main>
 <script>
-(() => {
- const config = window.AZI_SUPABASE_CONFIG || {};
- const client = window.supabase?.createClient && config.url && config.anonKey
-   ? window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true}})
-   : null;
- const status = document.getElementById("status");
- const codeInput = document.getElementById("roomCode");
- const createButton = document.getElementById("createRoom");
- const hostButton = document.getElementById("startHost");
- const joinButton = document.getElementById("joinRoom");
- const leaveButton = document.getElementById("leaveRoom");
- const codeLabel = document.getElementById("hostCode");
- const videoGrid = document.getElementById("videoGrid");
- const stageHint = document.getElementById("stageHint");
- let room = null;
- let pendingHostCode = "";
- const say = (message, state = "info") => { status.textContent = message; status.dataset.state = state; };
- const makeCode = () => crypto.randomUUID().replace(/-/g,"").slice(0,32);
- const cleanView = () => { videoGrid.replaceChildren(); stageHint.classList.remove("hidden"); };
-
- async function getAccess(roomCode, role) {
-   if (!config.url || !config.anonKey || !window.supabase?.createClient) throw new Error("تنظیمات عمومی Supabase کامل نیست.");
-   const client = window.supabase.createClient(config.url, config.anonKey, {auth:{persistSession:true,autoRefreshToken:true}});
-   const {data:{session},error} = await client.auth.getSession();
-   if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi وارد حساب شوید.");
-   const controller = new AbortController();
-   const timeoutId = setTimeout(() => controller.abort(), 15000);
-   let response;
-   try {
-     response = await fetch(config.url + "/functions/v1/azi-live-token", {
-       method:"POST",
-       headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
-       body:JSON.stringify({roomCode,role}),
-       signal:controller.signal
-     });
-   } catch (error) {
-     if (error.name === "AbortError") throw new Error("اتصال به سرور بیش از ۱۵ ثانیه طول کشید. اینترنت را بررسی و دوباره تلاش کنید.");
-     throw new Error("ارتباط با سرور برقرار نشد. اینترنت یا VPN را بررسی کنید و دوباره تلاش کنید.");
-   } finally {
-     clearTimeout(timeoutId);
+'use strict';
+(()=>{
+ const cfg=window.AZI_SUPABASE_CONFIG||{};
+ const db=window.AZI_SUPABASE_CLIENT||(window.supabase?.createClient&&cfg.url&&cfg.anonKey?window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}}):null);
+ const $=id=>document.getElementById(id),say=(msg,state='info')=>{$('status').textContent=msg;$('status').dataset.state=state};
+ let room=null,activeCode='';
+ const makeCode=()=>crypto.randomUUID().replace(/-/g,'').slice(0,32);
+ function clearPlayer(){$('videoGrid').replaceChildren();$('stageHint').hidden=false}
+ function attach(track,participant){const node=track.attach();if(track.kind==='video'){node.autoplay=true;node.playsInline=true;node.setAttribute('aria-label','AZi live video');$('videoGrid').append(node);$('stageHint').hidden=true}else{node.autoplay=true;node.hidden=true;$('videoGrid').append(node)}}
+ async function access(roomCode,role){
+  if(!db||!cfg.url||!cfg.anonKey)throw new Error('AZi server configuration is missing.');
+  const {data:{session},error}=await db.auth.getSession();
+  if(error||!session?.access_token)throw new Error('Sign in to your AZi account first.');
+  const response=await fetch(cfg.url+'/functions/v1/azi-live-token',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.anonKey,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({roomCode,role})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||'Live access could not be created.');
+  return payload;
+ }
+ async function connect(code,role){
+  if(!window.LivekitClient?.Room)throw new Error('Live connection library did not load.');
+  if(room)await room.disconnect();
+  say('Connecting securely…','loading');
+  const grant=await access(code,role);
+  room=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+  room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attach(track,participant));
+  room.on(LivekitClient.RoomEvent.TrackUnsubscribed,track=>track.detach().forEach(node=>node.remove()));
+  room.on(LivekitClient.RoomEvent.Disconnected,()=>{room=null;$('leaveLive').disabled=true;$('startLive').disabled=false;clearPlayer()});
+  await room.connect(grant.serverUrl,grant.token);
+  if(grant.role==='host'){
+   await room.localParticipant.setCameraEnabled(true);
+   await room.localParticipant.setMicrophoneEnabled(true);
+   for(const publication of room.localParticipant.videoTrackPublications.values())if(publication.track)attach(publication.track,room.localParticipant);
+   const url=new URL(location.href);url.searchParams.set('room',code);
+   const link=document.createElement('a');link.className='invite';link.href=url.toString();link.textContent='Broadcast invitation link';
+   const copy=document.createElement('button');copy.className='secondary';copy.textContent='Copy invitation';
+   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url.toString());say('Invitation link copied.','success')}catch{say('Copy is unavailable. Select the invitation link above.','error')}});
+   $('invite').replaceChildren(link,copy);
+   say('You are live. Share the invitation link.','success');
+  }else say('Connected to the live broadcast.','success');
+  activeCode=code;$('leaveLive').disabled=false;$('startLive').disabled=true;
+ }
+ async function loadRooms(){
+  const target=$('liveRooms');
+  try{
+   if(!db)throw new Error('AZi server configuration is missing.');
+   const {data:{session},error}=await db.auth.getSession();
+   if(error||!session?.access_token)throw new Error('Sign in to discover live broadcasts.');
+   const response=await fetch(cfg.url+'/functions/v1/azi-live-discovery',{headers:{'apikey':cfg.anonKey,'Authorization':'Bearer '+session.access_token}});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.error||'Live list is unavailable.');
+   target.replaceChildren();
+   if(!Array.isArray(payload.rooms)||!payload.rooms.length){target.textContent='No one is live right now.';return}
+   for(const item of payload.rooms){
+    const card=document.createElement('article');card.className='room-card';
+    const title=document.createElement('strong');title.textContent='AZi live broadcast';
+    const detail=document.createElement('p');detail.className='muted';detail.textContent=(item.participantCount||1)+' participant(s)';
+    const join=document.createElement('button');join.textContent='Join live';
+    join.addEventListener('click',async()=>{try{await connect(item.roomCode,'viewer')}catch(error){say(error.message||'Could not join this broadcast.','error')}});
+    card.append(title,detail,join);target.append(card);
    }
-   const result = await response.json().catch(()=>({}));
-   if (!response.ok) throw new Error(result.error || "گرفتن مجوز پخش ناموفق شد.");
-   return result;
+  }catch(error){target.textContent=error.message||'Live list is unavailable.'}
  }
-
- function attachTrack(track, participant) {
-   const element = track.attach();
-   if (track.kind === "video") {
-     element.autoplay = true; element.playsInline = true;
-     element.setAttribute("aria-label", participant.identity === room?.localParticipant.identity ? "تصویر میزبان" : "تصویر شرکت‌کننده");
-     videoGrid.appendChild(element);
-     stageHint.classList.add("hidden");
-   } else {
-     element.autoplay = true;
-     element.className = "hidden";
-     videoGrid.appendChild(element);
-   }
- }
-
- async function connect(roomCode, role) {
-   if (!window.LivekitClient?.Room) throw new Error("کتابخانهٔ LiveKit بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.");
-   if (room) await disconnect();
-   say("در حال بررسی حساب و دریافت مجوز امن...", "loading");
-   const access = await getAccess(roomCode, role);
-   room = new LivekitClient.Room({adaptiveStream:true,dynacast:true});
-   room.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => attachTrack(track, participant));
-   room.on(LivekitClient.RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach(el=>el.remove()));
-   room.on(LivekitClient.RoomEvent.Disconnected, () => { room=null; leaveButton.disabled=true; cleanView(); });
-   say("در حال اتصال به اتاق زنده...", "loading");
-   await room.connect(access.serverUrl, access.token);
-   if (access.role === "host") {
-     await room.localParticipant.setCameraEnabled(true);
-     await room.localParticipant.setMicrophoneEnabled(true);
-     for (const publication of room.localParticipant.videoTrackPublications.values()) {
-       if (publication.track) attachTrack(publication.track, room.localParticipant);
-     }
-     say("پخش زنده آغاز شد. کد اتاق را با بینندگان به اشتراک بگذارید.", "success");
-   } else {
-     say("به پخش زنده پیوستید. برای دریافت تصویر میزبان چند لحظه صبر کنید.", "success");
-   }
-   leaveButton.disabled=false;
-   createButton.disabled=true; hostButton.disabled=true; joinButton.disabled=true;
- }
-
- async function loadLiveRooms() {
-   const target=document.getElementById("liveRooms");
-   if(!target)return;
-   try {
-     const {data:{session},error}=await client.auth.getSession();
-     if(error||!session?.access_token){target.textContent="Sign in to discover live broadcasts.";return;}
-     const response=await fetch(config.url+"/functions/v1/azi-live-discovery",{
-       method:"GET",
-       headers:{"apikey":config.anonKey,"Authorization":"Bearer "+session.access_token}
-     });
-     const payload=await response.json().catch(()=>({}));
-     if(!response.ok)throw new Error(payload.error||("Live directory unavailable (HTTP "+response.status+")."));
-     target.replaceChildren();
-     if(!Array.isArray(payload.rooms)||payload.rooms.length===0){
-       const empty=document.createElement("p");empty.className="muted";empty.textContent="No one is broadcasting right now. Check again shortly.";target.appendChild(empty);return;
-     }
-     for(const item of payload.rooms){
-       const card=document.createElement("article");
-       const title=document.createElement("h3");title.textContent="AZi live broadcast";
-       const detail=document.createElement("p");detail.className="muted";detail.textContent=(item.participantCount||1)+" participant(s) · Live now";
-       const button=document.createElement("button");button.type="button";button.textContent="Join stream";
-       button.addEventListener("click",async()=>{
-         codeInput.value=item.roomCode;
-         try{await connect(item.roomCode,"viewer");}
-         catch(error){say(error.message||"Could not join this stream.","error");}
-       });
-       card.append(title,detail,button);target.appendChild(card);
-     }
-   } catch(error) {
-     target.replaceChildren();
-     const note=document.createElement("p");note.className="muted";note.textContent=error.message||"Live directory could not connect.";
-     target.appendChild(note);
-   }
- }
- async function disconnect() {
-   if (room) { await room.disconnect(); room=null; }
-   createButton.disabled=false; hostButton.disabled=!pendingHostCode; joinButton.disabled=false; leaveButton.disabled=true;
-   cleanView(); say("اتصال زنده پایان یافت.", "success");
- }
-
- document.getElementById("refreshLive")?.addEventListener("click",loadLiveRooms);
- if(client){loadLiveRooms();setInterval(loadLiveRooms,15000);}
- const initialRoom=new URLSearchParams(location.search).get("room");
- if(initialRoom&&/^[a-f0-9]{32}$/.test(initialRoom)){codeInput.value=initialRoom;connect(initialRoom,"viewer").catch(error=>say(error.message||"Could not join this stream.","error"));}
- createButton.addEventListener("click", () => {
-   pendingHostCode = makeCode();
-   codeInput.value = pendingHostCode;
-   codeLabel.textContent = "کد اتاق: " + pendingHostCode;
-   hostButton.disabled = false;
-   say("کد اتاق ساخته شد. اکنون شروع پخش زنده را بزنید.");
- });
- hostButton.addEventListener("click", async () => {
-   if (!pendingHostCode) return;
-   try { await connect(pendingHostCode,"host"); }
-   catch (error) { say(error.message || "شروع پخش ناموفق بود.", "error"); }
- });
- joinButton.addEventListener("click", async () => {
-   const code = codeInput.value.trim().toLowerCase();
-   if (!/^[a-f0-9]{32}$/.test(code)) { say("کد اتاق معتبر نیست."); return; }
-   try { await connect(code,"viewer"); }
-   catch (error) { say(error.message || "پیوستن ناموفق بود.", "error"); }
- });
- leaveButton.addEventListener("click", async () => {
-   try { await disconnect(); } catch { say("قطع اتصال انجام نشد؛ صفحه را تازه‌سازی کنید."); }
- });
+ $('startLive').addEventListener('click',async()=>{const code=makeCode();$('startLive').disabled=true;try{await connect(code,'host')}catch(error){$('startLive').disabled=false;say(error.message||'Could not start live.','error')}});
+ $('leaveLive').addEventListener('click',async()=>{if(room){await room.disconnect();room=null}activeCode='';$('startLive').disabled=false;$('leaveLive').disabled=true;$('invite').replaceChildren();clearPlayer();say('You left the live room.')});
+ $('refreshLive').addEventListener('click',loadRooms);
+ loadRooms();setInterval(loadRooms,20000);
+ const incoming=new URLSearchParams(location.search).get('room');
+ if(incoming&&/^[a-f0-9]{32}$/.test(incoming))connect(incoming,'viewer').catch(error=>say(error.message||'Could not join broadcast.','error'));
 })();
 </script>
 <script src="./language.js?v=20261208-language-order-3"></script><script src="./interactions.js?v=20261209-3"></script>
