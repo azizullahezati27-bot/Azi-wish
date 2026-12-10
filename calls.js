@@ -58,13 +58,17 @@
   if(result!=='ok')throw new Error('ارسال اطلاعات تماس ناموفق بود: '+result);
  }
  async function getIceServers(){
+  const fallback=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
   if(!db||!session||!callConversationId)throw new Error('گفتگوی تماس معتبر نیست.');
-  const {data,error}=await db.functions.invoke('azi-webrtc-ice',{body:{conversationId:callConversationId}});
-  if(error)throw new Error('دریافت تنظیمات امن شبکه ناموفق بود: '+(error.message||'خطای سرور'));
-  if(data?.turnConfigured!==true||!Array.isArray(data?.iceServers)||!data.iceServers.some(server=>(Array.isArray(server.urls)?server.urls:[server.urls]).some(url=>typeof url==='string'&&url.startsWith('turn')))){
-   throw new Error('سرویس TURN هنوز روی سرور فعال نشده است؛ تماس برای این شبکه آماده نیست.');
-  }
-  return data.iceServers;
+  try{
+   const {data,error}=await db.functions.invoke('azi-webrtc-ice',{body:{conversationId:callConversationId}});
+   if(!error&&Array.isArray(data?.iceServers)&&data.iceServers.length){
+    const hasTurn=data.turnConfigured===true&&data.iceServers.some(server=>(Array.isArray(server.urls)?server.urls:[server.urls]).some(url=>typeof url==='string'&&/^turns?:/i.test(url)));
+    if(hasTurn)return data.iceServers;
+   }
+  }catch(error){console.warn('AZi TURN config unavailable; trying public STUN.',error)}
+  setStatus('سرور TURN رایگان/اختصاصی تنظیم نیست؛ تماس با STUN آزمایش می‌شود و ممکن است در بعضی شبکه‌ها وصل نشود.');
+  return fallback;
  }
  async function makePeer(){
   const iceServers=await getIceServers();
