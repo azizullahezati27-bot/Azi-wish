@@ -210,7 +210,6 @@
       setCooldown(email);showMessage('A new confirmation email has been requested. Check your inbox and spam folder.','is-success');
     }catch(error){showMessage(error.message||'The confirmation email could not be resent.','is-error');renderCooldown()}
   });
-  $('logoutBtn')?.addEventListener('click',async()=>{if(client)await client.auth.signOut({scope:'local'})});
   if(new URLSearchParams(location.search).get('switch')==='1')setMode('login');
 })();
 </script>
