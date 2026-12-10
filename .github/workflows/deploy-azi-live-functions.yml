@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'supabase/functions/azi-call-ice-config/**'
+      - 'supabase/functions/azi-webrtc-ice/**'
       - '.github/workflows/deploy-azi-live-functions.yml'
 
 permissions:
@@ -41,4 +41,4 @@ jobs:
       - name: Deploy secure call ICE configuration
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy azi-call-ice-config --project-ref vwapnekvffclveogeqkm
+        run: supabase functions deploy azi-webrtc-ice --project-ref vwapnekvffclveogeqkm
