@@ -59,9 +59,9 @@
  }
  async function getIceServers(){
   if(!db||!session||!callConversationId)throw new Error('گفتگوی تماس معتبر نیست.');
-  const {data,error}=await db.functions.invoke('azi-call-ice-config',{body:{conversationId:callConversationId}});
+  const {data,error}=await db.functions.invoke('azi-webrtc-ice',{body:{conversationId:callConversationId}});
   if(error)throw new Error('دریافت تنظیمات امن شبکه ناموفق بود: '+(error.message||'خطای سرور'));
-  if(!Array.isArray(data?.iceServers)||!data.iceServers.some(server=>(Array.isArray(server.urls)?server.urls:[server.urls]).some(url=>typeof url==='string'&&url.startsWith('turn')))){
+  if(data?.turnConfigured!==true||!Array.isArray(data?.iceServers)||!data.iceServers.some(server=>(Array.isArray(server.urls)?server.urls:[server.urls]).some(url=>typeof url==='string'&&url.startsWith('turn')))){
    throw new Error('سرویس TURN هنوز روی سرور فعال نشده است؛ تماس برای این شبکه آماده نیست.');
   }
   return data.iceServers;
