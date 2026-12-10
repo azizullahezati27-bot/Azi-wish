@@ -6,7 +6,7 @@
 <title>AZi Live</title>
 <link rel="stylesheet" href="./sections.css?v=20261209-3">
 <link rel="stylesheet" href="./interactions.css?v=20261207-10">
-<style>:root{color-scheme:dark;#9298ff;#a7adff;--line:rgba(214,224,236,.17);--ink:#f5f6f8;--muted:#aeb8c5}
+<style>:root{color-scheme:dark;--gold:#d6ad55;--violet:#a7adff;--line:rgba(214,224,236,.17);--ink:#f5f6f8;--muted:#aeb8c5}
 body{margin:0!important;background:radial-gradient(ellipse at 78% 5%,rgba(115,135,158,.17),transparent 32%),radial-gradient(ellipse at 12% 28%,rgba(177,142,84,.10),transparent 30%),#080b10!important;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .shell{max-width:1180px;margin:auto;padding:22px clamp(12px,3vw,32px) 48px}
 .top,.hero,.panel,.live-stage{background:linear-gradient(145deg,rgba(22,30,41,.96),rgba(9,14,22,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:16px 0;box-shadow:0 18px 48px #0003}
@@ -25,7 +25,7 @@ h1,h2,h3{color:#f3f4f6}h2{font-size:23px;margin:0 0 8px}h3{font-size:16px;margin
 input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#090e16;color:var(--ink);font:inherit;margin:8px 0}label{font-size:13px;color:#d4dbe3}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:1px solid #a7adff;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#a7adff,#a98a55);color:#10151d;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#ffffff08;color:#e7ebf0;border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
 .live-stage{min-height:180px}.live-stage #videoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}#videoGrid video{width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:cover;background:#02070d;border-radius:16px;border:1px solid var(--line)}#videoGrid audio{display:none}
-#status{min-height:28px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}#stageHint{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px}.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:var(--gold);overflow-wrap:anywhere;margin-top:12px}.hidden{display:none!important}
+#status{min-height:28px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;overflow-wrap:anywhere}#status[data-state="error"]{border-color:#d97777;color:#ffd0d0;background:#7f1d1d22}#status[data-state="success"]{border-color:#5ca987;color:#b9f4d7;background:#14532d22}#status[data-state="loading"]{border-color:#a7adff88;color:#dce0ff} [dir="rtl"] .shell{text-align:right}[dir="rtl"] .code{direction:ltr;text-align:left}[dir="rtl"] .section-nav{justify-content:flex-start}[dir="rtl"] .hero-art{direction:ltr}#stageHint{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px}.code{direction:ltr;text-align:left;letter-spacing:2px;font-weight:700;color:var(--gold);overflow-wrap:anywhere;margin-top:12px}.hidden{display:none!important}
 @media(max-width:700px){.shell{padding:10px 10px 32px}.top,.hero,.panel,.live-stage{padding:17px}.hero{grid-template-columns:1fr;gap:0}.hero-art{height:180px;order:-1}.art-core{width:105px;height:105px;border-radius:28px}.art-core span{font-size:41px}.art-orbit{width:175px}.orbit-two{width:220px}.chip-top{top:0;right:3%}.chip-bottom{bottom:0;left:3%}.hero h1{font-size:39px;letter-spacing:-1px}.actions button{flex:1}.section-nav{gap:6px}.section-nav a{font-size:12px;padding:8px 11px}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
@@ -57,7 +57,7 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
  const stageHint = document.getElementById("stageHint");
  let room = null;
  let pendingHostCode = "";
- const say = (message) => { status.textContent = message; };
+ const say = (message, state = "info") => { status.textContent = message; status.dataset.state = state; };
  const makeCode = () => crypto.randomUUID().replace(/-/g,"").slice(0,32);
  const cleanView = () => { videoGrid.replaceChildren(); stageHint.classList.remove("hidden"); };
 
@@ -66,7 +66,7 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
    const client = window.supabase.createClient(config.url, config.anonKey, {auth:{persistSession:true,autoRefreshToken:true}});
    const {data:{session},error} = await client.auth.getSession();
    if (error || !session?.access_token) throw new Error("ابتدا از صفحهٔ ورود AZi وارد حساب شوید.");
-   const response = await fetch(config.url + "/functions/v1/azi-live-token", {
+   const controller = new AbortController();\n   const timeoutId = setTimeout(() => controller.abort(), 15000);\n   let response;\n   try { response = await fetch(config.url + "/functions/v1/azi-live-token", {
      method:"POST",
      headers:{"Content-Type":"application/json","apikey":config.anonKey,"Authorization":"Bearer " + session.access_token},
      body:JSON.stringify({roomCode,role})
@@ -93,13 +93,13 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
  async function connect(roomCode, role) {
    if (!window.LivekitClient?.Room) throw new Error("کتابخانهٔ LiveKit بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.");
    if (room) await disconnect();
-   say("در حال بررسی حساب و دریافت مجوز امن...");
+   say("در حال بررسی حساب و دریافت مجوز امن...", "loading");
    const access = await getAccess(roomCode, role);
    room = new LivekitClient.Room({adaptiveStream:true,dynacast:true});
    room.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => attachTrack(track, participant));
    room.on(LivekitClient.RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach(el=>el.remove()));
    room.on(LivekitClient.RoomEvent.Disconnected, () => { room=null; leaveButton.disabled=true; cleanView(); });
-   say("در حال اتصال به اتاق زنده...");
+   say("در حال اتصال به اتاق زنده...", "loading");
    await room.connect(access.serverUrl, access.token);
    if (access.role === "host") {
      await room.localParticipant.setCameraEnabled(true);
@@ -107,9 +107,9 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
      for (const publication of room.localParticipant.videoTrackPublications.values()) {
        if (publication.track) attachTrack(publication.track, room.localParticipant);
      }
-     say("پخش زنده آغاز شد. کد اتاق را با بینندگان به اشتراک بگذارید.");
+     say("پخش زنده آغاز شد. کد اتاق را با بینندگان به اشتراک بگذارید.", "success");
    } else {
-     say("به پخش زنده پیوستید. برای دریافت تصویر میزبان چند لحظه صبر کنید.");
+     say("به پخش زنده پیوستید. برای دریافت تصویر میزبان چند لحظه صبر کنید.", "success");
    }
    leaveButton.disabled=false;
    createButton.disabled=true; hostButton.disabled=true; joinButton.disabled=true;
@@ -118,7 +118,7 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
  async function disconnect() {
    if (room) { await room.disconnect(); room=null; }
    createButton.disabled=false; hostButton.disabled=!pendingHostCode; joinButton.disabled=false; leaveButton.disabled=true;
-   cleanView(); say("اتصال زنده پایان یافت.");
+   cleanView(); say("اتصال زنده پایان یافت.", "success");
  }
 
  createButton.addEventListener("click", () => {
@@ -131,13 +131,13 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
  hostButton.addEventListener("click", async () => {
    if (!pendingHostCode) return;
    try { await connect(pendingHostCode,"host"); }
-   catch (error) { say(error.message || "شروع پخش ناموفق بود."); }
+   catch (error) { say(error.message || "شروع پخش ناموفق بود.", "error"); }
  });
  joinButton.addEventListener("click", async () => {
    const code = codeInput.value.trim().toLowerCase();
    if (!/^[a-f0-9]{32}$/.test(code)) { say("کد اتاق معتبر نیست."); return; }
    try { await connect(code,"viewer"); }
-   catch (error) { say(error.message || "پیوستن ناموفق بود."); }
+   catch (error) { say(error.message || "پیوستن ناموفق بود.", "error"); }
  });
  leaveButton.addEventListener("click", async () => {
    try { await disconnect(); } catch { say("قطع اتصال انجام نشد؛ صفحه را تازه‌سازی کنید."); }
