@@ -71,13 +71,13 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          s2, n = re.subn(r'(?m)^(\\s*applicationId\\s*=?\\s*)["\\']com\\.aziwish\\.app["\\']', r'\\1"com.aziwish.app.debug"', s, count=1)
-          if n != 1:
-              raise SystemExit("Could not safely locate the Android applicationId")
-          p.write_text(s2)
+          old = 'applicationId "com.aziwish.app"'
+          new = 'applicationId "com.aziwish.app.debug"'
+          if old not in s:
+              raise SystemExit("Expected applicationId line not found")
+          p.write_text(s.replace(old, new, 1))
           print("Debug applicationId set to com.aziwish.app.debug")
           PY
       - name: Build debug APK
