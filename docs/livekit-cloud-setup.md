@@ -67,13 +67,13 @@ where id = 'REPLACE_WITH_AUTH_USER_UUID';
 
 ## راه‌اندازی اجباری تماس صوتی و تصویری (TURN)
 
-کد تماس WebRTC در `calls.js` از Edge Function امن `azi-call-ice-config` تنظیمات ICE را دریافت می‌کند. این تابع عضویت کاربر در گفتگوی خصوصی را بررسی می‌کند و اعتبارنامهٔ TURN موقت یک‌ساعته می‌سازد؛ Secret اصلی فقط در Supabase می‌ماند.
+کد تماس WebRTC در `calls.js` از Edge Function امن `azi-webrtc-ice` تنظیمات ICE را دریافت می‌کند. این تابع عضویت کاربر در گفتگوی خصوصی را بررسی می‌کند و اعتبارنامهٔ TURN موقت یک‌ساعته می‌سازد؛ Secret اصلی فقط در Supabase می‌ماند.
 
 1. یک سرویس TURN معتبر سازگار با coturn REST authentication تهیه کنید. سرویس باید TURN روی UDP و TCP و ترجیحاً TURN TLS ارائه کند.
 2. در Supabase Dashboard > Project Settings > Edge Functions > Secrets (یا بخش Functions Secrets)، این دو Secret را ثبت کنید:
    - `TURN_URLS`: نشانی‌های واقعی TURN با جداکنندهٔ کاما، مانند `turn:turn.example.com:3478?transport=udp,turn:turn.example.com:3478?transport=tcp,turns:turn.example.com:5349?transport=tcp`.
    - `TURN_SHARED_SECRET`: مقدار Static Auth Secret که سرویس TURN برای HMAC-SHA1 صادر کرده است.
-3. در GitHub Actions، گردش‌کار `Deploy AZi live and call Edge Functions` را اجرا کنید. این گردش‌کار اکنون تابع `azi-call-ice-config` را نیز Deploy می‌کند.
+3. در GitHub Actions، گردش‌کار `Deploy AZi live and call Edge Functions` را اجرا کنید. این گردش‌کار اکنون تابع `azi-webrtc-ice` را نیز Deploy می‌کند.
 4. فایل مهاجرت `supabase/migrations/20261211010000_harden_private_call_signaling.sql` را در Supabase SQL Editor اجرا کنید تا سیاست‌های restrictive کانال تماس فعال شوند.
 5. از دو حساب واقعی در دو شبکهٔ متفاوت تماس صوتی و تصویری را آزمایش کنید؛ مجوز میکروفون/دوربین و HTTPS الزامی است.
 
