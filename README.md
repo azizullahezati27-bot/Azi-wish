@@ -31,7 +31,7 @@
 - مرورگر برای تماس باید HTTPS و اجازهٔ میکروفون/کمره داشته باشد.
 - Edge Function به نام `azi-webrtc-ice` تنظیمات ICE را فقط پس از احراز هویت و بررسی عضویت در گفتگوی خصوصی برمی‌گرداند. کلید محرمانهٔ TURN هرگز به مرورگر یا مخزن ارسال نمی‌شود.
 - برای شبکه‌های دارای NAT/Firewall، سرویس TURN با روش coturn REST authentication لازم است. سرور از `TURN_URLS` و `TURN_SHARED_SECRET` استفاده می‌کند و اعتبارنامهٔ موقت یک‌ساعته با HMAC-SHA1 می‌سازد.
-- تا زمانی که سرویس TURN واقعی تهیه و این دو Secret در Supabase ثبت نشوند، تماس شروع نمی‌شود؛ STUN به‌تنهایی پوشش همهٔ شبکه‌ها را تضمین نمی‌کند.
+- کد کلاینت اکنون در صورت موجودبودن TURN از آن استفاده می‌کند و در نبود آن با سرورهای عمومی STUN تلاش می‌کند؛ این حالت رایگان است اما به‌دلیل محدودیت NAT/Firewall ممکن است تماس در بعضی شبکه‌ها برقرار نشود. برای پایداری بیشتر، TURN واقعی لازم است.
 - پس از تهیهٔ TURN: `supabase secrets set TURN_URLS="turn:YOUR-HOST:3478?transport=udp,turn:YOUR-HOST:3478?transport=tcp,turns:YOUR-HOST:5349?transport=tcp" TURN_SHARED_SECRET="YOUR_COTURN_STATIC_AUTH_SECRET"` سپس تابع `azi-webrtc-ice` را Deploy کنید. مقادیر نمونه را با اطلاعات واقعی سرویس جایگزین کنید.
 
 ## پاک‌سازی خودکار رسانه
