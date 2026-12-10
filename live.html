@@ -172,6 +172,8 @@ input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--
 
  document.getElementById("refreshLive")?.addEventListener("click",loadLiveRooms);
  if(client){loadLiveRooms();setInterval(loadLiveRooms,15000);}
+ const initialRoom=new URLSearchParams(location.search).get("room");
+ if(initialRoom&&/^[a-f0-9]{32}$/.test(initialRoom)){codeInput.value=initialRoom;connect(initialRoom,"viewer").catch(error=>say(error.message||"Could not join this stream.","error"));}
  createButton.addEventListener("click", () => {
    pendingHostCode = makeCode();
    codeInput.value = pendingHostCode;
