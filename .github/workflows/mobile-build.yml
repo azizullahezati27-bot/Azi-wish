@@ -40,9 +40,6 @@ jobs:
         run: npm install
       - name: Build web assets
         run: npm run build:web
-      - name: Preserve the separate offline Android prototype
-        run: |
-          if [ -d android ]; then mv android android-gaop-prototype; fi
       - name: Add Capacitor Android platform
         run: npx cap add android
       - name: Generate branded Android launcher icons
