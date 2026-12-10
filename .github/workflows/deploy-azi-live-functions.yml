@@ -2,6 +2,11 @@ name: Deploy AZi live and call Edge Functions
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/functions/azi-call-ice-config/**'
+      - '.github/workflows/deploy-azi-live-functions.yml'
 
 permissions:
   contents: read
