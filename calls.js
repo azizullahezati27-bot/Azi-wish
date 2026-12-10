@@ -57,11 +57,18 @@
   const result=await activeChannel.send({type:'broadcast',event,payload:{...payload,from:session.user.id,conversation_id:callConversationId}});
   if(result!=='ok')throw new Error('ارسال اطلاعات تماس ناموفق بود: '+result);
  }
- function makePeer(){
-  peer=new RTCPeerConnection({iceServers:[
-   {urls:'stun:stun.l.google.com:19302'},
-   {urls:'stun:stun1.l.google.com:19302'}
-  ]});
+ async function getIceServers(){
+  if(!db||!session||!callConversationId)throw new Error('گفتگوی تماس معتبر نیست.');
+  const {data,error}=await db.functions.invoke('azi-call-ice-config',{body:{conversationId:callConversationId}});
+  if(error)throw new Error('دریافت تنظیمات امن شبکه ناموفق بود: '+(error.message||'خطای سرور'));
+  if(!Array.isArray(data?.iceServers)||!data.iceServers.some(server=>(Array.isArray(server.urls)?server.urls:[server.urls]).some(url=>typeof url==='string'&&url.startsWith('turn')))){
+   throw new Error('سرویس TURN هنوز روی سرور فعال نشده است؛ تماس برای این شبکه آماده نیست.');
+  }
+  return data.iceServers;
+ }
+ async function makePeer(){
+  const iceServers=await getIceServers();
+  peer=new RTCPeerConnection({iceServers,iceTransportPolicy:'all'});
   peer.onicecandidate=e=>{
    if(e.candidate&&remoteUserId)signal('ice_candidate',{to:remoteUserId,candidate:e.candidate.toJSON()}).catch(err=>setStatus(err.message));
   };
@@ -73,7 +80,7 @@
   peer.onconnectionstatechange=()=>{
    if(!peer)return;
    if(peer.connectionState==='connected'){setState('connected');setStatus(mediaType==='video'?'تماس تصویری وصل شد.':'تماس صوتی وصل شد.')}
-   if(peer.connectionState==='failed'){setStatus('اتصال مستقیم شکست خورد؛ شبکه به TURN نیاز دارد.');cleanup(false)}
+   if(peer.connectionState==='failed'){setStatus('اتصال شبکه شکست خورد؛ تنظیمات TURN یا وضعیت اینترنت را بررسی کنید.');cleanup(false)}
    if(peer.connectionState==='disconnected')setStatus('ارتباط ناپایدار است؛ در انتظار وصل مجدد…');
   };
   if(localStream)localStream.getTracks().forEach(t=>peer.addTrack(t,localStream));
@@ -95,7 +102,7 @@
    remoteUserId=targetUserId;
    mediaType=type;callLogId=String(Date.now())+'-'+Math.random().toString(36).slice(2);writeCallLog('outgoing');localStream=await requestMedia(type);
    if(type==='video'){$('localCallVideo').srcObject=localStream;$('localCallVideo').classList.remove('hidden')}
-   makePeer();
+   await makePeer();
    const offer=await peer.createOffer();await peer.setLocalDescription(offer);
    setState('calling');setStatus(type==='video'?'تماس تصویری در حال زنگ‌زدن است…':'تماس صوتی در حال زنگ‌زدن است…');
    await signal('call_offer',{to:remoteUserId,type,sdp:peer.localDescription.toJSON()});
@@ -119,7 +126,7 @@
   try{
    localStream=await requestMedia(mediaType);
    if(mediaType==='video'){$('localCallVideo').srcObject=localStream;$('localCallVideo').classList.remove('hidden')}
-   makePeer();
+   await makePeer();
    await peer.setRemoteDescription(new RTCSessionDescription(incomingOffer.sdp));
    for(const c of pendingCandidates.splice(0)){try{await peer.addIceCandidate(new RTCIceCandidate(c))}catch{}}
    const answer=await peer.createAnswer();await peer.setLocalDescription(answer);
