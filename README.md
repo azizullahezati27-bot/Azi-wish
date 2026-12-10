@@ -29,7 +29,10 @@
 - Supabase Realtime روی کانال خصوصی `azi-call:<conversation-id>` برای تبادل offer/answer و ICE استفاده می‌شود.
 - دسترسی کانال با RLS محدود به دو عضو همان گفتگوی خصوصی است.
 - مرورگر برای تماس باید HTTPS و اجازهٔ میکروفون/کمره داشته باشد.
-- در حال حاضر سرورهای STUN عمومی تنظیم شده‌اند. برخی شبکه‌ها و اپراتورها برای عبور از NAT/Firewall به TURN نیاز دارند؛ بدون TURN تماس در همه شبکه‌ها تضمین‌شده نیست. برای پوشش کامل باید سرویس TURN معتبر و اطلاعات دسترسی آن به‌صورت امن تنظیم شود.
+- Edge Function به نام `azi-call-ice-config` تنظیمات ICE را فقط پس از احراز هویت و بررسی عضویت در گفتگوی خصوصی برمی‌گرداند. کلید محرمانهٔ TURN هرگز به مرورگر یا مخزن ارسال نمی‌شود.
+- برای شبکه‌های دارای NAT/Firewall، سرویس TURN با روش coturn REST authentication لازم است. سرور از `TURN_URLS` و `TURN_SHARED_SECRET` استفاده می‌کند و اعتبارنامهٔ موقت یک‌ساعته با HMAC-SHA1 می‌سازد.
+- تا زمانی که سرویس TURN واقعی تهیه و این دو Secret در Supabase ثبت نشوند، تماس شروع نمی‌شود؛ STUN به‌تنهایی پوشش همهٔ شبکه‌ها را تضمین نمی‌کند.
+- پس از تهیهٔ TURN: `supabase secrets set TURN_URLS="turn:YOUR-HOST:3478?transport=udp,turn:YOUR-HOST:3478?transport=tcp,turns:YOUR-HOST:5349?transport=tcp" TURN_SHARED_SECRET="YOUR_COTURN_STATIC_AUTH_SECRET"` سپس تابع `azi-call-ice-config` را Deploy کنید. مقادیر نمونه را با اطلاعات واقعی سرویس جایگزین کنید.
 
 ## پاک‌سازی خودکار رسانه
 - تابع `supabase/functions/aziwish-media-cleanup/index.ts` در پروژه Deploy شده است.
