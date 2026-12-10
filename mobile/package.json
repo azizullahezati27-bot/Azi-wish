@@ -1,0 +1,18 @@
+{
+  "name": "azi-wish-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor mobile wrapper for the AZi Wish web platform",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "add:android": "npm run copy:web && cap add android",
+    "build:android": "npm run copy:web && cap sync android && cd android && ./gradlew --no-daemon assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/android": "8.6.3"
+  }
+}
