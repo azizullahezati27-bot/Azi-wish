@@ -144,7 +144,7 @@ body{background:radial-gradient(ellipse at 78% 5%,rgba(115,135,158,.17),transpar
 </form>
 <div class="creator-history-grid"><div><h3>Earnings ledger</h3><div id="creatorLedger"></div></div><div><h3>Payout history</h3><div id="creatorPayoutHistory"></div></div></div>
 </section>
-<section class="panel"><h2>Live</h2><p class="help">The AZi live studio is available here.</p><a class="action secondary" href="./live.html">Open Live Studio</a></section>
+<section class="panel" id="homeLive"><div class="section-head"><div><h2>Live now</h2><p class="help">See who is broadcasting and join active streams.</p></div><button class="secondary" id="homeLiveRefresh" type="button">Refresh</button></div><div id="homeLiveRooms" class="creator-history-grid" aria-live="polite"><div class="empty-note">Loading live broadcasts…</div></div><p class="help"><a class="action secondary" href="./live.html">Open Live Studio</a></p></section>
 </main><footer>AZi · A world of video</footer>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script src="./community-videos.js?v=20261209-video-platform-1"></script>
@@ -172,6 +172,37 @@ document.getElementById('refreshVideos').addEventListener('click',()=>location.r
   if(navigator.share){try{await navigator.share({title:'AZi',text:'Discover videos and creators on AZi.',url})}catch(error){if(error.name!=='AbortError')status.textContent='Sharing could not be opened.'}}
   else{try{await navigator.clipboard.writeText(url);status.textContent='App link copied.'}catch(error){status.textContent='Sharing is not supported on this device.'}}
  });
+})();
+</script>
+<script>
+(function(){
+ const target=document.getElementById('homeLiveRooms');
+ const refresh=document.getElementById('homeLiveRefresh');
+ const cfg=window.AZI_SUPABASE_CONFIG||{};
+ if(!target||!window.supabase?.createClient||!cfg.url||!cfg.anonKey)return;
+ const db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+ async function load(){
+  target.textContent='Checking active broadcasts…';
+  try{
+   const {data:{session},error}=await db.auth.getSession();
+   if(error||!session?.access_token){target.textContent='Sign in to view live broadcasts.';return;}
+   const response=await fetch(cfg.url+'/functions/v1/azi-live-discovery',{headers:{apikey:cfg.anonKey,Authorization:'Bearer '+session.access_token}});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.error||'Live broadcasts are temporarily unavailable.');
+   target.replaceChildren();
+   if(!Array.isArray(payload.rooms)||!payload.rooms.length){target.textContent='No active broadcasts right now.';return;}
+   payload.rooms.forEach(room=>{
+    const card=document.createElement('article');card.className='creator-state';
+    const heading=document.createElement('h3');heading.textContent='AZi live broadcast';
+    const info=document.createElement('p');info.className='creator-note';info.textContent=(room.participantCount||1)+' participants · Live now';
+    const link=document.createElement('a');link.className='action';link.href='./live.html?room='+encodeURIComponent(room.roomCode);link.textContent='Join stream';
+    card.append(heading,info,link);target.appendChild(card);
+   });
+  }catch(error){target.textContent=error.message||'Could not load live broadcasts.';}
+ }
+ refresh?.addEventListener('click',load);
+ load();
+ setInterval(load,15000);
 })();
 </script>
 </body></html>
