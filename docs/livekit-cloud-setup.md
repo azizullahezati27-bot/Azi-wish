@@ -1,7 +1,8 @@
 # اتصال امن پخش زندهٔ AZi Wish به LiveKit Cloud
 
 ## آنچه اکنون پیاده‌سازی شده است
-- Edge Function با نام `azi-live-token` در Supabase مستقر شده و `verify_jwt=true` دارد.
+- کد Edge Functionهای `azi-live-token` و `azi-live-discovery` در مخزن موجود است؛ برای اطمینان از همگام‌بودن نسخهٔ سرور، هر دو را با گردش‌کار GitHub Actions مستقر کنید.
+- `azi-live-discovery` اتاق‌های فعال LiveKit را برای کاربران واردشده فهرست می‌کند؛ صفحهٔ Live هر ۱۵ ثانیه فهرست را تازه می‌کند.
 - تابع، کاربر را با Supabase Auth اعتبارسنجی می‌کند و توکن LiveKit پنج‌دقیقه‌ای صادر می‌کند.
 - نقش میزبان فقط از `app_metadata.live_host` خوانده می‌شود؛ `user_metadata` قابل ویرایش کاربر است و برای مجوزدهی استفاده نمی‌شود.
 - میزبان اجازهٔ انتشار صدا/تصویر دارد؛ بیننده فقط اجازهٔ دریافت دارد.
@@ -13,7 +14,13 @@
 2. از Project Settings، آدرس WebSocket پروژه (معمولاً با `wss://` شروع می‌شود) را کپی کنید.
 3. یک API Key و API Secret برای سرور تولید کنید. Secret فقط همان‌جا نمایش داده می‌شود؛ آن را در GitHub، مرورگر یا چت قرار ندهید.
 
-## ۲. ثبت Secrets در Supabase
+## ۲. استقرار توابع سرور از GitHub
+1. در GitHub مخزن AZi-wish را باز کنید: Settings > Secrets and variables > Actions.
+2. یک Repository secret با نام `SUPABASE_ACCESS_TOKEN` بسازید. مقدار آن Personal Access Token حساب Supabase است؛ آن را فقط در GitHub Secrets قرار دهید، نه در کد یا چت.
+3. به Actions > Deploy AZi live Edge Functions بروید و Run workflow را اجرا کنید.
+4. پس از موفقیت، هر دو تابع `azi-live-token` و `azi-live-discovery` مستقر می‌شوند.
+
+## ۳. ثبت Secrets در Supabase
 در صفحهٔ زیر بروید:
 https://supabase.com/dashboard/project/vwapnekvffclveogeqkm/functions/secrets
 
@@ -24,7 +31,7 @@ https://supabase.com/dashboard/project/vwapnekvffclveogeqkm/functions/secrets
 
 نام‌ها را دقیقاً مطابق بالا بنویسید. Secrets فقط در محیط سرور خوانده می‌شوند و نیازی به انتشار دوبارهٔ تابع پس از ذخیرهٔ آن‌ها نیست.
 
-## ۳. دادن مجوز میزبان به حساب مدیر
+## ۴. دادن مجوز میزبان به حساب مدیر
 در Supabase Dashboard > Authentication > Users، حسابی را که باید میزبان باشد باز کنید و UUID کاربر را کپی کنید. سپس در SQL Editor، فقط پس از جایگزین‌کردن UUID واقعی، این دستور را اجرا کنید:
 
 ```sql
@@ -43,7 +50,7 @@ set raw_app_meta_data =
 where id = 'REPLACE_WITH_AUTH_USER_UUID';
 ```
 
-## ۴. آزمایش
+## ۵. آزمایش
 1. با حساب میزبان وارد https://azizullahezati27-bot.github.io/Azi-wish/auth.html شوید.
 2. صفحهٔ https://azizullahezati27-bot.github.io/Azi-wish/live.html را باز کنید.
 3. «ساخت کد اتاق» و سپس «شروع پخش زنده» را بزنید و مجوز دوربین/میکروفون مرورگر را بدهید.
