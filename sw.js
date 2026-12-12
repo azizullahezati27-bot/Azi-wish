@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='aziwish-shell-20261211-18';
+const CACHE_NAME='aziwish-shell-20261212-19';
 const SHELL_ASSETS=[
  './','./index.html','./videos.html','./about.html','./notifications.html','./notification-badges.js','./auth.html','./contacts.html','./friends.html','./messages.html',
  './community.html','./culture.html','./market.html','./profile.html','./settings.html',
@@ -34,4 +34,25 @@ self.addEventListener('fetch',event=>{
    return cached||refresh;
   }));
  }
+});
+
+self.addEventListener('push',event=>{
+ let data={};
+ try{data=event.data?event.data.json():{}}catch(_){data={body:event.data?event.data.text():''}}
+ const title=String(data.title||'AZi').slice(0,80);
+ const body=String(data.body||'You have a new notification in AZi.').slice(0,180);
+ const target=new URL(data.url||'./notifications.html',self.location.href);
+ const appRoot=new URL('./',self.location.href);
+ if(target.origin!==self.location.origin||!target.pathname.startsWith(appRoot.pathname))target.href=new URL('notifications.html',appRoot).href;
+ event.waitUntil(self.registration.showNotification(title,{body,icon:new URL('icon.svg',appRoot).href,badge:new URL('icon.svg',appRoot).href,tag:String(data.tag||'azi-notification'),data:{url:target.href},renotify:false}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ const target=new URL(event.notification.data?.url||'./notifications.html',self.location.href);
+ const appRoot=new URL('./',self.location.href);
+ if(target.origin!==self.location.origin||!target.pathname.startsWith(appRoot.pathname))target.href=new URL('notifications.html',appRoot).href;
+ event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{
+  for(const client of clients){if(new URL(client.url).origin===self.location.origin){client.navigate(target.href);return client.focus()}}
+  return self.clients.openWindow(target.href);
+ }));
 });
